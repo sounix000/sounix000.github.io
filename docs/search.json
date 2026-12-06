@@ -11,7 +11,7 @@
     "href": "index.html",
     "title": "Curiosity | Imagination | Rigor",
     "section": "",
-    "text": "Your AGENTS.md is rotting\n\n\n\nAgentic AI\n\n\n\nOn why the file that tells your AI agent how to work goes quietly false, and the difference between the rules a script can catch and the ones that still need a person.\n\n\n\n\n\nSep 11, 2026\n\n12 min\n\n\n\n\n\n\n\n\n\n\n\nVerified, not true\n\n\n\nFormal Verification\n\n\n\nOn the widening gap between a system that checks out and one that’s actually right, now that proof itself is getting cheap.\n\n\n\n\n\nJul 17, 2026\n\n15 min\n\n\n\n\n\n\n\n\n\n\n\nA necessary condition for Mersenne primes\n\n\n\nNumber Theory\n\n\n\nA clean proof that composite exponents can never yield a Mersenne prime.\n\n\n\n\n\nMay 7, 2026\n\n3 min\n\n\n\n\n\n\n\n\n\n\n\nFirst to call 50: winning strategy using backward induction\n\n\n\nGame Theory\n\n\n\nSolving a number-calling game with backward induction and modular arithmetic.\n\n\n\n\n\nApr 13, 2026\n\n5 min\n\n\n\n\n\n\n\n\n\n\n\nCounting unordered pairs: three perspectives on C(n, 2)\n\n\n\nCombinatorics\n\n\n\nThree different proofs of C(n,2), from a checkerboard table to overcounting and dividing.\n\n\n\n\n\nMar 18, 2026\n\n6 min\n\n\n\n\n\n\n\n\n\n\n\nCount the triangles in a five-sided star\n\n\n\nCombinatorics\n\n\n\nCounting all 35 triangles hidden inside a pentagon and its inscribed pentagram.\n\n\n\n\n\nFeb 9, 2026\n\n2 min\n\n\n\n\n\n\n\n\n\n\n\nThe joy of useless pursuits: why ancient wisdom will outlast AI\n\n\n\nPhilosophy\n\n\n\nWhy civilizations that value knowledge for its own sake are best placed to survive AI.\n\n\n\n\n\nJul 12, 2024\n\n7 min\n\n\n\n\n\n\n\n\n\n\n\nAn opinionated approach to software documentation\n\n\n\nTechnical Writing\n\n\n\nWhy documentation fails when stakeholders never align, and a framework to fix it.\n\n\n\n\n\nFeb 10, 2023\n\n4 min\n\n\n\n\n\n\n\n\n\n\n\nDebugging pods in a Kubernetes cluster\n\n\n\nDevOps\n\n\n\nA field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster.\n\n\n\n\n\nFeb 6, 2023\n\n4 min\n\n\n\n\n\n\n\n\n\n\n\nA brief analysis of BrowserStack’s documentation\n\n\n\nTechnical Writing\n\n\n\nA technical writer’s nitpicks on BrowserStack’s documentation, from admonitions to IA.\n\n\n\n\n\nOct 27, 2022\n\n3 min\n\n\n\n\n\n\n\n\n\n\n\nTest automation using Selenium, BrowserStack, and GitHub\n\n\n\nTest Automation\n\n\n\nAutomating browser tests with Selenium, BrowserStack, and GitHub Actions CI.\n\n\n\n\n\nOct 24, 2022\n\n11 min\n\n\n\n\n\n\n\n\n\n\n\nAdapted excerpts from SICP’s introduction\n\n\n\nComputer Science\n\n\n\nAdapted notes from the introduction to Structure and Interpretation of Computer Programs, on what programming actually is.\n\n\n\n\n\nJan 4, 2021\n\n4 min\n\n\n\n\n\n\n\n\n\n\n\nHow to not lose in tic-tac-toe\n\n\n\nGame Theory\n\n\n\nSimple strategies to never lose a game of tic-tac-toe.\n\n\n\n\n\nNov 16, 2020\n\n3 min\n\n\n\n\n\n\n\n\n\n\n\nLandmark detection using Google Cloud and Vision API\n\n\n\nCloud Computing\n\n\n\nA hands-on tutorial for landmark detection using Google Cloud Storage and Vision API.\n\n\n\n\n\nNov 14, 2020\n\n7 min\n\n\n\n\n\n\n\n\n\n\n\nChoosing between REST and SOAP\n\n\n\nAPI Design\n\n\n\nA practical decision guide for choosing between SOAP and REST web services.\n\n\n\n\n\nNov 12, 2020\n\n3 min\n\n\n\n\n\n\n\n\n\n\n\nReviewing a Java code snippet\n\n\n\nCode Review\n\n\n\nReviewing and refactoring a Java string-frequency counter for clarity and efficiency.\n\n\n\n\n\nNov 9, 2020\n\n4 min\n\n\n\n\n\n\n\n\n\n\n\nPrinciples of my life\n\n\n\nPersonal\n\n\n\nA short list of personal rules across body, mind, work, money, and relationships.\n\n\n\n\n\nJul 10, 2020\n\n1 min\n\n\n\n\nNo matching items"
+    "text": "Your AGENTS.md is rotting\n\n\n\nAgentic AI\n\n\n\nOn why the file that tells your AI agent how to work goes quietly false, and the difference between the rules a script can catch and the ones that still need a person.\n\n\n\n\n\nSep 11, 2026\n\n12 min\n\n\n\n\n\n\n\n\n\n\n\nVerified, not true\n\n\n\nFormal Verification\n\n\n\nOn the widening gap between a system that checks out and one that’s actually right, now that proof itself is getting cheap.\n\n\n\n\n\nJul 17, 2026\n\n15 min\n\n\n\n\n\n\n\n\n\n\n\nA necessary condition for Mersenne primes\n\n\n\nNumber Theory\n\n\n\nA clean proof that composite exponents can never yield a Mersenne prime.\n\n\n\n\n\nMay 7, 2026\n\n3 min\n\n\n\n\n\n\n\n\n\n\n\nFirst to call 50: winning strategy using backward induction\n\n\n\nGame Theory\n\n\n\nSolving a number-calling game with backward induction and modular arithmetic.\n\n\n\n\n\nApr 13, 2026\n\n5 min\n\n\n\n\n\n\n\n\n\n\n\nCounting unordered pairs: three perspectives on C(n, 2)\n\n\n\nCombinatorics\n\n\n\nThree different proofs of C(n,2), from a checkerboard table to overcounting and dividing.\n\n\n\n\n\nMar 18, 2026\n\n6 min\n\n\n\n\n\n\n\n\n\n\n\nCount the triangles in a five-sided star\n\n\n\nCombinatorics\n\n\n\nCounting all 35 triangles hidden inside a pentagon and its inscribed pentagram.\n\n\n\n\n\nFeb 9, 2026\n\n2 min\n\n\n\n\n\n\n\n\n\n\n\nThe joy of useless pursuits: why ancient wisdom will outlast AI\n\n\n\nPhilosophy\n\n\n\nWhy civilizations that value knowledge for its own sake are best placed to survive AI.\n\n\n\n\n\nJul 12, 2024\n\n7 min\n\n\n\n\n\n\n\n\n\n\n\nAn opinionated approach to software documentation\n\n\n\nTechnical Writing\n\n\n\nWhy documentation fails when stakeholders never align, and a framework to fix it.\n\n\n\n\n\nFeb 10, 2023\n\n4 min\n\n\n\n\n\n\n\n\n\n\n\nDebugging pods in a Kubernetes cluster\n\n\n\nDevOps\n\n\n\nA field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster.\n\n\n\n\n\nFeb 6, 2023\n\n4 min\n\n\n\n\n\n\n\n\n\n\n\nA brief analysis of BrowserStack’s documentation\n\n\n\nTechnical Writing\n\n\n\nA technical writer’s nitpicks on BrowserStack’s documentation, from admonitions to IA.\n\n\n\n\n\nOct 27, 2022\n\n3 min\n\n\n\n\n\n\n\n\n\n\n\nTest automation using Selenium, BrowserStack, and GitHub\n\n\n\nTest Automation\n\n\n\nAutomating browser tests with Selenium, BrowserStack, and GitHub Actions CI.\n\n\n\n\n\nOct 24, 2022\n\n11 min\n\n\n\n\n\n\n\n\n\n\n\nHow to not lose in tic-tac-toe\n\n\n\nGame Theory\n\n\n\nSimple strategies to never lose a game of tic-tac-toe.\n\n\n\n\n\nNov 16, 2020\n\n3 min\n\n\n\n\n\n\n\n\n\n\n\nLandmark detection using Google Cloud and Vision API\n\n\n\nCloud Computing\n\n\n\nA hands-on tutorial for landmark detection using Google Cloud Storage and Vision API.\n\n\n\n\n\nNov 14, 2020\n\n7 min\n\n\n\n\n\n\n\n\n\n\n\nChoosing between REST and SOAP\n\n\n\nAPI Design\n\n\n\nA practical decision guide for choosing between SOAP and REST web services.\n\n\n\n\n\nNov 12, 2020\n\n3 min\n\n\n\n\n\n\n\n\n\n\n\nReviewing a Java code snippet\n\n\n\nCode Review\n\n\n\nReviewing and refactoring a Java string-frequency counter for clarity and efficiency.\n\n\n\n\n\nNov 9, 2020\n\n4 min\n\n\n\n\n\n\n\n\n\n\n\nPrinciples of my life\n\n\n\nPersonal\n\n\n\nA short list of personal rules across body, mind, work, money, and relationships.\n\n\n\n\n\nJul 10, 2020\n\n1 min\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/java-code-review/index.html",
@@ -252,123 +252,95 @@
     "text": "Conclusion\n\n\n\n\n\n\nTipCorollary\n\n\n\nIf \\(n\\) is not prime, then \\(2^n - 1\\) cannot be prime. Hence every Mersenne prime \\(2^p - 1\\) must have \\(p\\) itself prime.\n\n\nThis elegant argument captures the deep link between the exponent’s primality and the structure of powers of two. While it rules out all composite exponents, the mystery of which prime \\(p\\) yield Mersenne primes remains an open frontier."
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html",
-    "href": "posts/sicp-intro-programming/index.html",
-    "title": "Adapted excerpts from SICP’s introduction",
+    "objectID": "posts/joy-of-useless-pursuits/index.html",
+    "href": "posts/joy-of-useless-pursuits/index.html",
+    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
     "section": "",
-    "text": "Structure and Interpretation of Computer Programs doesn’t spend its introduction on syntax. Abelson and Sussman use those opening pages to lay out what programming actually is, and it’s dense enough to reward stopping and writing things down. What follows are the lines worth underlining, adapted into my own words."
+    "text": "The irony of the fact that this image is generated by an AI, although the prompt is by the author!\nThere’s something deeply revealing about watching a mathematician’s eyes light up when they discuss AI. While lawyers panic and consultants scramble to prove their continued relevance, the pure theorist leans forward with genuine excitement: Finally, a research assistant that never gets tired of my questions!\nThis split reaction tells us everything we need to know about who will thrive when artificial minds reshape our world. The answer isn’t what Silicon Valley prophets would have us believe."
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html#responsibility",
-    "href": "posts/sicp-intro-programming/index.html#responsibility",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "Responsibility",
-    "text": "Responsibility\nWe are not really “responsible” for the successful, error-free, perfect use of our programs. We are responsible for creating them, for setting them off in a direction. The same, I think, can be said about our responsibility toward our own mind — we shape it and send it off, but we don’t get to dictate every outcome downstream."
+    "objectID": "posts/joy-of-useless-pursuits/index.html#the-beautiful-futility-of-pure-thought",
+    "href": "posts/joy-of-useless-pursuits/index.html#the-beautiful-futility-of-pure-thought",
+    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
+    "section": "The beautiful futility of pure thought",
+    "text": "The beautiful futility of pure thought\nImagine walking through the corridors of École Normale Supérieure in Paris, where young minds wrestle with mathematical abstractions that have no immediate use, no clear path to profit, no obvious benefit to humanity’s material condition. These students are doing something our productivity-obsessed age considers almost scandalous: they’re thinking for the pure joy of it.\nWhen AI arrives to handle the world’s practical problems, these “impractical” souls will simply continue their work, now aided by silicon minds that can crunch numbers while leaving the deeper mysteries intact. They were never competing with machines because they were never doing mechanical work. They were always doing something fundamentally different: experiencing wonder.\n\nThe crisis that’s coming — and it is coming — will not be economic in the traditional sense. It will be existential. What happens to a species that has spent centuries defining human worth through economic utility when that utility vanishes overnight?"
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html#on-large-problems",
-    "href": "posts/sicp-intro-programming/index.html#on-large-problems",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "On large problems",
-    "text": "On large problems\nAn assault on a large problem is carried out through a succession of programs, most of which spring into existence along the way, unplanned. It doesn’t matter what these programs are about or which applications they end up serving. What matters is how well they perform and how smoothly they combine with other programs, in the creation of still greater ones. The programmer’s task is to pursue both perfection of plan and adequacy of collection — the individual piece has to be right, and the pieces have to fit."
+    "objectID": "posts/joy-of-useless-pursuits/index.html#the-terrible-honesty-of-obsolescence",
+    "href": "posts/joy-of-useless-pursuits/index.html#the-terrible-honesty-of-obsolescence",
+    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
+    "section": "The terrible honesty of obsolescence",
+    "text": "The terrible honesty of obsolescence\nEvery profession tells itself a story about its irreplaceable value. Lawyers speak of nuanced judgment, consultants of strategic insight, and managers of human leadership. But AI is offering us a terrible honesty: much of what we’ve called skilled work was always pattern recognition dressed up in professional clothing.\nThe panic spreading through corner offices and conference rooms isn’t really about unemployment. It’s about identity collapse. These people built their sense of self around being better than others at economically valuable tasks. AI isn’t just taking their jobs; it’s revealing that their jobs were already mechanical — the mechanism just happened to be running inside their skulls instead of on silicon chips.\nMeanwhile, in small rooms around the world, people who society has always considered slightly mad continue their work undisturbed. The number theorist exploring prime distributions, the poet playing with language, the philosopher questioning the nature of consciousness — they greet our artificial future with curiosity rather than dread because they never confused their value with their productivity."
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html#programming-as-a-model",
-    "href": "posts/sicp-intro-programming/index.html#programming-as-a-model",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "Programming as a model",
-    "text": "Programming as a model\nThere’s a chain here worth sitting with: human mind ↔︎ collection of computer programs ↔︎ computers. Every program is a model hatched in the mind of some real or mental process, and like any model it evolves as our understanding of that process improves. The program is never the thing itself — it’s a working sketch we keep redrawing."
+    "objectID": "posts/joy-of-useless-pursuits/index.html#the-fraud-of-subsidized-serenity",
+    "href": "posts/joy-of-useless-pursuits/index.html#the-fraud-of-subsidized-serenity",
+    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
+    "section": "The fraud of subsidized serenity",
+    "text": "The fraud of subsidized serenity\nWe often point to Scandinavian happiness as a model for post-work society, but this misses something crucial. Although home to serious philosophy, literature, and math, Nordic contentment is built on oil wealth and resource extraction. Similarly, Swiss philosophical tranquility rests on centuries of banking profits. These societies haven’t transcended economics — they’ve simply been wealthy enough to afford the illusion of transcendence.\nWhen AI disrupts the economic foundations that fund their social safety nets, when oil becomes worthless and algorithms handle financial services, these carefully constructed paradises may crumble faster than anyone expects. Their happiness was always contingent, always dependent on the very economic systems they appeared to have moved beyond.\n\nTrue resilience lies elsewhere — in those places where intellectual fire has burned bright even in material darkness."
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html#program-truth",
-    "href": "posts/sicp-intro-programming/index.html#program-truth",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "Program truth",
-    "text": "Program truth\nWe become convinced of a program’s truth the same way we become convinced of anything symbolic: through argument. If a program’s function can be stated in the language of predicate calculus, the proof methods of logic become available to make that argument rigorous rather than persuasive."
+    "objectID": "posts/joy-of-useless-pursuits/index.html#the-underground-rivers-of-wisdom",
+    "href": "posts/joy-of-useless-pursuits/index.html#the-underground-rivers-of-wisdom",
+    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
+    "section": "The underground rivers of wisdom",
+    "text": "The underground rivers of wisdom\nThere’s a reason mathematics flourished in ancient India despite economic hardship, why poetry survived centuries of Persian upheaval, why Jewish scholarship thrived in ghettos across Europe. These traditions understood something we’ve forgotten: that the pursuit of truth and beauty needs no external justification.\nWalk into the Chennai Mathematical Institute, where brilliant minds work with minimal resources but maximum passion. Visit the institutes of Eastern Europe, where scholars produced world-changing insights while their governments collapsed around them. These are laboratories of a different kind of human development — one that doesn’t depend on venture capital or government subsidies, but on something deeper and more durable.\n\nThe people in these traditions don’t pursue knowledge because it might lead to patents or profits. They pursue it because the alternative — a life without wonder — is unimaginable."
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html#growth-of-programs",
-    "href": "posts/sicp-intro-programming/index.html#growth-of-programs",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "Growth of programs",
-    "text": "Growth of programs\nSince large programs grow out of small ones, it’s essential to build up an arsenal of standard structures and idioms. These constructions then combine into larger structures using organizational techniques of proven value. Nothing large is written from scratch; it’s assembled from pieces that have already earned their keep."
+    "objectID": "posts/joy-of-useless-pursuits/index.html#the-great-returning",
+    "href": "posts/joy-of-useless-pursuits/index.html#the-great-returning",
+    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
+    "section": "The great returning",
+    "text": "The great returning\nWhat’s about to happen may not be progress in the way we usually understand it, but rather a great returning. The civilizations poised to thrive in the AI age are not those rising now through industrial might, but those that were once great because they understood what makes humans human.\nAncient Athens didn’t fund philosophy because it generated economic growth. The Islamic Golden Age didn’t support mathematics because it improved trade efficiency. Vedic India didn’t develop complex philosophical systems to boost agricultural output. These civilizations invested in human intellectual and spiritual development because they recognized it as intrinsically valuable.\nThe industrial age convinced us to forget this wisdom. We learned to develop human potential instrumentally — education to create workers, research to generate competitive advantage, and even happiness policies to boost productivity. But when AI eliminates the economic rationale for human development, these instrumental approaches lose their foundation.\n\nSocieties that never lost sight of why human consciousness matters — beyond its economic utility — will find themselves not scrambling to create meaning, but simply continuing to pursue what they always valued."
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html#hardware-and-programming",
-    "href": "posts/sicp-intro-programming/index.html#hardware-and-programming",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "Hardware and programming",
-    "text": "Hardware and programming\nEach leap in hardware invites more ambitious programming, new organizational principles, and a richer set of abstract models — and in the present moment, the traffic runs the other way too: new programming techniques are driving the exploitation of hardware. Probabilistic software for machine learning is the clearest example. The advance of SIMD processors, CPUs, and storage has moved in lockstep with the growth of machine learning and deep learning applications, each pushing the other forward."
+    "objectID": "posts/joy-of-useless-pursuits/index.html#the-physics-of-wonder",
+    "href": "posts/joy-of-useless-pursuits/index.html#the-physics-of-wonder",
+    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
+    "section": "The physics of wonder",
+    "text": "The physics of wonder\nHere’s what AI optimists and pessimists both miss: Artificial Intelligence isn’t humanity’s replacement, but its liberation. Not from work — that’s the shallow reading — but from the illusion that our value lies in our usefulness.\nPicture an AI tutor working with a child to rediscover the quadratic formula. There’s no rush, no economic pressure, no competition with other students. The AI provides just enough guidance to keep the child in that magical space between confusion and insight. When understanding finally dawns, the joy on that child’s face is purely human — the delight of a conscious mind encountering truth for the first time.\nThis is what we’re moving toward: a world where learning becomes play, where research becomes art, where the ancient human love of pattern and beauty can flourish without apologizing for its uselessness.\nThe civilizations ready for this transition are not those with the most advanced technology, but those that have maintained their appreciation for what the Greeks called theoria — the contemplation of truth for its own sake."
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html#the-programmers-role",
-    "href": "posts/sicp-intro-programming/index.html#the-programmers-role",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "The programmer’s role",
-    "text": "The programmer’s role\nA programmer should acquire good algorithms and good idioms, and it’s their responsibility to keep examining and improving how those idioms perform. Knowing a technique isn’t the finish line; the finish line keeps moving as long as you keep looking at what you already know."
+    "objectID": "posts/joy-of-useless-pursuits/index.html#the-deepest-economics",
+    "href": "posts/joy-of-useless-pursuits/index.html#the-deepest-economics",
+    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
+    "section": "The deepest economics",
+    "text": "The deepest economics\nThere’s a beautiful irony waiting to unfold. The countries that prioritize happiness, health, and intellectual contribution for their own sake — rather than as inputs to economic output — may find themselves not just spiritually richer, but materially more resilient as well.\n\nThese three elements form the true foundation of any economy: flourishing consciousness, vital bodies, creative minds. We’ve spent centuries treating them as byproducts of economic activity, when in fact they are its source.\n\nWhen the age of artificial intelligence fully arrives, the societies that remember this truth will discover something remarkable: they were preparing for the future all along, not by racing toward it, but by preserving what was always most valuable about being human.\nThe future belongs not to those who can compete with machines, but to those who remember why consciousness itself is worth celebrating. In our rush toward artificial minds, the deepest victory may belong to those who never forgot the irreplaceable miracle of the natural ones we already possess.\n\nAs humans, the return to useless pursuits might be our only true superpower."
   },
   {
-    "objectID": "posts/sicp-intro-programming/index.html#software-and-ai",
-    "href": "posts/sicp-intro-programming/index.html#software-and-ai",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "Software and AI",
-    "text": "Software and AI\nThe core concerns of software engineering and of artificial intelligence tend to converge as the systems under study grow larger. At small scale the two fields look like they’re asking different questions; at large scale, they turn out to be the same question asked from different starting points."
-  },
-  {
-    "objectID": "posts/sicp-intro-programming/index.html#the-nature-of-programming-languages",
-    "href": "posts/sicp-intro-programming/index.html#the-nature-of-programming-languages",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "The nature of programming languages",
-    "text": "The nature of programming languages\nA programming language is not just a way of getting a computer to perform operations. It’s a novel formal medium for expressing ideas about methodology.\n\nPrograms must be written for people to read, and only incidentally for machines to execute.\n\nIt’s the line I expect to come back to more than any other in this book."
-  },
-  {
-    "objectID": "posts/sicp-intro-programming/index.html#computation-and-mathematics",
-    "href": "posts/sicp-intro-programming/index.html#computation-and-mathematics",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "Computation and mathematics",
-    "text": "Computation and mathematics\nThe computer revolution is a revolution in how we think and in how we express what we think. Mathematics gives us a framework for dealing precisely with the notion of “what is.” Computation gives us a framework for dealing precisely with the notion of “how to.” Neither replaces the other; they answer different questions about the same reality."
-  },
-  {
-    "objectID": "posts/sicp-intro-programming/index.html#simplicity-and-modeling",
-    "href": "posts/sicp-intro-programming/index.html#simplicity-and-modeling",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "Simplicity and modeling",
-    "text": "Simplicity and modeling\nOne should avoid the complexities of control and instead concentrate on organizing the data to reflect the real structure of the world being modeled. If the data structure is right, the control tends to follow; if you’re fighting the control flow, it’s often the data that’s wrong."
-  },
-  {
-    "objectID": "posts/sicp-intro-programming/index.html#the-power-of-programming",
-    "href": "posts/sicp-intro-programming/index.html#the-power-of-programming",
-    "title": "Adapted excerpts from SICP’s introduction",
-    "section": "The power of programming",
-    "text": "The power of programming\n\nThe ability to write and modify programs provides a powerful medium in which exploring becomes a natural activity.\n\nThat’s the note the introduction leaves you on: not a technique to learn, but a way of treating programming as a space worth exploring for its own sake."
-  },
-  {
-    "objectID": "posts/debugging-pods-kubernetes/index.html",
-    "href": "posts/debugging-pods-kubernetes/index.html",
-    "title": "Debugging pods in a Kubernetes cluster",
+    "objectID": "posts/count-triangles-pentagon-star/index.html",
+    "href": "posts/count-triangles-pentagon-star/index.html",
+    "title": "Count the triangles in a five-sided star",
     "section": "",
-    "text": "Pods are the smallest deployable units in Kubernetes and critical to application functionality. Debugging pods helps ensure applications run smoothly, scale seamlessly, and use cluster resources effectively.\n\n\n\nKubernetes cluster architecture\n\n\nThis article helps Kubernetes cluster administrators and developers diagnose and troubleshoot pod issues. After reading, you will be able to:\n\nInspect pod status in a cluster.\nAnalyze logs for debugging.\nExecute shell commands within containers.\nUse ephemeral containers for interactive debugging."
+    "text": "Count the number of distinct triangles formed when a regular pentagram is drawn inside a regular pentagon by connecting every second vertex (i.e., draw the five-pointed star formed by skipping one vertex each time).\nThe figure consists of a regular pentagon with its five vertices connected every second vertex, producing the familiar five-pointed star (pentagram) whose intersecting diagonals create five interior intersection points."
   },
   {
-    "objectID": "posts/debugging-pods-kubernetes/index.html#overview",
-    "href": "posts/debugging-pods-kubernetes/index.html#overview",
-    "title": "Debugging pods in a Kubernetes cluster",
+    "objectID": "posts/count-triangles-pentagon-star/index.html#problem",
+    "href": "posts/count-triangles-pentagon-star/index.html#problem",
+    "title": "Count the triangles in a five-sided star",
     "section": "",
-    "text": "Pods are the smallest deployable units in Kubernetes and critical to application functionality. Debugging pods helps ensure applications run smoothly, scale seamlessly, and use cluster resources effectively.\n\n\n\nKubernetes cluster architecture\n\n\nThis article helps Kubernetes cluster administrators and developers diagnose and troubleshoot pod issues. After reading, you will be able to:\n\nInspect pod status in a cluster.\nAnalyze logs for debugging.\nExecute shell commands within containers.\nUse ephemeral containers for interactive debugging."
+    "text": "Count the number of distinct triangles formed when a regular pentagram is drawn inside a regular pentagon by connecting every second vertex (i.e., draw the five-pointed star formed by skipping one vertex each time).\nThe figure consists of a regular pentagon with its five vertices connected every second vertex, producing the familiar five-pointed star (pentagram) whose intersecting diagonals create five interior intersection points."
   },
   {
-    "objectID": "posts/debugging-pods-kubernetes/index.html#prerequisites",
-    "href": "posts/debugging-pods-kubernetes/index.html#prerequisites",
-    "title": "Debugging pods in a Kubernetes cluster",
-    "section": "Prerequisites",
-    "text": "Prerequisites\nBefore starting, verify that you have:\n\nAccess to a Kubernetes cluster with running pods.\nSufficient permissions to execute kubectl commands."
+    "objectID": "posts/count-triangles-pentagon-star/index.html#strategy",
+    "href": "posts/count-triangles-pentagon-star/index.html#strategy",
+    "title": "Count the triangles in a five-sided star",
+    "section": "Strategy",
+    "text": "Strategy\nOutline of the counting method:\n\nClassify triangles by the types of their vertices: whether a vertex lies on the outer pentagon (“perimeter vertex”) or at an intersection point formed by the pentagram (“internal point”).\nUse the \\(5\\)-fold rotational symmetry to count representatives of each class and multiply appropriately; verify there is no double counting.\nWhere necessary, examine local configurations around one vertex/edge and propagate by symmetry."
   },
   {
-    "objectID": "posts/debugging-pods-kubernetes/index.html#debugging-pods-in-a-kubernetes-cluster",
-    "href": "posts/debugging-pods-kubernetes/index.html#debugging-pods-in-a-kubernetes-cluster",
-    "title": "Debugging pods in a Kubernetes cluster",
-    "section": "Debugging pods in a Kubernetes cluster",
-    "text": "Debugging pods in a Kubernetes cluster\nThe following sections describe common debugging techniques. Use these techniques sequentially or combine them based on your specific scenario.\n\n1. What does pod status tell you?\nBegin debugging by checking the status of your pods.\nTo list all pods:\nkubectl get pods\nTo list pods in a specific namespace:\nkubectl get pods --namespace=&lt;namespace-name&gt;\nExample:\nkubectl get pods --namespace=default\nExpected output:\nNAME                                READY   STATUS             RESTARTS   AGE\nhello-node-7b87cd5f68-2wp4m        1/1     Running            0          21m\nnginx-deployment-66b6c48dd5-8k4h2  0/1     Pending            0          5m\nredis-master-58db8984f-xp4c8       0/1     ImagePullBackOff   0          2m\n\n\n\n\n\n\nTip\n\n\n\nIf a pod is stuck in Pending status, check cluster resource availability by running the following command:\nkubectl describe node &lt;node-name&gt;\n\n\nFor a graphical interface, use the Kubernetes dashboard:\n\nOpen the Kubernetes dashboard.\nNavigate to the Pods section.\nSelect a pod to view its details.\n\n\n\n\nPods in a Kubernetes dashboard\n\n\n\n\n2. What do the logs reveal?\nLogs help identify what a container is doing or why it failed.\nTo view logs from all containers in a pod:\nkubectl logs &lt;pod-name&gt; --all-containers=true\nTo view logs from a specific container:\nkubectl logs &lt;pod-name&gt; -c &lt;container-name&gt;\n\n\n\n\n\n\nNote\n\n\n\nFor pods with a single container, omit the container name.\n\n\nExample:\nkubectl logs hello-node-7b87cd5f68-2wp4m\nExpected output:\nI0715 06:51:04.198447       1 log.go:195] Started HTTP server on port 8080\nI0715 06:51:04.198572       1 log.go:195] Started UDP server on port 8081\n\n\n\n\n\n\nTip\n\n\n\nFor pods in CrashLoopBackOff status, check logs with the --previous flag to see the last container’s logs before it crashed:\nkubectl logs &lt;pod-name&gt; --previous\n\n\n\n\n3. How do you inspect inside a container?\nInspect container state by running shell commands directly inside it.\nSyntax:\nkubectl exec &lt;pod-name&gt; -c &lt;container-name&gt; -- &lt;command&gt;\n\n\n\n\n\n\nNote\n\n\n\nIf not specified, commands run in the first container of the pod.\n\n\nCheck container environment variables:\nkubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- env\nExpected output:\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nHOSTNAME=nginx-deployment-66b6c48dd5-8k4h2\nNGINX_VERSION=1.21.1\nNJS_VERSION=0.6.1\nPKG_RELEASE=1~buster\nHOME=/root\nVerify network connectivity:\nkubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- curl -I localhost:80\nExpected output:\nHTTP/1.1 200 OK\nServer: nginx/1.21.1\nDate: Tue, 14 Jan 2025 10:15:23 GMT\nContent-Type: text/html\nContent-Length: 612\nConnection: keep-alive\nCheck running processes:\nkubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- ps aux\nExpected output:\nUSER    PID  %CPU  %MEM   VSZ   RSS TTY STAT START TIME COMMAND\nroot      1   0.0   0.1 10640  5548 ?   Ss   10:00 0:00 nginx: master process\nnginx    31   0.0   0.1 11088  5164 ?   S    10:00 0:00 nginx: worker process\n\n\n\n\n\n\nTip\n\n\n\nFor containers that crash immediately, create a copy of the pod with a sleep command:\nkubectl debug &lt;pod-name&gt; --copy-to=&lt;pod-name&gt;-debug --container=&lt;container-name&gt; -- sleep 1d\n\n\n\n\n4. When should you use ephemeral containers?\nEphemeral containers let you attach debugging tools to running pods without modifying the original containers. They are especially useful when a container’s image lacks a shell or debugging utilities.\nTo create an ephemeral debug container:\nkubectl debug &lt;pod-name&gt; -it --image=&lt;debug-image&gt;\nDebug networking issues using netshoot:\nkubectl debug nginx-deployment-66b6c48dd5-8k4h2 -it --image=nicolaka/netshoot\nExpected output:\nDefaulting debug container name to debugger-nx8j2.\nIf you don't see a command prompt, try pressing enter.\n~ # dig kubernetes.default.svc.cluster.local\n~ # curl -v telnet://nginx-service:80\n~ # tcpdump -i any port 80\nAnalyze memory usage with tools:\nkubectl debug redis-master-58db8984f-xp4c8 -it --image=ubuntu\nExpected output:\nDefaulting debug container name to debugger-7xj4d.\nIf you don't see a command prompt, try pressing enter.\nroot@redis-master-58db8984f-xp4c8:/# apt-get update\nroot@redis-master-58db8984f-xp4c8:/# apt-get install -y procps\nroot@redis-master-58db8984f-xp4c8:/# top\n...Memory usage details...\n\n\n\n\n\n\nTip\n\n\n\nFor pods with ImagePullBackOff status, verify the image name and registry credentials. Check image pull secrets using:\nkubectl get pod &lt;pod-name&gt; -o=jsonpath='{.spec.imagePullSecrets[0].name}'"
+    "objectID": "posts/count-triangles-pentagon-star/index.html#solution",
+    "href": "posts/count-triangles-pentagon-star/index.html#solution",
+    "title": "Count the triangles in a five-sided star",
+    "section": "Solution",
+    "text": "Solution\nWe proceed by enumerating triangle types.\nType I: three perimeter vertices. Choose any \\(3\\) of the \\(5\\) outer vertices. This gives\n\\[\\binom{5}{3} = 10\\]\ntriangles.\nType II: two perimeter vertices and one internal intersection. Consider an outer edge as a potential base. For each outer edge there are a fixed finite number of internal intersection points that together with that base produce triangles contained in the figure. A local inspection (or symmetry argument) shows there are \\(3\\) distinct interior-point choices per edge that yield distinct internal triangles, and counting over the \\(5\\) edges gives\n\\[5 \\times 3 = 15\\]\ntriangles of this type.\nType III: one perimeter vertex and two internal intersections. Around each outer vertex, the two nearby intersection points formed by the star lines create exactly one triangle together with that vertex (by symmetry and direct inspection). Hence there are\n\\[5\\]\ntriangles of this type.\nType IV: three internal intersection points. Some triangles are formed solely by three intersection points of the star’s diagonals. By symmetry and explicit counting of admissible intersection-triples one finds\n\\[5\\]\nsuch triangles.\n\n\n\n\n\n\nImportantTotal count\n\n\n\nSumming the above counts yields the total number of distinct triangles formed:\n\\[10 + 15 + 5 + 5 = 35.\\]"
+  },
+  {
+    "objectID": "posts/count-triangles-pentagon-star/index.html#conclusion",
+    "href": "posts/count-triangles-pentagon-star/index.html#conclusion",
+    "title": "Count the triangles in a five-sided star",
+    "section": "Conclusion",
+    "text": "Conclusion\nBy classifying triangles according to vertex types and exploiting the pentagon’s symmetry, one deduces that the pentagon with its inscribed pentagram contains exactly \\(35\\) distinct triangles."
   },
   {
     "objectID": "posts/first-to-call-fifty/index.html",
@@ -434,95 +406,32 @@
     "text": "Conclusion\nThe first player wins with perfect play by starting at \\(6\\) and then repeatedly adding \\(11\\) (after the opponent moves), following the sequence \\(6, 17, 28, 39, 50\\). The winning positions are exactly those congruent to \\(6 \\pmod{11}\\).\n\n\n\n\n\n\nNoteGeneralization\n\n\n\nThe same backward-induction method generalizes: if on each move a player may add between \\(1\\) and \\(M\\), and the target is \\(T\\), then winning positions are those congruent to \\(r \\pmod{M+1}\\) where \\(r\\) is the smallest positive integer such that \\(T \\equiv r \\pmod{M+1}\\) and that is reachable from a legal initial move."
   },
   {
-    "objectID": "posts/count-triangles-pentagon-star/index.html",
-    "href": "posts/count-triangles-pentagon-star/index.html",
-    "title": "Count the triangles in a five-sided star",
+    "objectID": "posts/debugging-pods-kubernetes/index.html",
+    "href": "posts/debugging-pods-kubernetes/index.html",
+    "title": "Debugging pods in a Kubernetes cluster",
     "section": "",
-    "text": "Count the number of distinct triangles formed when a regular pentagram is drawn inside a regular pentagon by connecting every second vertex (i.e., draw the five-pointed star formed by skipping one vertex each time).\nThe figure consists of a regular pentagon with its five vertices connected every second vertex, producing the familiar five-pointed star (pentagram) whose intersecting diagonals create five interior intersection points."
+    "text": "Pods are the smallest deployable units in Kubernetes and critical to application functionality. Debugging pods helps ensure applications run smoothly, scale seamlessly, and use cluster resources effectively.\n\n\n\nKubernetes cluster architecture\n\n\nThis article helps Kubernetes cluster administrators and developers diagnose and troubleshoot pod issues. After reading, you will be able to:\n\nInspect pod status in a cluster.\nAnalyze logs for debugging.\nExecute shell commands within containers.\nUse ephemeral containers for interactive debugging."
   },
   {
-    "objectID": "posts/count-triangles-pentagon-star/index.html#problem",
-    "href": "posts/count-triangles-pentagon-star/index.html#problem",
-    "title": "Count the triangles in a five-sided star",
+    "objectID": "posts/debugging-pods-kubernetes/index.html#overview",
+    "href": "posts/debugging-pods-kubernetes/index.html#overview",
+    "title": "Debugging pods in a Kubernetes cluster",
     "section": "",
-    "text": "Count the number of distinct triangles formed when a regular pentagram is drawn inside a regular pentagon by connecting every second vertex (i.e., draw the five-pointed star formed by skipping one vertex each time).\nThe figure consists of a regular pentagon with its five vertices connected every second vertex, producing the familiar five-pointed star (pentagram) whose intersecting diagonals create five interior intersection points."
+    "text": "Pods are the smallest deployable units in Kubernetes and critical to application functionality. Debugging pods helps ensure applications run smoothly, scale seamlessly, and use cluster resources effectively.\n\n\n\nKubernetes cluster architecture\n\n\nThis article helps Kubernetes cluster administrators and developers diagnose and troubleshoot pod issues. After reading, you will be able to:\n\nInspect pod status in a cluster.\nAnalyze logs for debugging.\nExecute shell commands within containers.\nUse ephemeral containers for interactive debugging."
   },
   {
-    "objectID": "posts/count-triangles-pentagon-star/index.html#strategy",
-    "href": "posts/count-triangles-pentagon-star/index.html#strategy",
-    "title": "Count the triangles in a five-sided star",
-    "section": "Strategy",
-    "text": "Strategy\nOutline of the counting method:\n\nClassify triangles by the types of their vertices: whether a vertex lies on the outer pentagon (“perimeter vertex”) or at an intersection point formed by the pentagram (“internal point”).\nUse the \\(5\\)-fold rotational symmetry to count representatives of each class and multiply appropriately; verify there is no double counting.\nWhere necessary, examine local configurations around one vertex/edge and propagate by symmetry."
+    "objectID": "posts/debugging-pods-kubernetes/index.html#prerequisites",
+    "href": "posts/debugging-pods-kubernetes/index.html#prerequisites",
+    "title": "Debugging pods in a Kubernetes cluster",
+    "section": "Prerequisites",
+    "text": "Prerequisites\nBefore starting, verify that you have:\n\nAccess to a Kubernetes cluster with running pods.\nSufficient permissions to execute kubectl commands."
   },
   {
-    "objectID": "posts/count-triangles-pentagon-star/index.html#solution",
-    "href": "posts/count-triangles-pentagon-star/index.html#solution",
-    "title": "Count the triangles in a five-sided star",
-    "section": "Solution",
-    "text": "Solution\nWe proceed by enumerating triangle types.\nType I: three perimeter vertices. Choose any \\(3\\) of the \\(5\\) outer vertices. This gives\n\\[\\binom{5}{3} = 10\\]\ntriangles.\nType II: two perimeter vertices and one internal intersection. Consider an outer edge as a potential base. For each outer edge there are a fixed finite number of internal intersection points that together with that base produce triangles contained in the figure. A local inspection (or symmetry argument) shows there are \\(3\\) distinct interior-point choices per edge that yield distinct internal triangles, and counting over the \\(5\\) edges gives\n\\[5 \\times 3 = 15\\]\ntriangles of this type.\nType III: one perimeter vertex and two internal intersections. Around each outer vertex, the two nearby intersection points formed by the star lines create exactly one triangle together with that vertex (by symmetry and direct inspection). Hence there are\n\\[5\\]\ntriangles of this type.\nType IV: three internal intersection points. Some triangles are formed solely by three intersection points of the star’s diagonals. By symmetry and explicit counting of admissible intersection-triples one finds\n\\[5\\]\nsuch triangles.\n\n\n\n\n\n\nImportantTotal count\n\n\n\nSumming the above counts yields the total number of distinct triangles formed:\n\\[10 + 15 + 5 + 5 = 35.\\]"
-  },
-  {
-    "objectID": "posts/count-triangles-pentagon-star/index.html#conclusion",
-    "href": "posts/count-triangles-pentagon-star/index.html#conclusion",
-    "title": "Count the triangles in a five-sided star",
-    "section": "Conclusion",
-    "text": "Conclusion\nBy classifying triangles according to vertex types and exploiting the pentagon’s symmetry, one deduces that the pentagon with its inscribed pentagram contains exactly \\(35\\) distinct triangles."
-  },
-  {
-    "objectID": "posts/joy-of-useless-pursuits/index.html",
-    "href": "posts/joy-of-useless-pursuits/index.html",
-    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
-    "section": "",
-    "text": "The irony of the fact that this image is generated by an AI, although the prompt is by the author!\nThere’s something deeply revealing about watching a mathematician’s eyes light up when they discuss AI. While lawyers panic and consultants scramble to prove their continued relevance, the pure theorist leans forward with genuine excitement: Finally, a research assistant that never gets tired of my questions!\nThis split reaction tells us everything we need to know about who will thrive when artificial minds reshape our world. The answer isn’t what Silicon Valley prophets would have us believe."
-  },
-  {
-    "objectID": "posts/joy-of-useless-pursuits/index.html#the-beautiful-futility-of-pure-thought",
-    "href": "posts/joy-of-useless-pursuits/index.html#the-beautiful-futility-of-pure-thought",
-    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
-    "section": "The beautiful futility of pure thought",
-    "text": "The beautiful futility of pure thought\nImagine walking through the corridors of École Normale Supérieure in Paris, where young minds wrestle with mathematical abstractions that have no immediate use, no clear path to profit, no obvious benefit to humanity’s material condition. These students are doing something our productivity-obsessed age considers almost scandalous: they’re thinking for the pure joy of it.\nWhen AI arrives to handle the world’s practical problems, these “impractical” souls will simply continue their work, now aided by silicon minds that can crunch numbers while leaving the deeper mysteries intact. They were never competing with machines because they were never doing mechanical work. They were always doing something fundamentally different: experiencing wonder.\n\nThe crisis that’s coming — and it is coming — will not be economic in the traditional sense. It will be existential. What happens to a species that has spent centuries defining human worth through economic utility when that utility vanishes overnight?"
-  },
-  {
-    "objectID": "posts/joy-of-useless-pursuits/index.html#the-terrible-honesty-of-obsolescence",
-    "href": "posts/joy-of-useless-pursuits/index.html#the-terrible-honesty-of-obsolescence",
-    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
-    "section": "The terrible honesty of obsolescence",
-    "text": "The terrible honesty of obsolescence\nEvery profession tells itself a story about its irreplaceable value. Lawyers speak of nuanced judgment, consultants of strategic insight, and managers of human leadership. But AI is offering us a terrible honesty: much of what we’ve called skilled work was always pattern recognition dressed up in professional clothing.\nThe panic spreading through corner offices and conference rooms isn’t really about unemployment. It’s about identity collapse. These people built their sense of self around being better than others at economically valuable tasks. AI isn’t just taking their jobs; it’s revealing that their jobs were already mechanical — the mechanism just happened to be running inside their skulls instead of on silicon chips.\nMeanwhile, in small rooms around the world, people who society has always considered slightly mad continue their work undisturbed. The number theorist exploring prime distributions, the poet playing with language, the philosopher questioning the nature of consciousness — they greet our artificial future with curiosity rather than dread because they never confused their value with their productivity."
-  },
-  {
-    "objectID": "posts/joy-of-useless-pursuits/index.html#the-fraud-of-subsidized-serenity",
-    "href": "posts/joy-of-useless-pursuits/index.html#the-fraud-of-subsidized-serenity",
-    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
-    "section": "The fraud of subsidized serenity",
-    "text": "The fraud of subsidized serenity\nWe often point to Scandinavian happiness as a model for post-work society, but this misses something crucial. Although home to serious philosophy, literature, and math, Nordic contentment is built on oil wealth and resource extraction. Similarly, Swiss philosophical tranquility rests on centuries of banking profits. These societies haven’t transcended economics — they’ve simply been wealthy enough to afford the illusion of transcendence.\nWhen AI disrupts the economic foundations that fund their social safety nets, when oil becomes worthless and algorithms handle financial services, these carefully constructed paradises may crumble faster than anyone expects. Their happiness was always contingent, always dependent on the very economic systems they appeared to have moved beyond.\n\nTrue resilience lies elsewhere — in those places where intellectual fire has burned bright even in material darkness."
-  },
-  {
-    "objectID": "posts/joy-of-useless-pursuits/index.html#the-underground-rivers-of-wisdom",
-    "href": "posts/joy-of-useless-pursuits/index.html#the-underground-rivers-of-wisdom",
-    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
-    "section": "The underground rivers of wisdom",
-    "text": "The underground rivers of wisdom\nThere’s a reason mathematics flourished in ancient India despite economic hardship, why poetry survived centuries of Persian upheaval, why Jewish scholarship thrived in ghettos across Europe. These traditions understood something we’ve forgotten: that the pursuit of truth and beauty needs no external justification.\nWalk into the Chennai Mathematical Institute, where brilliant minds work with minimal resources but maximum passion. Visit the institutes of Eastern Europe, where scholars produced world-changing insights while their governments collapsed around them. These are laboratories of a different kind of human development — one that doesn’t depend on venture capital or government subsidies, but on something deeper and more durable.\n\nThe people in these traditions don’t pursue knowledge because it might lead to patents or profits. They pursue it because the alternative — a life without wonder — is unimaginable."
-  },
-  {
-    "objectID": "posts/joy-of-useless-pursuits/index.html#the-great-returning",
-    "href": "posts/joy-of-useless-pursuits/index.html#the-great-returning",
-    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
-    "section": "The great returning",
-    "text": "The great returning\nWhat’s about to happen may not be progress in the way we usually understand it, but rather a great returning. The civilizations poised to thrive in the AI age are not those rising now through industrial might, but those that were once great because they understood what makes humans human.\nAncient Athens didn’t fund philosophy because it generated economic growth. The Islamic Golden Age didn’t support mathematics because it improved trade efficiency. Vedic India didn’t develop complex philosophical systems to boost agricultural output. These civilizations invested in human intellectual and spiritual development because they recognized it as intrinsically valuable.\nThe industrial age convinced us to forget this wisdom. We learned to develop human potential instrumentally — education to create workers, research to generate competitive advantage, and even happiness policies to boost productivity. But when AI eliminates the economic rationale for human development, these instrumental approaches lose their foundation.\n\nSocieties that never lost sight of why human consciousness matters — beyond its economic utility — will find themselves not scrambling to create meaning, but simply continuing to pursue what they always valued."
-  },
-  {
-    "objectID": "posts/joy-of-useless-pursuits/index.html#the-physics-of-wonder",
-    "href": "posts/joy-of-useless-pursuits/index.html#the-physics-of-wonder",
-    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
-    "section": "The physics of wonder",
-    "text": "The physics of wonder\nHere’s what AI optimists and pessimists both miss: Artificial Intelligence isn’t humanity’s replacement, but its liberation. Not from work — that’s the shallow reading — but from the illusion that our value lies in our usefulness.\nPicture an AI tutor working with a child to rediscover the quadratic formula. There’s no rush, no economic pressure, no competition with other students. The AI provides just enough guidance to keep the child in that magical space between confusion and insight. When understanding finally dawns, the joy on that child’s face is purely human — the delight of a conscious mind encountering truth for the first time.\nThis is what we’re moving toward: a world where learning becomes play, where research becomes art, where the ancient human love of pattern and beauty can flourish without apologizing for its uselessness.\nThe civilizations ready for this transition are not those with the most advanced technology, but those that have maintained their appreciation for what the Greeks called theoria — the contemplation of truth for its own sake."
-  },
-  {
-    "objectID": "posts/joy-of-useless-pursuits/index.html#the-deepest-economics",
-    "href": "posts/joy-of-useless-pursuits/index.html#the-deepest-economics",
-    "title": "The joy of useless pursuits: why ancient wisdom will outlast AI",
-    "section": "The deepest economics",
-    "text": "The deepest economics\nThere’s a beautiful irony waiting to unfold. The countries that prioritize happiness, health, and intellectual contribution for their own sake — rather than as inputs to economic output — may find themselves not just spiritually richer, but materially more resilient as well.\n\nThese three elements form the true foundation of any economy: flourishing consciousness, vital bodies, creative minds. We’ve spent centuries treating them as byproducts of economic activity, when in fact they are its source.\n\nWhen the age of artificial intelligence fully arrives, the societies that remember this truth will discover something remarkable: they were preparing for the future all along, not by racing toward it, but by preserving what was always most valuable about being human.\nThe future belongs not to those who can compete with machines, but to those who remember why consciousness itself is worth celebrating. In our rush toward artificial minds, the deepest victory may belong to those who never forgot the irreplaceable miracle of the natural ones we already possess.\n\nAs humans, the return to useless pursuits might be our only true superpower."
+    "objectID": "posts/debugging-pods-kubernetes/index.html#debugging-pods-in-a-kubernetes-cluster",
+    "href": "posts/debugging-pods-kubernetes/index.html#debugging-pods-in-a-kubernetes-cluster",
+    "title": "Debugging pods in a Kubernetes cluster",
+    "section": "Debugging pods in a Kubernetes cluster",
+    "text": "Debugging pods in a Kubernetes cluster\nThe following sections describe common debugging techniques. Use these techniques sequentially or combine them based on your specific scenario.\n\n1. What does pod status tell you?\nBegin debugging by checking the status of your pods.\nTo list all pods:\nkubectl get pods\nTo list pods in a specific namespace:\nkubectl get pods --namespace=&lt;namespace-name&gt;\nExample:\nkubectl get pods --namespace=default\nExpected output:\nNAME                                READY   STATUS             RESTARTS   AGE\nhello-node-7b87cd5f68-2wp4m        1/1     Running            0          21m\nnginx-deployment-66b6c48dd5-8k4h2  0/1     Pending            0          5m\nredis-master-58db8984f-xp4c8       0/1     ImagePullBackOff   0          2m\n\n\n\n\n\n\nTip\n\n\n\nIf a pod is stuck in Pending status, check cluster resource availability by running the following command:\nkubectl describe node &lt;node-name&gt;\n\n\nFor a graphical interface, use the Kubernetes dashboard:\n\nOpen the Kubernetes dashboard.\nNavigate to the Pods section.\nSelect a pod to view its details.\n\n\n\n\nPods in a Kubernetes dashboard\n\n\n\n\n2. What do the logs reveal?\nLogs help identify what a container is doing or why it failed.\nTo view logs from all containers in a pod:\nkubectl logs &lt;pod-name&gt; --all-containers=true\nTo view logs from a specific container:\nkubectl logs &lt;pod-name&gt; -c &lt;container-name&gt;\n\n\n\n\n\n\nNote\n\n\n\nFor pods with a single container, omit the container name.\n\n\nExample:\nkubectl logs hello-node-7b87cd5f68-2wp4m\nExpected output:\nI0715 06:51:04.198447       1 log.go:195] Started HTTP server on port 8080\nI0715 06:51:04.198572       1 log.go:195] Started UDP server on port 8081\n\n\n\n\n\n\nTip\n\n\n\nFor pods in CrashLoopBackOff status, check logs with the --previous flag to see the last container’s logs before it crashed:\nkubectl logs &lt;pod-name&gt; --previous\n\n\n\n\n3. How do you inspect inside a container?\nInspect container state by running shell commands directly inside it.\nSyntax:\nkubectl exec &lt;pod-name&gt; -c &lt;container-name&gt; -- &lt;command&gt;\n\n\n\n\n\n\nNote\n\n\n\nIf not specified, commands run in the first container of the pod.\n\n\nCheck container environment variables:\nkubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- env\nExpected output:\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nHOSTNAME=nginx-deployment-66b6c48dd5-8k4h2\nNGINX_VERSION=1.21.1\nNJS_VERSION=0.6.1\nPKG_RELEASE=1~buster\nHOME=/root\nVerify network connectivity:\nkubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- curl -I localhost:80\nExpected output:\nHTTP/1.1 200 OK\nServer: nginx/1.21.1\nDate: Tue, 14 Jan 2025 10:15:23 GMT\nContent-Type: text/html\nContent-Length: 612\nConnection: keep-alive\nCheck running processes:\nkubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- ps aux\nExpected output:\nUSER    PID  %CPU  %MEM   VSZ   RSS TTY STAT START TIME COMMAND\nroot      1   0.0   0.1 10640  5548 ?   Ss   10:00 0:00 nginx: master process\nnginx    31   0.0   0.1 11088  5164 ?   S    10:00 0:00 nginx: worker process\n\n\n\n\n\n\nTip\n\n\n\nFor containers that crash immediately, create a copy of the pod with a sleep command:\nkubectl debug &lt;pod-name&gt; --copy-to=&lt;pod-name&gt;-debug --container=&lt;container-name&gt; -- sleep 1d\n\n\n\n\n4. When should you use ephemeral containers?\nEphemeral containers let you attach debugging tools to running pods without modifying the original containers. They are especially useful when a container’s image lacks a shell or debugging utilities.\nTo create an ephemeral debug container:\nkubectl debug &lt;pod-name&gt; -it --image=&lt;debug-image&gt;\nDebug networking issues using netshoot:\nkubectl debug nginx-deployment-66b6c48dd5-8k4h2 -it --image=nicolaka/netshoot\nExpected output:\nDefaulting debug container name to debugger-nx8j2.\nIf you don't see a command prompt, try pressing enter.\n~ # dig kubernetes.default.svc.cluster.local\n~ # curl -v telnet://nginx-service:80\n~ # tcpdump -i any port 80\nAnalyze memory usage with tools:\nkubectl debug redis-master-58db8984f-xp4c8 -it --image=ubuntu\nExpected output:\nDefaulting debug container name to debugger-7xj4d.\nIf you don't see a command prompt, try pressing enter.\nroot@redis-master-58db8984f-xp4c8:/# apt-get update\nroot@redis-master-58db8984f-xp4c8:/# apt-get install -y procps\nroot@redis-master-58db8984f-xp4c8:/# top\n...Memory usage details...\n\n\n\n\n\n\nTip\n\n\n\nFor pods with ImagePullBackOff status, verify the image name and registry credentials. Check image pull secrets using:\nkubectl get pod &lt;pod-name&gt; -o=jsonpath='{.spec.imagePullSecrets[0].name}'"
   },
   {
     "objectID": "posts/browserstack-doc-analysis/index.html",
@@ -884,7 +793,7 @@
   {
     "objectID": "documentation.html",
     "href": "documentation.html",
-    "title": "Documentation",
+    "title": "Technical Documentation",
     "section": "",
     "text": "Open source technical documentation and published articles:\n\nSUSE Linux Enterprise - Modular Documentation\nSUSE Linux Enterprise - Legacy Documentation\nSUSE Linux Enterprise - Compliance Documentation\nRed Hat OpenShift - CI/CD Pipelines Documentation\nFusionCharts - Weather Dashboard using Vue.js"
   }

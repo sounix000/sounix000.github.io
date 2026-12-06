@@ -1,7 +1,7 @@
 ---
 title: "Souvik Sarkar"
 image: images/logo.png
-subtitle: Cryptography | Security | Linux
+subtitle: (Cryptography | Security | Linux) Documentation
 about:
   template: jolla
   links:
@@ -9,7 +9,7 @@ about:
     #   text: Software
     #   href: software.qmd
     - icon: file-pdf
-      text: Documentation
+      text: Technical Documentation
       href: documentation.qmd
     - icon: linkedin
       text: LinkedIn
