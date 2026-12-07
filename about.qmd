@@ -1,7 +1,7 @@
 ---
 title: "Souvik Sarkar"
 image: images/logo.png
-subtitle: (Cryptography | Security | Linux) Documentation
+subtitle: Cryptography | Security | Linux
 about:
   template: jolla
   links:
