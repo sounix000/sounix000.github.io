@@ -2,7 +2,7 @@
 title: "Technical Documentation"
 ---
 
-Open source technical documentation and published articles:
+Merged pull requests for professional open source technical documentation, grouped by repositories:
 
 - [SUSE Linux Enterprise - Modular Documentation](https://github.com/SUSE/doc-modular/pulls?q=is%3Apr+author%3Asounix000+is%3Aclosed)
 
@@ -12,4 +12,3 @@ Open source technical documentation and published articles:
 
 - [Red Hat OpenShift - CI/CD Pipelines Documentation](https://github.com/openshift/openshift-docs/pulls?q=is%3Apr+is%3Aclosed+author%3Asounix000)
 
-- [FusionCharts - Weather Dashboard using Vue.js](https://www.smashingmagazine.com/2019/02/interactive-weather-dashboard-api-vue-js/)

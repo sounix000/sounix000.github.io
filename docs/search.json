@@ -795,6 +795,6 @@
     "href": "documentation.html",
     "title": "Technical Documentation",
     "section": "",
-    "text": "Open source technical documentation and published articles:\n\nSUSE Linux Enterprise - Modular Documentation\nSUSE Linux Enterprise - Legacy Documentation\nSUSE Linux Enterprise - Compliance Documentation\nRed Hat OpenShift - CI/CD Pipelines Documentation\nFusionCharts - Weather Dashboard using Vue.js"
+    "text": "Merged pull requests for professional open source technical documentation, grouped by repositories:\n\nSUSE Linux Enterprise - Modular Documentation\nSUSE Linux Enterprise - Legacy Documentation\nSUSE Linux Enterprise - Compliance Documentation\nRed Hat OpenShift - CI/CD Pipelines Documentation"
   }
 ]
