@@ -795,6 +795,6 @@
     "href": "documentation.html",
     "title": "Technical Documentation",
     "section": "",
-    "text": "Merged pull requests for professional open source technical documentation, grouped by repositories:\n\nSUSE Linux Enterprise - Modular Documentation\nSUSE Linux Enterprise - Legacy Documentation\nSUSE Linux Enterprise - Compliance Documentation\nRed Hat OpenShift - CI/CD Pipelines Documentation"
+    "text": "Merged pull requests to open source technical documentation, grouped by repositories (written as part of my employment):\n\nSUSE Linux Enterprise - Modular Documentation\nSUSE Linux Enterprise - Legacy Documentation\nSUSE Linux Enterprise - Compliance Documentation\nRed Hat OpenShift - CI/CD Pipelines Documentation\n\n\nWhile working at FusionCharts, an article of mine was published at Smashing Magazine - a popular publication for frontend developers: Using Vue.js To Create An Interactive Weather Dashboard With APIs"
   }
 ]
