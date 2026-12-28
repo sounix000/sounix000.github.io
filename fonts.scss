@@ -1,0 +1,4 @@
+/*-- scss:defaults --*/
+// Flatly and Darkly import Lato from Google Fonts; _brand.yml replaces it
+// everywhere, so skip the unused download.
+$web-font-path: false;

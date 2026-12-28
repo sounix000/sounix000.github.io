@@ -21,8 +21,12 @@ website:
 format:
   html:
     theme:
-      light: [flatly, brand]
-      dark: [darkly, brand]
+      light: [flatly, brand, fonts.scss]
+      dark: [darkly, brand, fonts.scss]
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+    include-in-header: mathjax-stix.html
 
 
 
