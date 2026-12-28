@@ -10,13 +10,13 @@ about:
     #   href: software.qmd
     - icon: file-pdf
       text: Technical Documentation
-      href: documentation.qmd
+      href: technical-documentation.qmd
     - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/sounix000
-    # - icon: file-pdf
-    #   text: Resume
-    #   href: resume/souvik_sarkar_resume.pdf
+    - icon: file-pdf
+      text: Resume
+      href: resume/souvik_sarkar_resume.pdf
     - icon: envelope
       text: Email
       href: mailto:sounix000@gmail.com
