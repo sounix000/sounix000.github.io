@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2020-11-12  
+Topic: Software  
 URL: https://cuimri.com/posts/rest-vs-soap/
 
 > A practical decision guide for choosing between SOAP and REST web services.

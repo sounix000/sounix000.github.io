@@ -1,5 +1,6 @@
 #+title: Verified, not true
 #+date: 2026-07-17
+#+filetags: :software:
 #+options: toc:2
 #+description: On the widening gap between a system that checks out and one that's actually right, now that proof itself is getting cheap.
 #+bibliography: references.bib

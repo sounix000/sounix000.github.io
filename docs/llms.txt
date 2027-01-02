@@ -1,35 +1,42 @@
 # cuimri.com
 
-> Website of Souvik Sarkar: mathematics (proofs, combinatorics, game theory), code, technical writing and essays.
+> Website of Souvik Sarkar: posts on mathematics (proofs, combinatorics, game theory), software, documentation and philosophy.
 
 Every page has a Markdown copy: the page's URL with `index.md` in place of the trailing `/`, or `.md` in place of `.html`. Math is LaTeX between `$` or `$$`.
 
 ## Posts
 
-- [Your AGENTS.md is rotting](https://cuimri.com/posts/agents-md-is-rotting/index.md): On why the file that tells your AI agent how to work goes false without anyone noticing, and the difference between the rules a script can catch and the ones that still need a person. (2026-09-11)
-- [Verified, not true](https://cuimri.com/posts/verified-not-true/index.md): On the widening gap between a system that checks out and one that's actually right, now that proof itself is getting cheap. (2026-07-17)
-- [A necessary condition for Mersenne primes](https://cuimri.com/posts/mersenne-prime-sieve/index.md): A clean proof that composite exponents can never yield a Mersenne prime. (2026-05-07)
-- [First to call 50: winning strategy using backward induction](https://cuimri.com/posts/first-to-call-fifty/index.md): Solving a number-calling game with backward induction and modular arithmetic. (2026-04-13)
-- [Counting unordered pairs: three perspectives on C(n,2)](https://cuimri.com/posts/counting-unordered-pairs/index.md): Three different proofs of C(n,2), from a checkerboard table to overcounting and dividing. (2026-03-18)
-- [Count the triangles in a five-sided star](https://cuimri.com/posts/count-triangles-pentagon-star/index.md): Counting all 35 triangles hidden inside a pentagon and its inscribed pentagram. (2026-02-09)
-- [The joy of useless pursuits: why ancient wisdom will outlast AI](https://cuimri.com/posts/joy-of-useless-pursuits/index.md): Why civilizations that value knowledge for its own sake are best placed to survive AI. (2024-07-12)
-- [An opinionated approach to software documentation](https://cuimri.com/posts/fixing-software-documentation/index.md): Why documentation fails when stakeholders never align, and a framework to fix it. (2023-02-10)
-- [Debugging pods in a Kubernetes cluster](https://cuimri.com/posts/debugging-pods-kubernetes/index.md): A field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster. (2023-02-06)
-- [A brief analysis of BrowserStack's documentation](https://cuimri.com/posts/browserstack-doc-analysis/index.md): A technical writer's nitpicks on BrowserStack's documentation, from admonitions to IA. (2022-10-27)
-- [Test automation using Selenium, BrowserStack, and GitHub](https://cuimri.com/posts/test-automation-selenium/index.md): Automating browser tests with Selenium, BrowserStack, and GitHub Actions CI. (2022-10-24)
-- [How to not lose in tic-tac-toe](https://cuimri.com/posts/tic-tac-toe/index.md): Simple strategies to never lose a game of tic-tac-toe. (2020-11-16)
-- [Landmark detection using Google Cloud and Vision API](https://cuimri.com/posts/google-cloud-vision-api/index.md): A hands-on tutorial for landmark detection using Google Cloud Storage and Vision API. (2020-11-14)
-- [Choosing between REST and SOAP](https://cuimri.com/posts/rest-vs-soap/index.md): A practical decision guide for choosing between SOAP and REST web services. (2020-11-12)
-- [Reviewing a Java code snippet](https://cuimri.com/posts/java-code-review/index.md): Reviewing and refactoring a Java string-frequency counter for clarity and efficiency. (2020-11-09)
-- [Principles of my life](https://cuimri.com/posts/life-principles/index.md): A short list of personal rules across body, mind, work, money, and relationships. (2020-07-10)
+- [Your AGENTS.md is rotting](https://cuimri.com/posts/agents-md-is-rotting/index.md): On why the file that tells your AI agent how to work goes false without anyone noticing, and the difference between the rules a script can catch and the ones that still need a person. (2026-09-11; Documentation)
+- [Verified, not true](https://cuimri.com/posts/verified-not-true/index.md): On the widening gap between a system that checks out and one that's actually right, now that proof itself is getting cheap. (2026-07-17; Software)
+- [A necessary condition for Mersenne primes](https://cuimri.com/posts/mersenne-prime-sieve/index.md): A clean proof that composite exponents can never yield a Mersenne prime. (2026-05-07; Mathematics)
+- [First to call 50: winning strategy using backward induction](https://cuimri.com/posts/first-to-call-fifty/index.md): Solving a number-calling game with backward induction and modular arithmetic. (2026-04-13; Mathematics)
+- [Counting unordered pairs: three perspectives on C(n,2)](https://cuimri.com/posts/counting-unordered-pairs/index.md): Three different proofs of C(n,2), from a checkerboard table to overcounting and dividing. (2026-03-18; Mathematics)
+- [Count the triangles in a five-sided star](https://cuimri.com/posts/count-triangles-pentagon-star/index.md): Counting all 35 triangles hidden inside a pentagon and its inscribed pentagram. (2026-02-09; Mathematics)
+- [The joy of useless pursuits: why ancient wisdom will outlast AI](https://cuimri.com/posts/joy-of-useless-pursuits/index.md): Why civilizations that value knowledge for its own sake are best placed to survive AI. (2024-07-12; Philosophy)
+- [An opinionated approach to software documentation](https://cuimri.com/posts/fixing-software-documentation/index.md): Why documentation fails when stakeholders never align, and a framework to fix it. (2023-02-10; Documentation)
+- [Debugging pods in a Kubernetes cluster](https://cuimri.com/posts/debugging-pods-kubernetes/index.md): A field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster. (2023-02-06; Software)
+- [A brief analysis of BrowserStack's documentation](https://cuimri.com/posts/browserstack-doc-analysis/index.md): A technical writer's nitpicks on BrowserStack's documentation, from admonitions to IA. (2022-10-27; Documentation)
+- [Test automation using Selenium, BrowserStack, and GitHub](https://cuimri.com/posts/test-automation-selenium/index.md): Automating browser tests with Selenium, BrowserStack, and GitHub Actions CI. (2022-10-24; Software)
+- [How to not lose in tic-tac-toe](https://cuimri.com/posts/tic-tac-toe/index.md): Simple strategies to never lose a game of tic-tac-toe. (2020-11-16; Mathematics)
+- [Landmark detection using Google Cloud and Vision API](https://cuimri.com/posts/google-cloud-vision-api/index.md): A hands-on tutorial for landmark detection using Google Cloud Storage and Vision API. (2020-11-14; Software)
+- [Choosing between REST and SOAP](https://cuimri.com/posts/rest-vs-soap/index.md): A practical decision guide for choosing between SOAP and REST web services. (2020-11-12; Software)
+- [Reviewing a Java code snippet](https://cuimri.com/posts/java-code-review/index.md): Reviewing and refactoring a Java string-frequency counter for clarity and efficiency. (2020-11-09; Software)
+- [Principles of my life](https://cuimri.com/posts/life-principles/index.md): A short list of personal rules across body, mind, work, money, and relationships. (2020-07-10; Philosophy)
 
 ## Pages
 
 - [About](https://cuimri.com/about.md)
+- [Resume](https://cuimri.com/resume.md)
 - [Software](https://cuimri.com/software.md)
 - [Technical Documentation](https://cuimri.com/technical-documentation.md)
+- [Topics (posts by category)](https://cuimri.com/topics.md)
+- [Topic: Mathematics](https://cuimri.com/topics/mathematics.md)
+- [Topic: Software](https://cuimri.com/topics/software.md)
+- [Topic: Documentation](https://cuimri.com/topics/documentation.md)
+- [Topic: Philosophy](https://cuimri.com/topics/philosophy.md)
 
 ## Optional
 
 - [All posts in one file](https://cuimri.com/llms-full.txt)
 - [RSS feed](https://cuimri.com/index.xml)
+- [Resume (PDF)](https://cuimri.com/resume/souvik_sarkar_resume.pdf)

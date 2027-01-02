@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2020-11-16  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/tic-tac-toe/
 
 > Simple strategies to never lose a game of tic-tac-toe.

@@ -1,5 +1,6 @@
 #+title: Your AGENTS.md is rotting
 #+date: 2026-09-11
+#+filetags: :documentation:
 #+options: toc:2
 #+description: On why the file that tells your AI agent how to work goes false without anyone noticing, and the difference between the rules a script can catch and the ones that still need a person.
 #+bibliography: references.bib

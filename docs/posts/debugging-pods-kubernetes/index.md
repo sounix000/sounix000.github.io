@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2023-02-06  
+Topic: Software  
 URL: https://cuimri.com/posts/debugging-pods-kubernetes/
 
 > A field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster.

@@ -1,5 +1,6 @@
 #+title: A necessary condition for Mersenne primes
 #+date: 2026-05-07
+#+filetags: :mathematics:
 #+description: A clean proof that composite exponents can never yield a Mersenne prime.
 
 * What are Mersenne primes?

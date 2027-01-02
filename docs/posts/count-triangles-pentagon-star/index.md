@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2026-02-09  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/count-triangles-pentagon-star/
 
 > Counting all 35 triangles hidden inside a pentagon and its inscribed pentagram.

@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2022-10-27  
+Topic: Documentation  
 URL: https://cuimri.com/posts/browserstack-doc-analysis/
 
 > A technical writer's nitpicks on BrowserStack's documentation, from admonitions to IA.

@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2026-03-18  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/counting-unordered-pairs/
 
 > Three different proofs of C(n,2), from a checkerboard table to overcounting and dividing.

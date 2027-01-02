@@ -1,5 +1,6 @@
 #+title: A brief analysis of BrowserStack's documentation
 #+date: 2022-10-27
+#+filetags: :documentation:
 #+description: A technical writer's nitpicks on BrowserStack's documentation, from admonitions to IA.
 
 Based on my 30-minute analysis of BrowserStack's documentation and comparing

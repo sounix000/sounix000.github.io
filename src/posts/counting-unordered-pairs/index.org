@@ -1,5 +1,6 @@
 #+title: Counting unordered pairs: three perspectives on C(n,2)
 #+date: 2026-03-18
+#+filetags: :mathematics:
 #+description: Three different proofs of C(n,2), from a checkerboard table to overcounting and dividing.
 
 * Problem statement

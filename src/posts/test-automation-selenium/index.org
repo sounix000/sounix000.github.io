@@ -1,5 +1,6 @@
 #+title: Test automation using Selenium, BrowserStack, and GitHub
 #+date: 2022-10-24
+#+filetags: :software:
 #+options: toc:2
 #+description: Automating browser tests with Selenium, BrowserStack, and GitHub Actions CI.
 

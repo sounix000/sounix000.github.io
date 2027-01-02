@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2026-04-13  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/first-to-call-fifty/
 
 > Solving a number-calling game with backward induction and modular arithmetic.

@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2024-07-12  
+Topic: Philosophy  
 URL: https://cuimri.com/posts/joy-of-useless-pursuits/
 
 > Why civilizations that value knowledge for its own sake are best placed to survive AI.

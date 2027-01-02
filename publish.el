@@ -3,7 +3,8 @@
 ;; Usage:  emacs --batch -Q -l publish.el -f cuimri-publish
 ;;   (or just `make')
 ;;
-;; Sources:  everything published lives in src/.  src/index.org is generated;
+;; Sources:  everything published lives in src/.  src/index.org,
+;;           src/topics.org and src/topics/*.org are generated;
 ;;           src/about.org etc. are pages; src/posts/<slug>/index.org are
 ;;           posts, with their images beside them.  Of src/resume/ only the
 ;;           PDF is published; src/images/ is kept as source, not published.
@@ -28,6 +29,26 @@
 (defconst cuimri-url "https://cuimri.com")
 (defconst cuimri-title "Curiosity | Imagination | Rigor")
 (defconst cuimri-description "Website of Souvik Sarkar")
+
+;; Every post has exactly one of these, as Org file tags
+;; (#+filetags: :software:).  Each has a page, /topics/<name>.html, listing
+;; its posts; /topics.html lists the pages, in this order.
+(defconst cuimri-categories
+  '(("mathematics" . "Mathematics")
+    ("software" . "Software")
+    ("documentation" . "Documentation")
+    ("philosophy" . "Philosophy")))
+
+(defvar cuimri--post-category (make-hash-table :test #'equal)
+  "Category of each post, keyed by its path relative to src/.")
+
+(defun cuimri-category (info)
+  "Category of the post being exported, or nil for a page."
+  (gethash (file-relative-name (plist-get info :input-file) cuimri-src)
+           cuimri--post-category))
+
+(defun cuimri-tag-html (cat)
+  (format "<a class=\"tag\" href=\"/topics/%s.html\">:%s:</a>" cat cat))
 
 (setq user-full-name "Souvik Sarkar"
       system-time-locale "C"            ; English day/month names in RSS
@@ -69,18 +90,25 @@
   (let ((title (org-export-data (plist-get info :title) info))
         (date (org-export-data (plist-get info :date) info)))
     (concat "<nav><a href=\"/\">cuimri.com</a> "
+            "<a href=\"/topics.html\">topics</a> "
             "<a href=\"/about.html\">about</a> "
             "<a href=\"/index.xml\">rss</a></nav>\n"
             (format "<h1>%s</h1>\n" title)
             (if (string-empty-p date) ""
-              (format "<p class=\"date\">%s</p>\n" date)))))
+              (format "<p class=\"date\">%s%s</p>\n" date
+                      (if-let* ((cat (cuimri-category info)))
+                          (concat " " (cuimri-tag-html cat))
+                        ""))))))
 
 (defun cuimri-postamble (info)
-  "A way back to the post list at the end of every page but the list."
-  (if (equal (file-relative-name (plist-get info :input-file) cuimri-src)
-             "index.org")
-      ""
-    "<p><a href=\"/\">← all posts</a></p>"))
+  "A way back at the end of a post (to the post list) or a topic page (to
+the topics).  Other pages are short and reached from the nav line."
+  (let ((rel (file-relative-name (plist-get info :input-file) cuimri-src)))
+    (cond ((string-prefix-p "posts/" rel)
+           "<p><a href=\"/\">← all posts</a></p>")
+          ((string-prefix-p "topics/" rel)
+           "<p><a href=\"/topics.html\">← all topics</a></p>")
+          (t ""))))
 
 ;;; Screenshots open at full size
 ;; A PNG wider than the column is shrunk to fit, which makes screenshots
@@ -287,6 +315,9 @@ from ox-html, so a plain derived-backend test would match both)."
     (concat "# " title "\n\n"
             "Author: " user-full-name "  \n"
             (if (string-empty-p date) "" (concat "Date: " date "  \n"))
+            (if-let* ((cat (cuimri-category info)))
+                (concat "Topic: " (cdr (assoc cat cuimri-categories)) "  \n")
+              "")
             "URL: " (cuimri-page-url (cuimri-rel info)) "\n\n"
             (if (org-string-nw-p desc) (concat "> " desc "\n\n") "")
             contents)))
@@ -397,6 +428,37 @@ from ox-html, so a plain derived-backend test would match both)."
 
 (add-to-list 'org-export-filter-final-output-functions #'cuimri-md-alternate)
 
+;;; Link previews
+;; Open Graph tags, so a link shared on LinkedIn and similar sites shows a
+;; card with the page's title and description.  No image: the site has none.
+
+(defun cuimri-attr (s)
+  "S escaped for a double-quoted HTML attribute."
+  (replace-regexp-in-string "\"" "&quot;" (org-html-encode-plain-text s) t t))
+
+(defun cuimri-open-graph (html backend info)
+  (if (not (cuimri-html-p backend)) html
+    (let* ((rel (cuimri-rel info))
+           (desc (plist-get info :description))
+           (tags
+            (concat
+             (format "<meta property=\"og:title\" content=\"%s\">\n"
+                     (cuimri-attr (org-export-data-with-backend
+                                   (plist-get info :title) 'ascii info)))
+             (if (org-string-nw-p desc)
+                 (format "<meta property=\"og:description\" content=\"%s\">\n"
+                         (cuimri-attr desc))
+               "")
+             (format "<meta property=\"og:url\" content=\"%s\">\n"
+                     (cuimri-page-url rel))
+             (format "<meta property=\"og:type\" content=\"%s\">\n"
+                     (if (string-prefix-p "posts/" rel) "article" "website"))
+             (format "<meta property=\"og:site_name\" content=\"%s\">\n"
+                     (cuimri-attr cuimri-title)))))
+      (replace-regexp-in-string "</head>" (concat tags "</head>") html t t))))
+
+(add-to-list 'org-export-filter-final-output-functions #'cuimri-open-graph)
+
 (defun cuimri-pages ()
   "Pages other than the index, as (FILE . TITLE), by file name."
   (mapcar (lambda (file)
@@ -414,24 +476,35 @@ from ox-html, so a plain derived-backend test would match both)."
   "Write docs/llms.txt (an index, per llmstxt.org) and docs/llms-full.txt."
   (with-temp-file (expand-file-name "llms.txt" cuimri-out)
     (insert "# cuimri.com\n\n"
-            "> Website of " user-full-name ": mathematics (proofs, "
-            "combinatorics, game theory), code, technical writing and essays.\n\n"
+            "> Website of " user-full-name ": posts on mathematics (proofs, "
+            "combinatorics, game theory), software, documentation and "
+            "philosophy.\n\n"
             "Every page has a Markdown copy: the page's URL with `index.md` "
             "in place of the trailing `/`, or `.md` in place of `.html`. "
             "Math is LaTeX between `$` or `$$`.\n\n"
             "## Posts\n\n")
     (dolist (p posts)
-      (insert (format "- [%s](%s/posts/%s/index.md): %s (%s)\n"
+      (insert (format "- [%s](%s/posts/%s/index.md): %s (%s; %s)\n"
                       (plist-get p :title) cuimri-url (plist-get p :slug)
-                      (plist-get p :description) (plist-get p :date))))
+                      (plist-get p :description) (plist-get p :date)
+                      (cdr (assoc (plist-get p :category) cuimri-categories)))))
     (insert "\n## Pages\n\n")
     (dolist (page (cuimri-pages))
       (insert (format "- [%s](%s)\n"
-                      (if (equal (car page) "about.org") "About" (cdr page))
+                      (pcase (car page)
+                        ("about.org" "About")
+                        ("resume.org" "Resume")
+                        ("topics.org" "Topics (posts by category)")
+                        (_ (cdr page)))
                       (cuimri-md-url (car page)))))
+    (dolist (c cuimri-categories)
+      (insert (format "- [Topic: %s](%s)\n" (cdr c)
+                      (cuimri-md-url (format "topics/%s.org" (car c))))))
     (insert "\n## Optional\n\n"
             (format "- [All posts in one file](%s/llms-full.txt)\n" cuimri-url)
-            (format "- [RSS feed](%s/index.xml)\n" cuimri-url)))
+            (format "- [RSS feed](%s/index.xml)\n" cuimri-url)
+            (format "- [Resume (PDF)](%s/resume/souvik_sarkar_resume.pdf)\n"
+                    cuimri-url)))
   (with-temp-file (expand-file-name "llms-full.txt" cuimri-out)
     (insert (mapconcat
              (lambda (p)
@@ -446,19 +519,27 @@ from ox-html, so a plain derived-backend test would match both)."
 ;;; Index page and RSS feed
 
 (defun cuimri-posts ()
-  "Posts as plists (:slug :title :date :description), newest first."
+  "Posts as plists (:slug :title :date :description :category), newest
+first.  Stops the build if a post lacks exactly one known category."
   (let (posts)
     (dolist (file (file-expand-wildcards
                    (expand-file-name "posts/*/index.org" cuimri-src)))
       (with-temp-buffer
         (insert-file-contents file)
         (org-mode)
-        (let ((kw (org-collect-keywords '("TITLE" "DATE" "DESCRIPTION"))))
+        (let* ((kw (org-collect-keywords '("TITLE" "DATE" "DESCRIPTION"
+                                           "FILETAGS")))
+               (tags (split-string (or (cadr (assoc "FILETAGS" kw)) "") ":" t
+                                   "[ \t]+")))
+          (unless (and (= (length tags) 1) (assoc (car tags) cuimri-categories))
+            (error "%s: need #+filetags: with exactly one of :%s:, not %S"
+                   file (mapconcat #'car cuimri-categories ": :") tags))
           (push (list :slug (file-name-nondirectory
                              (directory-file-name (file-name-directory file)))
                       :title (cadr (assoc "TITLE" kw))
                       :date (cadr (assoc "DATE" kw))
-                      :description (or (cadr (assoc "DESCRIPTION" kw)) ""))
+                      :description (or (cadr (assoc "DESCRIPTION" kw)) "")
+                      :category (car tags))
                 posts))))
     (sort posts (lambda (a b) (string> (plist-get a :date)
                                        (plist-get b :date))))))
@@ -471,12 +552,51 @@ from ox-html, so a plain derived-backend test would match both)."
             "#+description: " cuimri-description "\n\n"
             "#+attr_html: :class posts\n")
     (dolist (p posts)
-      (insert (format "- %s :: %s \\\\\n  %s\n"
-                      (plist-get p :date)
-                      (org-link-make-string
-                       (format "file:posts/%s/index.org" (plist-get p :slug))
-                       (plist-get p :title))
-                      (plist-get p :description))))))
+      (insert (cuimri-index-entry p t)))))
+
+(defun cuimri-index-entry (p with-tag &optional up)
+  "Post P as an item of a post list; WITH-TAG adds its category.  UP is
+the path from the list's file to src/ (\"../\" from src/topics/)."
+  (let ((up (or up "")))
+    (format "- %s :: %s%s \\\\\n  %s\n"
+            (plist-get p :date)
+            (org-link-make-string
+             (format "file:%sposts/%s/index.org" up (plist-get p :slug))
+             (plist-get p :title))
+            (if with-tag
+                (let ((cat (plist-get p :category)))
+                  (concat " " (org-link-make-string
+                               (format "file:%stopics/%s.org" up cat)
+                               (format ":%s:" cat))))
+              "")
+            (plist-get p :description))))
+
+(defun cuimri-write-topics (posts)
+  "Write src/topics.org, the list of categories, and src/topics/<cat>.org,
+the POSTS of each, newest first."
+  (let ((dir (expand-file-name "topics/" cuimri-src)))
+    (make-directory dir t)
+    (with-temp-file (expand-file-name "topics.org" cuimri-src)
+      (insert "# Generated by publish.el; edit that, not this.\n"
+              "#+title: Topics\n"
+              "#+description: Posts on " cuimri-url " by category\n\n")
+      (dolist (c cuimri-categories)
+        (insert (format "- %s (%d)\n"
+                        (org-link-make-string
+                         (format "file:topics/%s.org" (car c)) (cdr c))
+                        (seq-count (lambda (p) (equal (plist-get p :category)
+                                                      (car c)))
+                                   posts)))))
+    (dolist (c cuimri-categories)
+      (with-temp-file (expand-file-name (concat (car c) ".org") dir)
+        (insert "# Generated by publish.el; edit that, not this.\n"
+                "#+title: " (cdr c) "\n"
+                "#+description: Posts on " cuimri-url " about "
+                (downcase (cdr c)) "\n\n"
+                "#+attr_html: :class posts\n")
+        (dolist (p posts)
+          (when (equal (plist-get p :category) (car c))
+            (insert (cuimri-index-entry p nil "../"))))))))
 
 (defun cuimri-write-rss (posts)
   "Write docs/index.xml for POSTS."
@@ -497,6 +617,8 @@ from ox-html, so a plain derived-backend test would match both)."
                 (format "<link>%s</link>\n<guid>%s</guid>\n" link link)
                 (format "<pubDate>%s</pubDate>\n"
                         (format-time-string "%a, %d %b %Y %H:%M:%S GMT" time t))
+                (format "<category>%s</category>\n"
+                        (cdr (assoc (plist-get p :category) cuimri-categories)))
                 (format "<description>%s</description>\n"
                         (xml-escape-string (plist-get p :description)))
                 "</item>\n")))
@@ -516,6 +638,16 @@ from ox-html, so a plain derived-backend test would match both)."
          :recursive t
          :publishing-directory ,(expand-file-name "posts/" cuimri-out)
          :publishing-function org-html-publish-to-html)
+        ("topic-pages"
+         :base-directory ,(expand-file-name "topics/" cuimri-src)
+         :base-extension "org"
+         :publishing-directory ,(expand-file-name "topics/" cuimri-out)
+         :publishing-function org-html-publish-to-html)
+        ("topic-pages-md"
+         :base-directory ,(expand-file-name "topics/" cuimri-src)
+         :base-extension "org"
+         :publishing-directory ,(expand-file-name "topics/" cuimri-out)
+         :publishing-function cuimri-md-publish)
         ("post-files"
          :base-directory ,(expand-file-name "posts/" cuimri-src)
          :base-extension "png\\|jpe?g\\|gif\\|svg"
@@ -544,13 +676,19 @@ from ox-html, so a plain derived-backend test would match both)."
          :recursive t
          :publishing-directory ,(expand-file-name "posts/" cuimri-out)
          :publishing-function cuimri-md-publish)
-        ("site" :components ("pages" "posts" "pages-md" "posts-md"
-                             "post-files" "root-files" "resume"))))
+        ("site" :components ("pages" "posts" "topic-pages" "pages-md"
+                             "posts-md" "topic-pages-md" "post-files"
+                             "root-files" "resume"))))
 
 (defun cuimri-publish ()
   "Build the whole site into docs/."
   (let ((posts (cuimri-posts)))
+    (clrhash cuimri--post-category)
+    (dolist (p posts)
+      (puthash (format "posts/%s/index.org" (plist-get p :slug))
+               (plist-get p :category) cuimri--post-category))
     (cuimri-write-index posts)
+    (cuimri-write-topics posts)
     (org-publish "site" t)
     (cuimri-write-rss posts)
     (cuimri-write-llms posts)))

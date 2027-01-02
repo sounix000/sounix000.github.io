@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2026-09-11  
+Topic: Documentation  
 URL: https://cuimri.com/posts/agents-md-is-rotting/
 
 > On why the file that tells your AI agent how to work goes false without anyone noticing, and the difference between the rules a script can catch and the ones that still need a person.

@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2026-07-17  
+Topic: Software  
 URL: https://cuimri.com/posts/verified-not-true/
 
 > On the widening gap between a system that checks out and one that's actually right, now that proof itself is getting cheap.

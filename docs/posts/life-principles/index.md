@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2020-07-10  
+Topic: Philosophy  
 URL: https://cuimri.com/posts/life-principles/
 
 > A short list of personal rules across body, mind, work, money, and relationships.

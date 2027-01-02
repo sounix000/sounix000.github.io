@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2020-11-14  
+Topic: Software  
 URL: https://cuimri.com/posts/google-cloud-vision-api/
 
 > A hands-on tutorial for landmark detection using Google Cloud Storage and Vision API.

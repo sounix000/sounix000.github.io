@@ -10,7 +10,7 @@ EMACS ?= $(firstword $(wildcard /Applications/Emacs.app/Contents/MacOS/Emacs) em
 .PHONY: build serve resume clean
 
 build:
-	rm -rf docs
+	rm -rf docs .org-timestamps
 	$(EMACS) --batch -Q -l publish.el -f cuimri-publish
 
 serve: build
@@ -30,4 +30,4 @@ resume:
 	pdftocairo -svg $$d/fig.pdf $@ && rm -rf $$d
 
 clean:
-	rm -rf docs src/index.org .org-timestamps
+	rm -rf docs src/index.org src/topics.org src/topics .org-timestamps

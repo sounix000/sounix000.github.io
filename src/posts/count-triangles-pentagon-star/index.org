@@ -1,5 +1,6 @@
 #+title: Count the triangles in a five-sided star
 #+date: 2026-02-09
+#+filetags: :mathematics:
 #+description: Counting all 35 triangles hidden inside a pentagon and its inscribed pentagram.
 
 * Problem

@@ -1,5 +1,6 @@
 #+title: Landmark detection using Google Cloud and Vision API
 #+date: 2020-11-14
+#+filetags: :software:
 #+options: toc:2
 #+description: A hands-on tutorial for landmark detection using Google Cloud Storage and Vision API.
 

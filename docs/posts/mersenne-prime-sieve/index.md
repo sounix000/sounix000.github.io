@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2026-05-07  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/mersenne-prime-sieve/
 
 > A clean proof that composite exponents can never yield a Mersenne prime.

@@ -10,6 +10,7 @@
 <link>https://cuimri.com/posts/agents-md-is-rotting/</link>
 <guid>https://cuimri.com/posts/agents-md-is-rotting/</guid>
 <pubDate>Thu, 10 Sep 2026 18:30:00 GMT</pubDate>
+<category>Documentation</category>
 <description>On why the file that tells your AI agent how to work goes false without anyone noticing, and the difference between the rules a script can catch and the ones that still need a person.</description>
 </item>
 <item>
@@ -17,6 +18,7 @@
 <link>https://cuimri.com/posts/verified-not-true/</link>
 <guid>https://cuimri.com/posts/verified-not-true/</guid>
 <pubDate>Thu, 16 Jul 2026 18:30:00 GMT</pubDate>
+<category>Software</category>
 <description>On the widening gap between a system that checks out and one that&apos;s actually right, now that proof itself is getting cheap.</description>
 </item>
 <item>
@@ -24,6 +26,7 @@
 <link>https://cuimri.com/posts/mersenne-prime-sieve/</link>
 <guid>https://cuimri.com/posts/mersenne-prime-sieve/</guid>
 <pubDate>Wed, 06 May 2026 18:30:00 GMT</pubDate>
+<category>Mathematics</category>
 <description>A clean proof that composite exponents can never yield a Mersenne prime.</description>
 </item>
 <item>
@@ -31,6 +34,7 @@
 <link>https://cuimri.com/posts/first-to-call-fifty/</link>
 <guid>https://cuimri.com/posts/first-to-call-fifty/</guid>
 <pubDate>Sun, 12 Apr 2026 18:30:00 GMT</pubDate>
+<category>Mathematics</category>
 <description>Solving a number-calling game with backward induction and modular arithmetic.</description>
 </item>
 <item>
@@ -38,6 +42,7 @@
 <link>https://cuimri.com/posts/counting-unordered-pairs/</link>
 <guid>https://cuimri.com/posts/counting-unordered-pairs/</guid>
 <pubDate>Tue, 17 Mar 2026 18:30:00 GMT</pubDate>
+<category>Mathematics</category>
 <description>Three different proofs of C(n,2), from a checkerboard table to overcounting and dividing.</description>
 </item>
 <item>
@@ -45,6 +50,7 @@
 <link>https://cuimri.com/posts/count-triangles-pentagon-star/</link>
 <guid>https://cuimri.com/posts/count-triangles-pentagon-star/</guid>
 <pubDate>Sun, 08 Feb 2026 18:30:00 GMT</pubDate>
+<category>Mathematics</category>
 <description>Counting all 35 triangles hidden inside a pentagon and its inscribed pentagram.</description>
 </item>
 <item>
@@ -52,6 +58,7 @@
 <link>https://cuimri.com/posts/joy-of-useless-pursuits/</link>
 <guid>https://cuimri.com/posts/joy-of-useless-pursuits/</guid>
 <pubDate>Thu, 11 Jul 2024 18:30:00 GMT</pubDate>
+<category>Philosophy</category>
 <description>Why civilizations that value knowledge for its own sake are best placed to survive AI.</description>
 </item>
 <item>
@@ -59,6 +66,7 @@
 <link>https://cuimri.com/posts/fixing-software-documentation/</link>
 <guid>https://cuimri.com/posts/fixing-software-documentation/</guid>
 <pubDate>Thu, 09 Feb 2023 18:30:00 GMT</pubDate>
+<category>Documentation</category>
 <description>Why documentation fails when stakeholders never align, and a framework to fix it.</description>
 </item>
 <item>
@@ -66,6 +74,7 @@
 <link>https://cuimri.com/posts/debugging-pods-kubernetes/</link>
 <guid>https://cuimri.com/posts/debugging-pods-kubernetes/</guid>
 <pubDate>Sun, 05 Feb 2023 18:30:00 GMT</pubDate>
+<category>Software</category>
 <description>A field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster.</description>
 </item>
 <item>
@@ -73,6 +82,7 @@
 <link>https://cuimri.com/posts/browserstack-doc-analysis/</link>
 <guid>https://cuimri.com/posts/browserstack-doc-analysis/</guid>
 <pubDate>Wed, 26 Oct 2022 18:30:00 GMT</pubDate>
+<category>Documentation</category>
 <description>A technical writer&apos;s nitpicks on BrowserStack&apos;s documentation, from admonitions to IA.</description>
 </item>
 <item>
@@ -80,6 +90,7 @@
 <link>https://cuimri.com/posts/test-automation-selenium/</link>
 <guid>https://cuimri.com/posts/test-automation-selenium/</guid>
 <pubDate>Sun, 23 Oct 2022 18:30:00 GMT</pubDate>
+<category>Software</category>
 <description>Automating browser tests with Selenium, BrowserStack, and GitHub Actions CI.</description>
 </item>
 <item>
@@ -87,6 +98,7 @@
 <link>https://cuimri.com/posts/tic-tac-toe/</link>
 <guid>https://cuimri.com/posts/tic-tac-toe/</guid>
 <pubDate>Sun, 15 Nov 2020 18:30:00 GMT</pubDate>
+<category>Mathematics</category>
 <description>Simple strategies to never lose a game of tic-tac-toe.</description>
 </item>
 <item>
@@ -94,6 +106,7 @@
 <link>https://cuimri.com/posts/google-cloud-vision-api/</link>
 <guid>https://cuimri.com/posts/google-cloud-vision-api/</guid>
 <pubDate>Fri, 13 Nov 2020 18:30:00 GMT</pubDate>
+<category>Software</category>
 <description>A hands-on tutorial for landmark detection using Google Cloud Storage and Vision API.</description>
 </item>
 <item>
@@ -101,6 +114,7 @@
 <link>https://cuimri.com/posts/rest-vs-soap/</link>
 <guid>https://cuimri.com/posts/rest-vs-soap/</guid>
 <pubDate>Wed, 11 Nov 2020 18:30:00 GMT</pubDate>
+<category>Software</category>
 <description>A practical decision guide for choosing between SOAP and REST web services.</description>
 </item>
 <item>
@@ -108,6 +122,7 @@
 <link>https://cuimri.com/posts/java-code-review/</link>
 <guid>https://cuimri.com/posts/java-code-review/</guid>
 <pubDate>Sun, 08 Nov 2020 18:30:00 GMT</pubDate>
+<category>Software</category>
 <description>Reviewing and refactoring a Java string-frequency counter for clarity and efficiency.</description>
 </item>
 <item>
@@ -115,6 +130,7 @@
 <link>https://cuimri.com/posts/life-principles/</link>
 <guid>https://cuimri.com/posts/life-principles/</guid>
 <pubDate>Thu, 09 Jul 2020 18:30:00 GMT</pubDate>
+<category>Philosophy</category>
 <description>A short list of personal rules across body, mind, work, money, and relationships.</description>
 </item>
 </channel>

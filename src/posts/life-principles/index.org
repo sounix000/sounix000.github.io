@@ -1,5 +1,6 @@
 #+title: Principles of my life
 #+date: 2020-07-10
+#+filetags: :philosophy:
 #+description: A short list of personal rules across body, mind, work, money, and relationships.
 
 A short list of rules I try to actually live by, grouped by the areas of life

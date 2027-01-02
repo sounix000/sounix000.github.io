@@ -103,6 +103,9 @@ dl.posts {
 }
 dl.posts dt { color: var(--muted); }
 dl.posts dd { margin: 0; }
+/* A post's category, shown the way Org shows tags; it links to the
+   category's page. */
+a.tag, dl.posts a[href^="topics/"] { color: var(--muted); }
 /* On a phone the date column would squeeze the text: put the date on its
    own line above the title instead. */
 @media (max-width: 36em) {

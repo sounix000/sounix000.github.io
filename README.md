@@ -69,17 +69,20 @@ Emacs version as above.
 
     src/                  everything you edit
       about.org, software.org, technical-documentation.org    pages
+      resume.org          the resume as a web page
       posts/<slug>/index.org         one post
       posts/<slug>/images/           its images
       posts/<slug>/references.bib    its bibliography, if it cites anything
       style.css           the stylesheet
-      resume/             LaTeX resume; only the PDF is published
+      resume/             the resume as LaTeX, for the PDF
     docs/                 the built site; never edit by hand
     Makefile, publish.el  the build
 
 `src/posts/<slug>/index.org` is served at `https://cuimri.com/posts/<slug>/`,
 `src/about.org` at `/about.html`, the RSS feed at `/index.xml`. The post
-list on the home page is generated from the posts; don't write it by hand.
+list on the home page, the topics page (`/topics.html`) and one page per
+category (`/topics/<category>.html`) are generated from the posts; don't
+write them by hand.
 
 For AI tools and other programs, the build also writes a Markdown copy of
 every page (`/posts/<slug>/index.md`, `/about.md`), an index of them at
@@ -95,7 +98,7 @@ hand; they follow the Org sources.
 | `make resume` | typeset `src/resume/souvik_sarkar_resume.tex` to its PDF |
 | `make src/posts/<slug>/images/<name>.svg` | re-render a TikZ figure from the `.tex` beside it |
 | `make clean` | remove the built site |
-| `./git_routine.sh` | `git add .`, commit as "Updates", push `main` (does not build) |
+| `./git_routine.sh` | `make`, then `git add .`, commit as "Updates", push `main`; stops if the build fails |
 
 ## Writing a post
 
@@ -104,6 +107,7 @@ hyphens. Minimal post:
 
     #+title: Title of the post
     #+date: 2027-01-31
+    #+filetags: :mathematics:
     #+description: One line for the home page and the RSS feed.
 
     * First section
@@ -122,6 +126,7 @@ The header lines, in full:
 |---|---|---|
 | `#+title:` | yes | page title, home-page entry, feed item |
 | `#+date:` | yes | `YYYY-MM-DD`; orders the home page, dates the feed item |
+| `#+filetags:` | yes | the post's category: exactly one of `:mathematics:`, `:software:`, `:documentation:`, `:philosophy:`; the build stops otherwise |
 | `#+description:` | yes | the line under the title on the home page and in the feed |
 | `#+options: toc:2` | no | table of contents, two levels; use on long posts |
 | `#+bibliography: references.bib` | no | enables citations (see below) |
@@ -181,8 +186,13 @@ Commit the SVG too; building the site never needs LaTeX.
 
 ### Pages and the resume
 
-Pages (`src/*.org`) work like posts without a date. The resume is LaTeX in
-`src/resume/`; after editing the `.tex`, run `make resume`, then `make`.
+Pages (`src/*.org`) work like posts without a date. Nothing lists them
+automatically: the About page links to each one, so add a link there for a
+new page. The resume has two sources with the same text: `src/resume.org`
+is the web page (`/resume.html`), and `src/resume/souvik_sarkar_resume.tex`
+is the PDF (`/resume/souvik_sarkar_resume.pdf`). About links to both. To
+change the resume, edit both files, run `make resume` for the PDF, then
+`make`.
 
 ## Emacs keys for writing
 
@@ -222,8 +232,8 @@ GitHub Pages serves `docs/` on branch `main` as https://cuimri.com.
        git commit -m "Describe the change"
        git push origin main
 
-   `./git_routine.sh` does the same with the message "Updates", but does not
-   run `make`; run `make` first.
+   `./git_routine.sh` builds and then does the same with the message
+   "Updates"; if `make` fails, nothing is committed.
 5. The site updates within a minute or two. Progress shows under the
    repository's **Actions** tab ("pages build and deployment").
 

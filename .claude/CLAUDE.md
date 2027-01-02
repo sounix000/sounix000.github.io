@@ -68,6 +68,24 @@ read: reads like an Emacs buffer — monospace, a fixed column of 80 chars.
   `/index.xml` with the same GUIDs and pubDates (midnight IST).
 - Dropped deliberately: Giscus comments, search, sitemap/robots, cover and
   social-card images, full-text RSS (descriptions only), About-page photo.
+- 2027-01-02: Open Graph tags (title, description, url, type, site_name;
+  no image) on every HTML page, filter `cuimri-open-graph`, so LinkedIn
+  (the owner's main channel) shows a card. `git_routine.sh` now runs
+  `make` first under `set -e`.
+- 2027-01-02: Categories, at the owner's request: exactly four,
+  Mathematics, Software, Documentation, Philosophy (owner named them; not
+  the 13 Quarto categories, which were mostly one post each, nor free
+  tags). Source is Org's own `#+filetags: :software:`; shown as `:software:`
+  like Org tags, after the title on the home page and after the date on a
+  post, linking to `/topics/<cat>.html` (that category's posts, newest
+  first). `/topics.html` lists the four pages with post counts. First built
+  as one page with a section per category; the owner asked for a page
+  each, the same day. Each topic page ends with "← all topics" (postamble). The list and order live in `cuimri-categories`; the build
+  errors on a post with none, several or an unknown one. Judgment calls,
+  Claude's defaults, owner free to move: verified-not-true = software,
+  agents-md-is-rotting = documentation. Also rejected by the owner or on
+  Claude's advice: Giscus (its one Discussion never got a comment; adds
+  third-party JS and needs a GitHub account).
 - Callouts are Org special blocks with a bold first-word label; the block
   name only sets the rule style. TOC only on long posts (`#+options: toc:2`).
 - Headings stay text-sized with CSS `*`/`**` prefixes; the owner approved
@@ -139,13 +157,33 @@ read: reads like an Emacs buffer — monospace, a fixed column of 80 chars.
   phones (< 36em): date stacks above the title instead of a 12ch column.
   PNGs wider than 800px (~80ch) are wrapped in a link to the file
   (`cuimri-zoomable-images`, width read from the PNG header; `zoom-in`
-  cursor); SVGs and small PNGs are left alone. Every page but the home page
-  ends with "← all posts" (`cuimri-postamble`; hidden in print). Claude had
+  cursor); SVGs and small PNGs are left alone. Every post ends with "← all
+  posts" (`cuimri-postamble`; hidden in print). 2027-01-02: dropped from
+  About, Software and Technical documentation at the owner's request; those
+  are short and the nav line already links home. Claude had
   also reported that display math was clipped on phones; measurement showed
   it already scrolls (the CSS rule existed; `--hide-scrollbars` in the
   screenshots hid the cue), so nothing changed there. To test phone layout,
   use 390px iframes in a scratch page: headless Chrome has a minimum window
   width and crops narrow `--window-size` screenshots.
+- 2027-01-02: About page has no bio, by the owner's choice: readers who want
+  to know more follow the links. One line above the links, written by the
+  owner: "A real human with questionable decisions and shitty opinions."
+  (2027-01-02: "regrettable" -> "questionable" and the comma dropped, at
+  the owner's request.) Keep it verbatim; don't soften it or add to it. The owner does not want
+  to be introduced by job title. Links, in order: Technical documentation,
+  Software, Resume (the word links the HTML page, "(PDF)" the LaTeX PDF),
+  LinkedIn, Email.
+  Software and the resume were published but unlinked until then.
+- 2027-01-02: Resume has two sources, on purpose. `src/resume.org` gives
+  `/resume.html` and `/resume.md` (web and LLM readers; listed as "Resume"
+  under Pages in llms.txt, special-cased in `cuimri-write-llms`). The PDF
+  stays LaTeX (`src/resume/*.tex`, `resume.cls`). Tried printing the HTML
+  to PDF with headless Chrome (one page after print-only spacing); the owner
+  rejected the result ("sucks"). Don't propose generating the PDF from Org
+  again. Cost: edit both files when the resume changes; the wording matches
+  line for line, with the dates in the Org headings. The HTML links to the
+  PDF; llms.txt lists the PDF under Optional.
 - Dotfiles: everything dotted is gitignored except an allowlist
   (`.gitignore`, `src/.nojekyll`, `docs/.nojekyll`, `.claude/` minus
   `settings.local.json`). `.claude/` is committed at the owner's request so
@@ -156,15 +194,18 @@ read: reads like an Emacs buffer — monospace, a fixed column of 80 chars.
 `make` runs `emacs --batch -Q -l publish.el -f cuimri-publish` (`-Q`: no
 personal config, same result everywhere). `cuimri-publish`:
 
-1. reads `#+title`, `#+date`, `#+description` of every post and writes
-   `src/index.org` (description list, newest first);
+1. reads `#+title`, `#+date`, `#+filetags`, `#+description` of every post
+   and writes `src/index.org` (description list, newest first, with each
+   post's category), `src/topics.org` (the categories, with counts) and
+   `src/topics/<cat>.org` (that category's posts; projects `topic-pages`
+   and `topic-pages-md`, links written with `../`);
 2. runs `org-publish`: `src/*.org` and `src/posts/**/index.org` to HTML in
    `docs/`; images, `style.css`, `CNAME`, `.nojekyll`, `404.html`,
    `favicon.ico` and the resume PDF copied as-is;
 3. writes `docs/index.xml` (RSS: post URL as GUID, midnight IST pubDate,
-   description only);
-4. writes `docs/llms.txt` (llmstxt.org format: posts with descriptions and
-   dates, pages, optional links) and `docs/llms-full.txt` (every post's
+   `<category>`, description only);
+4. writes `docs/llms.txt` (llmstxt.org format: posts with descriptions,
+   dates and categories, pages and the four topic pages, optional links) and `docs/llms-full.txt` (every post's
    Markdown, newest first, separated by `---`).
 
 Markdown copies: projects `pages-md`/`posts-md` export every `.org` a second
@@ -184,11 +225,17 @@ not use a bare `(org-export-derived-backend-p backend 'html)`. Pitfall hit:
 `replace-regexp-in-string` function; wrap it in `save-match-data`.
 `.nojekyll` is what keeps Pages from rendering the `.md` files to HTML.
 
-`publish.el` also adds the nav line, h1 title and date (preamble), replaces
+Post Markdown copies carry a `Topic:` header line. `publish.el` also adds
+the nav line (cuimri.com, topics, about, rss), h1 title and date with the
+category tag (preamble), replaces
 citation output with the `cuimri` processor, sets heading CUSTOM_IDs, and
 adds `target="_blank" rel="noopener"` to http(s) links, links wide PNGs
-to themselves, and writes the "← all posts" postamble. `make clean` also
-removes `src/index.org` and the org-publish cache. `src/404.html` uses
+to themselves, and writes the "← all posts" postamble. `make` deletes
+`docs/` and the org-publish cache (`.org-timestamps/`) first; `make clean`
+also removes `src/index.org`, `src/topics.org` and `src/topics/`. The cache must go every build: Org stores its
+own absolute path inside it, so after the repo folder was renamed (from
+`cuimri/`, 2027-01-02) the build failed writing to the old path. Nothing is
+lost, since `org-publish-use-timestamps-flag` is nil. `src/404.html` uses
 absolute URLs. Org's `#+caption:` renders as "Figure N:"; multiple
 `#+caption` lines would be concatenated, so keep each caption on one line.
 
@@ -206,7 +253,8 @@ highlighting, MathJax only on pages with math.
 - `publish.el` — all build logic (projects, preamble, citations, anchors,
   index.org, RSS, Markdown copies, llms.txt).
 - `src/style.css` — all styling.
-- `src/index.org` — generated each build; never edit.
+- `src/index.org`, `src/topics.org`, `src/topics/` — generated each build
+  (gitignored); never edit.
 - `src/images/` — kept as source, not published. `src/resume/` — only the
   PDF is published.
 - TikZ figures: SVG + `.tex` source side by side in the post's `images/`.
@@ -243,11 +291,10 @@ highlighting, MathJax only on pages with math.
   have, offer the mirror (second push URL on `origin`, or a `codeberg`
   remote), and document it in README's Publishing section.
 
-- Root-level `git_routine.sh` does not run `make`; the owner must run it
-  first.
-- Two committed `src/posts/*/index.pdf` files (agents-md, verified) are not
-  published; owner hasn't decided whether to keep them.
-- `src/images/` is unused by the site.
-- Resume typo: "instituitions.." in `src/resume/souvik_sarkar_resume.tex`.
+- Kept on purpose, not published (2027-01-02, Claude's call when asked for
+  "necessary clean-ups"; the owner can still delete them): the two
+  `src/posts/*/index.pdf` essay PDFs (agents-md, verified; possibly used
+  for sharing) and `src/images/` (the owner's photo, logos, LinkedIn and
+  YouTube banners: personal assets, not build leftovers).
 - `docs/sitemap.xml` from the Quarto site is gone (dropped on purpose); if
   Google Search Console has it registered, it will report a 404.

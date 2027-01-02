@@ -1,5 +1,6 @@
 #+title: Debugging pods in a Kubernetes cluster
 #+date: 2023-02-06
+#+filetags: :software:
 #+options: toc:2
 #+description: A field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster.
 

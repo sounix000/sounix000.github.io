@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2023-02-10  
+Topic: Documentation  
 URL: https://cuimri.com/posts/fixing-software-documentation/
 
 > Why documentation fails when stakeholders never align, and a framework to fix it.

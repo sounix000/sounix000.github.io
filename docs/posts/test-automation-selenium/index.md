@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2022-10-24  
+Topic: Software  
 URL: https://cuimri.com/posts/test-automation-selenium/
 
 > Automating browser tests with Selenium, BrowserStack, and GitHub Actions CI.

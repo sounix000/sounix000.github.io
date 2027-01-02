@@ -2,6 +2,7 @@
 
 Author: Souvik Sarkar  
 Date: 2026-09-11  
+Topic: Documentation  
 URL: https://cuimri.com/posts/agents-md-is-rotting/
 
 > On why the file that tells your AI agent how to work goes false without anyone noticing, and the difference between the rules a script can catch and the ones that still need a person.
@@ -338,6 +339,7 @@ neither.
 
 Author: Souvik Sarkar  
 Date: 2026-07-17  
+Topic: Software  
 URL: https://cuimri.com/posts/verified-not-true/
 
 > On the widening gap between a system that checks out and one that's actually right, now that proof itself is getting cheap.
@@ -679,6 +681,7 @@ changed. What has changed is how much depends on whether anyone still does it.
 
 Author: Souvik Sarkar  
 Date: 2026-05-07  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/mersenne-prime-sieve/
 
 > A clean proof that composite exponents can never yield a Mersenne prime.
@@ -772,6 +775,7 @@ those, which $p$ give a prime is still open.
 
 Author: Souvik Sarkar  
 Date: 2026-04-13  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/first-to-call-fifty/
 
 > Solving a number-calling game with backward induction and modular arithmetic.
@@ -889,6 +893,7 @@ go first.
 
 Author: Souvik Sarkar  
 Date: 2026-03-18  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/counting-unordered-pairs/
 
 > Three different proofs of C(n,2), from a checkerboard table to overcounting and dividing.
@@ -989,6 +994,7 @@ each $r$-subset ($r!$). For $r = 2$ this recovers $\frac{n(n-1)}{2}$.
 
 Author: Souvik Sarkar  
 Date: 2026-02-09  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/count-triangles-pentagon-star/
 
 > Counting all 35 triangles hidden inside a pentagon and its inscribed pentagram.
@@ -1065,6 +1071,7 @@ class.
 
 Author: Souvik Sarkar  
 Date: 2024-07-12  
+Topic: Philosophy  
 URL: https://cuimri.com/posts/joy-of-useless-pursuits/
 
 > Why civilizations that value knowledge for its own sake are best placed to survive AI.
@@ -1173,6 +1180,7 @@ mind that never depended on being useful.
 
 Author: Souvik Sarkar  
 Date: 2023-02-10  
+Topic: Documentation  
 URL: https://cuimri.com/posts/fixing-software-documentation/
 
 > Why documentation fails when stakeholders never align, and a framework to fix it.
@@ -1266,6 +1274,7 @@ To try it, pick one feature in your next release and run the exercise on it.
 
 Author: Souvik Sarkar  
 Date: 2023-02-06  
+Topic: Software  
 URL: https://cuimri.com/posts/debugging-pods-kubernetes/
 
 > A field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster.
@@ -1527,6 +1536,7 @@ kubectl get pod <pod-name> -o=jsonpath='{.spec.imagePullSecrets[0].name}'
 
 Author: Souvik Sarkar  
 Date: 2022-10-27  
+Topic: Documentation  
 URL: https://cuimri.com/posts/browserstack-doc-analysis/
 
 > A technical writer's nitpicks on BrowserStack's documentation, from admonitions to IA.
@@ -1632,6 +1642,7 @@ standardized and maintainable.
 
 Author: Souvik Sarkar  
 Date: 2022-10-24  
+Topic: Software  
 URL: https://cuimri.com/posts/test-automation-selenium/
 
 > Automating browser tests with Selenium, BrowserStack, and GitHub Actions CI.
@@ -2121,6 +2132,7 @@ on [GitHub](https://github.com/sounix000/browserstack-qa-automation).
 
 Author: Souvik Sarkar  
 Date: 2020-11-16  
+Topic: Mathematics  
 URL: https://cuimri.com/posts/tic-tac-toe/
 
 > Simple strategies to never lose a game of tic-tac-toe.
@@ -2221,6 +2233,7 @@ fun playing tic-tac-toe!
 
 Author: Souvik Sarkar  
 Date: 2020-11-14  
+Topic: Software  
 URL: https://cuimri.com/posts/google-cloud-vision-api/
 
 > A hands-on tutorial for landmark detection using Google Cloud Storage and Vision API.
@@ -2584,6 +2597,7 @@ on [GitHub](https://github.com/sounix000/landmark-detection-gcp).
 
 Author: Souvik Sarkar  
 Date: 2020-11-12  
+Topic: Software  
 URL: https://cuimri.com/posts/rest-vs-soap/
 
 > A practical decision guide for choosing between SOAP and REST web services.
@@ -2702,6 +2716,7 @@ enterprise-grade security.
 
 Author: Souvik Sarkar  
 Date: 2020-11-09  
+Topic: Software  
 URL: https://cuimri.com/posts/java-code-review/
 
 > Reviewing and refactoring a Java string-frequency counter for clarity and efficiency.
@@ -2839,6 +2854,7 @@ ML/AI: 1
 
 Author: Souvik Sarkar  
 Date: 2020-07-10  
+Topic: Philosophy  
 URL: https://cuimri.com/posts/life-principles/
 
 > A short list of personal rules across body, mind, work, money, and relationships.

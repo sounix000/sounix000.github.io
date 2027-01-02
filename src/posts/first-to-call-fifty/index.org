@@ -1,5 +1,6 @@
 #+title: First to call 50: winning strategy using backward induction
 #+date: 2026-04-13
+#+filetags: :mathematics:
 #+description: Solving a number-calling game with backward induction and modular arithmetic.
 
 * Problem statement
