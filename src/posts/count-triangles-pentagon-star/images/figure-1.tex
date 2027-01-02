@@ -1,0 +1,7 @@
+\begin{tikzpicture}[scale=1.6, line cap=round, line join=round]
+  \foreach \i in {0,...,4} {
+    \coordinate (V\i) at ({90+72*\i}:1.6);
+  }
+  \draw[thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- cycle;
+  \draw[thick] (V0) -- (V2) -- (V4) -- (V1) -- (V3) -- cycle;
+\end{tikzpicture}

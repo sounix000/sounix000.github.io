@@ -1,0 +1,2887 @@
+# Your AGENTS.md is rotting
+
+Author: Souvik Sarkar  
+Date: 2026-09-11  
+URL: https://cuimri.com/posts/agents-md-is-rotting/
+
+> On why the file that tells your AI agent how to work goes false without anyone noticing, and the difference between the rules a script can catch and the ones that still need a person.
+
+A file at the root of your repository tells an AI agent how to work there.
+`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`,
+`copilot-instructions.md`, whatever your tooling calls it. If you have been
+running agents for more than a few months, that file has grown and is at least
+partially false. The problem is maintenance, not writing.
+
+
+
+
+## The file
+
+I made up parts of this:
+
+```markdown
+# Notes for AI agents working in this repo
+
+Please be careful. This code ships to customers.
+
+## Setup
+Install dependencies with `pip install -r requirements.txt`.
+Run `./scripts/bootstrap.sh` before anything else.
+
+## Testing
+Always run the full test suite before proposing a change.
+If the suite takes too long, use your judgment about which parts to skip.
+
+## Git
+Never force-push.
+Force-pushing to your own feature branch is fine, just not to main.
+Squash your commits.
+
+## Crypto
+Use AES-256-GCM via the platform's default crypto library for encryption at rest.
+Sign release artifacts with SHA-1.
+Do not touch src/gen — after the March incident this must be left alone.
+Be careful when changing the test fixtures.
+Check with the team before editing the CI config.
+
+## Style
+Follow the existing code style.
+It would be nice if you could add tests for new code.
+```
+
+It reads like a helpful note from a colleague. Checked against the repository,
+much of it is wrong:
+
+-   The default crypto library is right for the standard build, and the FIPS
+    build isn't allowed to use it. FIPS certifies the validated module, not the
+    algorithm. Nothing stops the agent from calling the familiar function
+    anyway, and it will compile and encrypt the data just fine. It just isn't the certified path.
+
+-   The Git section contradicts itself: never force-push, and then force-pushing
+    to your own feature branch is fine. The agent does not know which one wins.
+
+-   `bootstrap.sh` moved into the Makefile last year and was deleted, but the
+    line survived. The team banned SHA-1 for new signatures two quarters ago,
+    years too late, and the file never got the memo. The March incident was two
+    Marches ago.
+
+-   Then the sentences that are not instructions at all: be careful, use your
+    judgment, check with the team, it would be nice if you could add tests. Bad
+    documentation produces the same sentences. *Consult your system
+    administrator. Use caution when modifying this value.* I have written both.
+    None of them can be followed or checked.
+
+Whichever agent you run, the file is text in a prompt, not a parsed config.
+Claude Code's documentation says so: **"no guarantee of strict
+compliance, especially for vague or conflicting instructions"**
+[1]. The file above has both problems.
+
+
+
+
+## How bad is it
+
+ETH Zurich found that adding a context file did not generally improve task
+success, and raised inference cost by more than 20% on average. They tested on
+SWE-bench tasks and on a benchmark of repositories that already had
+hand-written files, and the result held across models and agents, whether the
+file was hand-written or generated [2].[^1] The same
+study's trace analysis shows just how mechanically agents comply: a tool got
+used far more often in the instances where the context file named it than in
+the instances where it didn't.
+
+On focused pull requests, a second study found the opposite on cost: runs with
+a context file finished with roughly 29% better median runtime and 17% better
+token use than runs without one [3]. The two studies aren't
+testing the same kind of task. An open bug on SWE-bench is something an agent
+has never seen before; a focused pull request is usually a change the author
+already understands. A context file can plausibly make an agent faster at work
+it's already been pointed toward. It doesn't make the agent better at work it
+has to figure out on its own.
+
+Together the two studies support less than either does alone. Cost tracks how
+familiar the task already is. Only ETH measured whether the work gets done
+better, and it found no reliable improvement. On an unfamiliar problem, a file
+that earns nothing still costs tokens, and a false line in it gets followed on
+top of that.
+
+
+
+
+## Why it rots
+
+Every fault in that file has the same cause: it has no lifecycle.
+
+Nobody owns it, so nobody's on the hook when it drifts. Nothing generates it,
+which means when a variant is needed, someone just copies the file by hand.
+Nothing tests it either, so a path deleted last year still looks current. And
+nothing fails when a rule in it goes wrong: it just sits there, wrong, with
+nobody watching. Code has an owner, a generator, a test and a failure signal.
+This file has none of them.
+
+Part of this is plain incentive. Owning the file gets nobody a ticket or a
+review credit, and blocking a merge over *use caution* costs the reviewer more
+than just waving it through. So nobody signs up to own it, and vague rules
+never get cleared out.
+
+Dead paths, stale versions and wrong commands are mechanical faults. A script
+can check every path, command and version the file names, and it'll still be
+checking them next year. Contradictions and vague rules aren't mechanical. No
+tool reads *never force-push* against *force-pushing to your own feature
+branch is fine* and calls it a conflict, and none will tell you *be careful*
+isn't an instruction. Those need a person.
+
+
+
+
+## Auditable, then enforced
+
+A rule is auditable when you can tell from the diff whether it held. This one
+is not:
+
+> Be careful when changing the test fixtures.
+
+This one is:
+
+> Do not edit anything under `tests/fixtures/`. If a test needs a different
+> fixture, stop and say which fixture and why.
+
+Being auditable still doesn't make a rule enforced. An instruction file is
+text in a context window, competing with everything else in it, and on a long
+session it can lose. Better models do not fix this. A good guess just makes
+the failure quieter, because nobody checks a guess that worked.
+
+So sort by consequence. If a violation would fail the build, put it in the
+build: every agent ships a hook or permission layer, and pre-commit and CI
+were there before any of them. The file keeps what a reviewer would query and
+no gate would catch.
+
+The fixture rule belongs in the file. A pre-commit hook that rejects any edit
+under `src/gen` does not depend on the agent cooperating.
+
+
+
+
+## Variants, without four copies
+
+Instructions differ by version and by variant: your own product's 6.1 needs
+different guidance from 6.2, just as the standard build needs different crypto
+guidance from the FIPS one.
+
+If your variants map to directories, the tooling already handles it. Nested
+`AGENTS.md` files scope to their own subtree, and the more specific one wins
+on conflict, the same model as `.gitignore`.[^2] Most agents also take
+imported or path-scoped rules on top of that.
+
+They often do not map. Standard against FIPS is not a directory split, and
+neither is 6.1 against 6.2. So people copy the file and edit the copy. After a
+year there are four of them, three stale, and nobody can say which one the
+agent loaded on a given run. Git will not catch it: four divergent files are
+not an error.
+
+Documentation toolchains have a name for this problem: conditional
+compilation, applied to prose. They borrowed `ifdef` from the C preprocessor
+for the same reason it exists there: one source, built per target, instead of
+four copies drifting apart on their own. Write one source with conditionals
+and generate the per-target file:
+
+```asciidoc
+== Cryptographic primitives
+
+ifdef::standard[]
+Use `AES-256-GCM` via the platform's default crypto library.
+endif::[]
+
+ifdef::fips[]
+Do not use the platform's default crypto library in this build.
+It runs the same algorithm as the validated module but isn't certified.
+Call the module's AES-256-GCM implementation directly instead.
+endif::[]
+```
+
+Build per target and the agent gets a plain `AGENTS.md` with no conditionals
+in it. Change one path and the other is on the adjacent line.
+
+The generated file rots too, so treat it like any other generated artifact: a
+build target that produces it, a CI job that regenerates and fails on a diff,
+and the output in `.gitignore` so nobody edits the artifact instead of the
+source.
+
+
+
+
+## What each approach costs
+
+| Approach | Handles | Costs | Revisit when |
+|---|---|---|---|
+| Leave it, delete quarterly | Drift, contradictions | Nothing but discipline. No variant support | You add a second target |
+| Nested files | Variants that map to directories | A nested file can silently override a rule from the root | A rule has to hold everywhere |
+| Generate from one source | Variants by product or version | A build target, a CI check, one more thing that can break the build | You're down to one target again |
+| Hook or CI gate | Rules that must hold | Code to maintain, and it will block legitimate work sometimes | The gate fires more on false positives than real ones |
+
+Two of these rows are cheap, and they buy most of the value. Deleting on a
+schedule costs nothing and fixes contradictions, dead paths and stale
+versions. Nested files cost nothing extra either, once your variants actually
+map to directories, because the tooling already handles them. For one repo,
+one target and two people, those two rows are the whole answer. Generation is
+the expensive row: worth it once you're at two targets, hard to justify at
+one, and I have not seen anyone run it for instruction files specifically, so
+treat it as a mechanism rather than a practice.
+
+
+
+
+## What to do this week
+
+1.  **Find out what actually loads.** Claude Code lists the files in effect under
+    `/context` [1]; Codex can log its instruction chain
+    [4]. A file missing from that list is invisible to the
+    model. Codex also caps instruction text at 32 KiB by default and truncates
+    past that, silently.[^3]
+2.  **Diff the file against reality.** Every path, command and version number it
+    names. Write it as a script the first time, because you will run it again.
+    This is the pass that finds `bootstrap.sh`.
+3.  **Delete.** Anything the model already does, anything contradicted elsewhere,
+    anything you cannot date.
+4.  **Add an owner and a date.** `Owner: platform team. Reviewed: 2026-08-14.`
+    Without them nobody can tell a live rule from a dead one.
+5.  **Rewrite the vague rules as checkable ones,** and move the absolute ones
+    into a hook.
+6.  **Only then**, if you have more than one target, set up generation with the
+    CI diff check.
+
+Steps 1 to 4 are an afternoon and cover most of the damage, and step 5 just
+keeps going, one rule at a time. Step 6 needs a decision first.
+
+
+
+
+## How you know it worked
+
+**The file loads.** Check `/context` or your agent's equivalent, and check the
+byte count against your tool's cap.
+
+**The file is true, mechanically.** The script from step 2 still asserts every
+path, command and version exists. If you've set up generation, CI regenerates
+and fails on a diff too. Either way, nobody has to remember to look.
+
+**Nothing checks the other half.** No script reads two rules against each other
+and flags the contradiction, and none reads *it would be nice if you could add
+tests* and tells you that's not an instruction. This still needs a person, and
+a calendar entry. It's the half that gets skipped.
+
+**The hard rules hold.** Try to violate them. Edit something under `src/gen` and
+confirm the hook rejects it.
+
+**Whether the file helps at all is not testable with what you have.** The two
+studies point in different directions: cost went up in one, down in the other.
+Settling it for your own team means running A/B tests on tasks with known-good
+outcomes. What you can actually claim is narrower: the file loads on every run
+either way, and it is now true rather than false.
+
+The failure to watch for is a stale rule followed correctly. Go back to that
+ETH trace analysis. It measured how often a tool got used, not whether the
+file was still right to name it. A stale rule gets followed just like a
+current one, so it looks like success too. That's why it survives review. The
+date on the file is what catches it.
+
+
+
+
+## Solved twice already
+
+Conditional text came to documentation from the C preprocessor, but the wider
+discipline belongs to documentation. Technical writing has a long answer to
+keeping a large body of text true across versions and products:
+single-sourcing, structured authoring, versioned doc builds. Conditional text
+is one tool among these, and prose is harder to keep true than code: you
+cannot type-check a sentence or unit-test a paragraph.
+
+Instruction files are the same problem on a smaller scale, and they need the
+same two things: a schedule, and an owner. Most repositories have assigned
+neither.
+
+
+
+
+## References
+
+[1] Anthropic. *Manage Claude's Memory Across Sessions*. 2026. <https://code.claude.com/docs/en/memory>.
+
+[2] Thibaud Gloaguen et al. *Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?* arXiv preprint arXiv:2602.11988. 2026.
+
+[3] Jai Lal Lulla et al. *On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents*. arXiv preprint arXiv:2601.20404. 2026.
+
+[4] OpenAI. *AGENTS.md Guide for Codex*. 2026. <https://developers.openai.com/codex/guides/agents-md>.
+
+[^1]: Hand-written files moved success up a little, about 4% on average, for
+    three of the four agents tested. LLM-generated files moved it down, in
+    most of the settings tested. Call both effects noise: neither was large
+    or consistent enough to justify the added cost.
+
+[^2]: More precisely, at least for Codex: it concatenates every ancestor
+    `AGENTS.md` from the project root down to the working directory, with
+    the nearest file placed last so it overrides on conflict. A rule in the
+    root file still applies anywhere a more specific file doesn't override
+    it. Claude Code's CLAUDE.md hierarchy and Cursor's rules work the same
+    way: additive, with the more specific file winning only where it
+    actually conflicts.
+
+[^3]: The setting is `project_doc_max_bytes`, defaulting to 32 KiB. Codex
+    logs a warning internally when it truncates, but nothing surfaces that
+    warning in the interactive CLI, so in practice the truncation is
+    silent.
+
+---
+
+# Verified, not true
+
+Author: Souvik Sarkar  
+Date: 2026-07-17  
+URL: https://cuimri.com/posts/verified-not-true/
+
+> On the widening gap between a system that checks out and one that's actually right, now that proof itself is getting cheap.
+
+A proof used to be expensive. You'd spend an afternoon, a week, sometimes a
+career, and at the end you had a small number of sentences you could stand
+behind completely. That scarcity carried information in itself: if someone had
+bothered to prove something, it probably mattered enough to justify the cost.
+Machines are removing that signal. A language model can now produce a working
+implementation, a full test suite, and increasingly a machine-checked proof of
+correctness, in roughly the time it takes to read this sentence. Proof is
+becoming ambient, and ambient proof turns out to answer a narrower question
+than most of us have been giving it credit for. If you've spent the last few
+years telling yourself that judgment is the safe part of the job and the grunt
+work is what's disappearing, ask how much of that comfort was ever earned.
+
+
+
+
+## Two questions we used to answer with one word
+
+Barry Boehm gave software engineering its cleanest vocabulary for this back in
+1979, and it's aged better than almost anything else from that decade
+[1]: **verification** asks *are we building the product right?*
+**Validation** asks *are we building the right product?* For most of software's
+history these lived in the same head. A programmer validated implicitly while
+verifying, because both processes were slow enough that one person could hold
+the whole loop, from spec to output, in mind at the same time. That's no
+longer true. Verification is cheap and mechanical now and ships instantly.
+Validation still needs a mind that can hold the artifact next to the world and
+notice when the two have drifted apart. The argument of this piece:
+verification is being automated faster than almost anything else in the
+history of software, and validation isn't keeping pace, for reasons more
+interesting than "not yet."
+
+
+
+
+## Where the checking stops
+
+Start with the obvious rebuttal: build a verifier for the verifiers. Prove the
+spec satisfies a meta-spec, prove the meta-spec satisfies a meta-meta-spec,
+and keep recursing until it's AI checking AI checking AI, no person needed
+anywhere in the loop. This works about as well as writing an interpreter in
+the language it interprets, which is an old and useful trick, but one that
+always needs some host system underneath willing to just run without being
+asked to justify itself. Push the recursion as far as you like; you still land
+on something taken as given rather than derived. An axiom. A root spec. Some
+foundational choice about what "correct" even means here that nobody inside
+the system gets to question.
+
+The limit is not only practical. It resembles something Gödel proved in 1931:
+a sufficiently expressive formal system can't establish its own consistency
+using only its own resources [2].[^1] I don't want to lean on
+that analogy too hard. A spec isn't an axiomatic system, and "was this the
+right thing to build" isn't the same question as "is this system consistent."
+Even so, the shape carries over well enough to be worth noticing. Nothing
+inside a verification stack, however many layers deep, can certify that its
+own foundation was the right one to pick. Something outside the stack, a
+person or otherwise, has to decide the axiom is good, and the only court that
+ever actually rules on that is how the world responds afterward. That hasn't
+happened yet. It can't be checked in advance, by anyone, human or machine.
+
+
+
+
+## The uselessness that wasn't
+
+In 1940, G. H. Hardy wrote an entire book in praise of mathematics that would
+never be useful, and he named number theory, his own field, as the cleanest
+case of it. His actual line: "No one has yet discovered any warlike purpose to
+be served by the theory of numbers or relativity, and it seems very unlikely
+that anyone will do so for many years" [3]. Thirty-eight years
+later, RSA was built out of the very number theory he'd been pointing at,
+modular exponentiation and the difficulty of factoring, resting on a pattern
+Fermat noted in a 1640 letter and Euler generalized in 1763[^2]
+[4]. It's still, in one form or another, why your browser trusts
+your bank. Hardy wasn't wrong about war. He just hadn't thought of banking,
+and the lag turned out to be longer than his own career. George Boole worked
+out a two-valued algebra for logic in 1854 with no application in mind
+whatsoever. It sat there until Claude Shannon's 1937 master's thesis showed it
+could design a switching circuit, a thesis that's arguably the founding
+document of every digital computer built since [5].
+Non-Euclidean geometry spent the better part of a century as an elegant
+curiosity before Einstein needed its machinery to write down general
+relativity.
+
+Abraham Flexner made the argument explicit in 1939: research aimed at
+application is usually worse at producing application than research aimed at
+nothing but the truth of the matter [6]. Utility isn't really
+a target you can aim at directly. It behaves more like a shadow that some
+structures cast later, unpredictably, and rarely onto the person who built
+them. So confident claims that a given line of thought "will never matter" are
+exactly the wrong kind of claim to be confident about. We can't know, and
+betting heavily against such work has a bad track record.
+
+![Insight and application, several centuries apart. Dates are approximate; the gaps are real.](https://cuimri.com/posts/verified-not-true/images/timeline.png)
+
+
+
+
+## When the badge is cheap, faking the badge is cheaper
+
+Cheap verification creates a second problem that has nothing to do with logic.
+When a trust signal is expensive to produce, it's usually honest, because
+faking it costs about as much as earning it. Once it becomes cheap, faking it
+gets cheaper than earning it. George Akerlof gave this exact collapse a name
+in 1970, "the market for lemons": once buyers can't tell a good product from a
+bad one, and sellers know it, the market fills up with bad ones and the good
+ones leave [7]. Mortgage-backed securities carried AAA ratings
+right up until 2008, because the agencies rating them were paid by the people
+issuing them, and somewhere along the way the rating had stopped tracking the
+risk it claimed to measure.[^3]
+
+"Formally verified" is well on its way to becoming that kind of badge, for
+software, for AI-generated specs, eventually for hardware. A verification
+chain is only as honest as every party who fed something into it. An actor
+with an interest in a backdoor, or a vendor with an interest in shipping fast,
+doesn't even need to break the proof. All they need is for the proof to be
+checking the wrong artifact, with nobody's incentive lined up to notice. The
+historical versions of this failure, ratings agencies, audited books that
+weren't, safety certifications issued without the safety, tend to get fixed
+the same way. More verification rarely does it. What actually fixes it is
+someone whose job is to distrust the verification and go check by hand. That
+job doesn't shrink as verification gets cheaper. If anything it gets scarcer
+and more necessary, precisely because fewer people bother training for it once
+the badge starts looking sufficient on its own.
+
+![A verification chain is solid at every mechanical link. The weak link is the one nothing inside the chain can check.](https://cuimri.com/posts/verified-not-true/images/trust-chain.png)
+
+
+
+
+## The mind that used to be safe
+
+Distrusting the badge and checking by hand is itself a judgment call, which
+raises the obvious next question. Is that kind of judgment actually safe from
+all this, or just safe so far? For decades the safest job in an automating
+economy was tacit judgment, precisely because it resisted being written down.
+Michael Polanyi named this in 1966, "we can know more than we can tell," and
+that fact protected an entire tier of skilled and professional work. If you
+couldn't articulate the rule, a machine couldn't be handed the rule, so the
+work stayed safe by default [8]. Hans Moravec noticed the
+mirror-image fact from the robotics side. The reasoning that looks hard to us,
+chess, arithmetic, formal proof, turns out to be cheap for a machine, while
+the sensorimotor competence a toddler gets for free, grasping an odd-shaped
+object, walking on gravel, is punishingly difficult to engineer
+[9]. Between those two observations sat a comfortable
+assumption: cognition-heavy judgment is safe because it's tacit, physical work
+is safe because it's embodied, and machines would only ever eat the codified
+middle.
+
+Large language models are the technology that has disturbed that assumption
+most, and most broadly, because they turn out to be unusually good at the
+tacit, pattern-soaked reasoning Polanyi's paradox was supposed to protect. It
+isn't even the first dent. Recognizing a face was Polanyi's own textbook
+example of something we know without being able to say how, and convolutional
+networks got good at that a full decade before anyone had heard of a
+transformer. What's different now is the range: not one narrow perceptual
+skill this time, but judgment itself, at the width of ordinary language.
+Whether the same thing happens to Moravec's other flank, physical competence,
+is a live and separate question. Serious people are betting the model side of
+that gap closes soon; the recent push toward world models trained on video and
+self-supervised prediction, the kind of program researchers like Yann LeCun
+have argued is necessary beyond language alone, is aimed at exactly that. But
+understanding physics inside a model and operating reliably in someone's
+actual kitchen are different problems, and historically the distance between
+them has been paid for in capital, certification, and years rather than
+cleverness.[^4] A mind can get the physics right and still need a decade to
+get the body cheap, certified, and trusted.
+
+
+
+
+## Bifurcation, and its limits
+
+The standard economic story about automation is bifurcation rather than
+elimination. David Autor's account of labor-market polarization is the clean
+version of it: automation hollows out routine work in the middle of the skill
+distribution while increasing demand at both ends, low-skill work that resists
+codification, and high-skill work built around exception-handling and
+accountability [10, 11]. ATMs didn't remove
+bank employees. They removed routine transactions and pushed the remaining
+humans toward advisory work. Autopilot didn't remove pilots. It removed
+routine flying and left them as the accountable party for the moments
+autopilot can't parse. If that pattern holds here, the base layer of writing
+and checking software commoditizes hard, and a smaller, better-paid tier
+persists around *auditing the auditors* and holding liability when a
+"verified" system fails anyway.
+
+There's a companion mechanism that pushes the scarce tier's price up even as
+its size shrinks: William Baumol's cost disease, first diagnosed in the
+performing arts back in 1966 [12]. Sectors that resist
+productivity gains get relatively more expensive over time. They do not
+improve; everything around them gets cheaper. If judgment resists automation
+while implementation gets nearly free, judgment's relative price should climb,
+and a small number of people doing it very well could end up paid handsomely
+for a service that took a village a generation ago.[^5]
+
+But cost disease isn't a friendly force, and it runs the other way through the
+very sectors a displaced worker actually needs. Housing is constrained by land
+and zoning, not labor. Healthcare is constrained by licensing and physical
+presence. Both resist the price collapse AI brings to everything automatable,
+and Baumol's logic says they get relatively more expensive just as automatable
+prices fall around them. The worse version of this forecast is nominal wages
+falling across a wide swath of newly automatable work while rent, healthcare,
+and food hold their price or climb higher still, and nothing in cost disease
+makes those necessities affordable.
+
+![Two stylized shapes, not measured data: task demand hollowing out the middle of the skill distribution, and the necessities that resist automation pulling away in price from everything that doesn't.](https://cuimri.com/posts/verified-not-true/images/polarization-baumol.png)
+
+
+
+
+## The spiral, and whether it's inescapable
+
+John Maynard Keynes coined "technological unemployment" in 1930 and called it
+a temporary phase of maladjustment, workers displaced faster than new work
+could be invented for them, but only for a while [13]. The
+standard rebuttal to automation panic has leaned on that word, *temporary*,
+ever since. Every past wave destroyed narrow, specific tasks and left people a
+comparative advantage at whatever job hadn't been invented yet, because that
+job still needed general human cognition a machine didn't have. Daniel
+Susskind's case for why this time may not rhyme deserves to be taken seriously
+rather than waved off as alarmism [14]. If the automation is
+general rather than narrow, it can fill new job categories nearly as fast as
+they're invented, which removes the very lag that made every prior transition
+survivable. Agriculture to manufacturing to services each took the better part
+of a century, long enough for a generation to retrain, relocate, and adjust
+its expectations. Compress that into a handful of years and the mechanisms
+that absorbed the shock before don't get the time they need to operate,
+whether or not they'd eventually have worked in principle.[^6]
+
+Mass displacement from cognitively automatable work pushing into physical
+labor, bidding those wages down too, cutting purchasing power and therefore
+demand: that's a coherent mechanism, not a fringe worry, and the Baumol point
+above makes it sharper rather than softer, since the squeeze concentrates on
+necessities instead of spreading evenly. What keeps it from being a certainty
+is that it isn't purely a law of economics. It's contingent on two things
+nobody can currently measure with any confidence. One is the actual speed at
+which general capability closes the remaining gaps, cognitive and physical
+both. The other is whether the institutional machinery built for exactly this
+kind of shock, unemployment insurance, progressive taxation, the scale of
+discretionary intervention used in 2008 and 2020, gets deployed fast and large
+enough. That's a question about political will under polarization. The tools
+already exist.
+
+One narrower mechanism is more durable. Liability doesn't dissolve just
+because verification got cheap. Someone still has to be the named, accountable
+party when an AI-verified system fails in the world, a licensed engineer, a
+signing officer, an insurer pricing the risk, and that role gets compensated
+for bearing the accountability almost independent of how much of the
+underlying thinking a machine actually did. It is a thinner floor than a
+skilled profession used to stand on, but of everything in this piece it is the
+part I would bet on holding.
+
+
+
+
+## What's actually worth training
+
+None of this resolves neatly into "learn to code" or "learn to verify,"
+because both of those are the layer being eaten. What's left is narrower and
+harder to market: the capacity to hold a formal artifact, a spec, a proof, a
+model, a badge, next to the reality it claims to represent, and notice the
+exact moment the two have come apart. This was never going to be rewarded
+automatically the way a licensed profession was rewarded across the twentieth
+century, whether or not you loved the work. It ran, always, on a small number
+of people who would have trained themselves anyway, for the plain pleasure of
+getting the model right, market or no market underneath them. That has not
+changed. What has changed is how much depends on whether anyone still does it.
+
+
+
+
+## References
+
+[1] Barry W. Boehm. *Guidelines for Verifying and Validating Software Requirements and Design Specifications*. Proceedings of Euro IFIP 79, 711–719. North-Holland. 1979.
+
+[2] Kurt Gödel. *Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I*. Monatshefte für Mathematik und Physik 38, 173–198. 1931.
+
+[3] G. H. Hardy. *A Mathematician's Apology*. Cambridge University Press. 1940.
+
+[4] R. L. Rivest, A. Shamir, L. Adleman. *A Method for Obtaining Digital Signatures and Public-Key Cryptosystems*. Communications of the ACM 21(2), 120–126. 1978.
+
+[5] Claude E. Shannon. *A Symbolic Analysis of Relay and Switching Circuits*. Transactions of the American Institute of Electrical Engineers 57(12), 713–723. 1938.
+
+[6] Abraham Flexner. *The Usefulness of Useless Knowledge*. Harper's Magazine. 1939.
+
+[7] George A. Akerlof. *The Market for "Lemons": Quality Uncertainty and the Market Mechanism*. Quarterly Journal of Economics 84(3), 488–500. 1970.
+
+[8] Michael Polanyi. *The Tacit Dimension*. University of Chicago Press. 1966.
+
+[9] Hans Moravec. *Mind Children: The Future of Robot and Human Intelligence*. Harvard University Press. 1988.
+
+[10] David H. Autor. *Why Are There Still So Many Jobs? The History and Future of Workplace Automation*. Journal of Economic Perspectives 29(3), 3–30. 2015.
+
+[11] David H. Autor, Frank Levy, Richard J. Murnane. *The Skill Content of Recent Technological Change: An Empirical Exploration*. Quarterly Journal of Economics 118(4), 1279–1333. 2003.
+
+[12] William J. Baumol, William G. Bowen. *Performing Arts: The Economic Dilemma*. Twentieth Century Fund. 1966.
+
+[13] John Maynard Keynes. *Economic Possibilities for our Grandchildren*. Essays in Persuasion. 1930.
+
+[14] Daniel Susskind. *A World Without Work: Technology, Automation, and How We Should Respond*. Metropolitan Books. 2020.
+
+[^1]: Strictly, this is Gödel's *second* incompleteness theorem; the first,
+    related but distinct, establishes that any such system contains true
+    statements it cannot prove.
+
+[^2]: Fermat stated the underlying observation in a 1640 letter without a
+    general proof; Euler supplied the generalization in 1763 that RSA's
+    correctness argument actually leans on. The seed insight is still
+    Fermat's.
+
+[^3]: The investors who saw the 2008 collapse coming and profited from it,
+    Michael Burry the best known among them, did so by not trusting the AAA
+    badge and reading the underlying loan data themselves.
+
+[^4]: Self-driving demonstrations go back to the 1980s, to Ernst Dickmanns's
+    vans in Germany and Carnegie Mellon's Navlab; as of this writing,
+    commercial robotaxi service is still geographically limited and closely
+    regulated rather than available on ordinary roads everywhere. The lag
+    has run through insurance law and long-tail edge cases, not through the
+    driving-policy models.
+
+[^5]: A string quartet takes the same number of musician-hours to perform
+    today as it did in Mozart's time, while a recording of it costs almost
+    nothing to copy. The quartet's relative cost rises only because the
+    things around it get cheaper.
+
+[^6]: The same essay predicted a 15-hour work week by about now, on the logic
+    that productivity gains this large would be taken as leisure
+    [13]. Productivity has grown about as he expected;
+    working hours have not fallen anywhere near that far.
+
+---
+
+# A necessary condition for Mersenne primes
+
+Author: Souvik Sarkar  
+Date: 2026-05-07  
+URL: https://cuimri.com/posts/mersenne-prime-sieve/
+
+> A clean proof that composite exponents can never yield a Mersenne prime.
+
+## What are Mersenne primes?
+
+A Mersenne prime is a prime of the form $2^n - 1$. They are named after
+Marin Mersenne (1588&#x2013;1648), a French friar who listed exponents $n$ for
+which he believed $2^n - 1$ to be prime. They matter because of perfect
+numbers: Euclid showed that if $2^p - 1$ is prime then $2^{p-1}(2^p - 1)$
+is perfect, and Euler showed that every even perfect number has this form.
+
+As of October 2024, $52$ Mersenne primes are known. The largest,
+
+$$2^{136279841} - 1,$$
+
+was found by the Great Internet Mersenne Prime Search (GIMPS).
+
+Which $n$ make $2^n - 1$ prime? Nobody knows a full answer, or even
+whether there are infinitely many such $n$. One condition is easy to
+prove: $n$ itself must be prime.
+
+
+## Theorem
+
+**Theorem.** Let $n > 1$ be an integer. If $n$ is not prime,
+then $2^n - 1$ is not prime.
+
+Equivalently, if $2^n - 1$ is prime then $n$ is prime. The converse is
+false: $11$ is prime, but $2^{11} - 1 = 2047 = 23 \cdot 89$.
+
+
+## Proof
+
+Assume $n$ is composite. Then there exist integers $a, b$ such that
+
+$$n = ab, \qquad 1 < a < n, \qquad 1 < b < n.$$
+
+We show $2^n - 1$ is composite by expressing it as a non-trivial product.
+
+
+### Factorization identity
+
+Since $n = ab$,
+
+$$2^n - 1 = 2^{ab} - 1 = (2^b)^a - 1.$$
+
+Using the standard
+factorization $x^a - 1 = (x-1)(x^{a-1} + x^{a-2} + \cdots + x + 1)$
+with $x = 2^b$:
+
+$$2^n - 1 = (2^b - 1)\left(2^{b(a-1)} + 2^{b(a-2)} + \cdots + 2^b + 1\right).$$
+
+
+### Defining the factors
+
+Let
+
+$$x = 2^b - 1, \qquad y = \sum_{k=0}^{a-1} 2^{bk} = 1 + 2^b + 2^{2b} + \cdots + 2^{b(a-1)},$$
+
+so that $2^n - 1 = x \cdot y$.
+
+
+### Non-triviality of the factors
+
+Since $b \geq 2$, $x = 2^b - 1 \geq 3$.
+Since $b < n$, $x = 2^b - 1 < 2^n - 1$. So
+
+$$1 < x < 2^n - 1.$$
+
+Because $x \cdot y = 2^n - 1$, the same bounds hold for $y$:
+from $x < 2^n - 1$ we get $y > 1$, and from $x > 1$ we
+get $y < 2^n - 1$. So $2^n - 1 = x \cdot y$ is a product of two integers
+greater than $1$, and it is composite. $\blacksquare$
+
+For example, $n = 6 = 3 \cdot 2$
+gives $x = 2^2 - 1 = 3$, $y = 1 + 4 + 16 = 21$, and
+indeed $2^6 - 1 = 63 = 3 \cdot 21$.
+
+
+## Conclusion
+
+**Corollary.** Every Mersenne prime is $2^p - 1$ for some prime $p$.
+
+So a search for Mersenne primes only needs to test prime exponents. Among
+those, which $p$ give a prime is still open.
+
+---
+
+# First to call 50: winning strategy using backward induction
+
+Author: Souvik Sarkar  
+Date: 2026-04-13  
+URL: https://cuimri.com/posts/first-to-call-fifty/
+
+> Solving a number-calling game with backward induction and modular arithmetic.
+
+## Problem statement
+
+Two players take turns calling out integers. The first person to call
+out $50$ wins.
+
+Rules:
+
+-   The first player must call an integer between $1$ and $10$ (inclusive).
+-   Each subsequent number must be strictly greater than the previous number by
+    at least $1$ and at most $10$.
+-   The player who first calls exactly $50$ wins immediately.
+
+**Question:** should you go first, and what is the optimal strategy?
+
+
+## Setting up
+
+Let the calls be $C_1, C_2, \ldots, C_w$, where $C_1$ is the first call
+and $C_w = 50$ is the winning call. The rules say
+
+$$1 \leq C_1 \leq 10, \qquad 1 \leq C_i - C_{i-1} \leq 10 \text{ for } i \geq 2.$$
+
+Call a number *safe* if the player who calls it can force a win, whatever the
+opponent does afterwards. $50$ is safe: calling it ends the game. We find
+the other safe numbers by working backward from $50$.
+
+
+## Backward induction
+
+You can call $50$ exactly when the opponent's last call lies
+in $[40, 49]$. So you want to make the opponent call something in that
+range.
+
+If you call $39$, the opponent's only legal calls are $40$ to $49$, and
+you answer with $50$. So $39$ is safe.
+
+The same step repeats. Calling $28$ leaves the opponent a call
+between $29$ and $38$, and from any of those you can reach $39$. In the
+same way $17$ and $6$ are safe. The safe numbers are
+
+$$6, 17, 28, 39, 50,$$
+
+spaced $11$ apart: exactly the numbers in the range that are congruent
+to $6 \pmod{11}$.
+
+
+## Proof
+
+**Claim.** A number $n \leq 50$ is safe if and only
+if $n \equiv 6 \pmod{11}$.
+
+**Proof.** Suppose you call $n \equiv 6 \pmod{11}$ with $n < 50$. The
+opponent must answer with some $m$ in $[n+1, n+10]$. Then $m = n + r$
+with $1 \leq r \leq 10$, so $m \not\equiv 6 \pmod{11}$: the opponent
+cannot call a safe number, and in particular cannot call $50$. You answer
+with $n + 11$, which is legal because
+
+$$1 \leq (n + 11) - m = 11 - r \leq 10.$$
+
+Now you have called the next number congruent to $6 \pmod{11}$. Repeating
+this, after at most four rounds you call $50$.
+
+Conversely, suppose you call $n \not\equiv 6 \pmod{11}$, $n < 50$. The
+next number above $n$ that is congruent to $6 \pmod{11}$ lies
+in $[n+1, n+10]$, so the opponent can call it, and from then on the opponent
+plays the strategy above. So $n$ is not safe.
+
+
+## Strategy
+
+Go first and call $6$. After each call $m$ by your opponent, call the
+smallest number congruent to $6 \pmod{11}$ that is greater
+than $m$: $17$, then $28$, then $39$, then $50$.
+
+Going first matters: by the claim, any first call other than $6$ lets the
+opponent take over the sequence.
+
+| Turn | Player | My call | Opponent's possible responses | Notes |
+|---|---|---|---|---|
+| $1$ | Me | $6$ | — | start at a $6 \pmod{11}$ position |
+| $2$ | Opponent | — | $[7, 16]$ | any call in this interval |
+| $3$ | Me | $17$ | — | move to next $6 \pmod{11}$ number |
+| $4$ | Opponent | — | $[18, 27]$ |  |
+| $5$ | Me | $28$ | — |  |
+| $6$ | Opponent | — | $[29, 38]$ |  |
+| $7$ | Me | $39$ | — |  |
+| $8$ | Opponent | — | $[40, 49]$ |  |
+| $9$ | Me | $50$ | — | win |
+
+
+## Other targets and steps
+
+The same argument works for any target $T$ when each call may exceed the
+previous one by $1$ to $M$, and the first call is between $1$ and $M$.
+The safe numbers are those congruent to $T \pmod{M+1}$. Let $r$ be the
+remainder of $T$ on division by $M+1$, so $0 \leq r \leq M$.
+
+-   If $r \geq 1$, the first player wins by calling $r$ and then always
+    moving to the next number congruent to $r \pmod{M+1}$.
+-   If $r = 0$, the safe numbers are the multiples of $M+1$. The first
+    player cannot call one, since the first call is at most $M$, so the second
+    player wins: whatever the first call $c$, answer with $M+1$.
+
+For $T = 50$ and $M = 10$, $r = 6$, which gives the strategy above.
+For $T = 55$ and $M = 10$, $r = 0$, and you should let the other player
+go first.
+
+---
+
+# Counting unordered pairs: three perspectives on C(n,2)
+
+Author: Souvik Sarkar  
+Date: 2026-03-18  
+URL: https://cuimri.com/posts/counting-unordered-pairs/
+
+> Three different proofs of C(n,2), from a checkerboard table to overcounting and dividing.
+
+## Problem statement
+
+**Motivating problem.** Five schools are sending their baseball teams to a
+tournament. Each team must play every other team exactly once. How many games
+are required in total?
+
+**General form.** Given a set $S = \{s_1, s_2, \ldots, s_n\}$ of $n$
+distinct elements, how many unordered pairs $\{s_i, s_j\}$
+with $s_i \neq s_j$ can be formed?
+
+Below are three ways to count them. Each gives
+
+$$\frac{n(n-1)}{2} = \binom{n}{2}.$$
+
+
+## Approach 1: the concrete case $n = 5$
+
+Lay out a $5 \times 5$ table whose rows and columns are indexed by the
+teams $T_1, \ldots, T_5$. A check mark in row $T_i$, column $T_j$
+records the game between team $i$ and team $j$.
+
+![](https://cuimri.com/posts/counting-unordered-pairs/images/figure-1.svg)
+
+**Reading the table.**
+
+-   Diagonal (red, ✗): a team cannot play itself.
+-   Lower triangle (gray, ✗): the pair $(T_i, T_j)$ with $i > j$ records the
+    *same* game as $(T_j, T_i)$, so we strike it out to avoid double-counting.
+-   Upper triangle (green, ✓): exactly one entry per distinct unordered pair.
+
+Counting the checks row by row gives $4 + 3 + 2 + 1 + 0 = 10$ games.
+
+
+## Approach 2: row-by-row generalization
+
+The same table works for any $n$. In row $T_k$, the cell in column $T_j$
+is a check exactly when $j > k$: the diagonal cell is excluded, and the
+cells with $j < k$ were already counted in earlier rows. So row $T_k$
+contributes $n - k$ pairs. Summing over all rows:
+
+\begin{align*}
+\text{Total} &= \sum_{k=1}^{n} (n - k) = (n-1) + (n-2) + \cdots + 1 + 0 \\
+  &= \sum_{k=1}^{n} n - \sum_{k=1}^{n} k = n \cdot n - \frac{n(n+1)}{2} \\
+  &= \frac{2n^2 - n(n+1)}{2} = \frac{n(n-1)}{2}.
+\end{align*}
+
+For $n = 5$ this gives $\dfrac{5 \cdot 4}{2} = 10$, as in the table.
+
+
+## Approach 3: count ordered pairs, then divide
+
+Forget the table. Think of building a pair by filling two labeled slots in
+sequence.
+
+-   The first slot can be filled in $n$ ways (any element of $S$).
+-   Once the first slot is fixed, the second slot can be filled in $n - 1$
+    ways: any element except the one already chosen (since the pair must contain
+    two different elements).
+
+Therefore the number of ordered pairs of distinct elements is $n(n-1)$.
+
+Each unordered pair $\{s_i, s_j\}$ corresponds to exactly two ordered
+pairs, $(s_i, s_j)$ and $(s_j, s_i)$. So $n(n-1)$ counts every unordered
+pair twice, and
+
+$$\text{unordered pairs} = \frac{n(n-1)}{2}.$$
+
+This is a special case of a general rule: *when every object is counted the
+same number of times $m$, divide by $m$.*
+
+For the baseball tournament, $\dbinom{5}{2} = \dfrac{5 \cdot 4}{2} = 10$
+games.
+
+
+## Related counts
+
+The same number $\binom{n}{2}$ counts the edges of the complete
+graph $K_n$, the handshakes when $n$ people each shake hands with everyone
+else once, and the sum $1 + 2 + \cdots + (n-1)$, the $(n-1)$-th triangular
+number.
+
+The third approach extends to subsets of any size. The number of $r$-element
+subsets of an $n$-set is
+
+$$\binom{n}{r} = \frac{n(n-1)(n-2)\cdots(n-r+1)}{r!},$$
+
+obtained by counting ordered $r$-tuples of distinct elements
+($n(n-1)\cdots(n-r+1)$ of them) and dividing by the number of orderings of
+each $r$-subset ($r!$). For $r = 2$ this recovers $\frac{n(n-1)}{2}$.
+
+---
+
+# Count the triangles in a five-sided star
+
+Author: Souvik Sarkar  
+Date: 2026-02-09  
+URL: https://cuimri.com/posts/count-triangles-pentagon-star/
+
+> Counting all 35 triangles hidden inside a pentagon and its inscribed pentagram.
+
+## Problem
+
+Draw a regular pentagon and all five of its diagonals. The diagonals form a
+five-pointed star. How many triangles does the figure contain?
+
+![](https://cuimri.com/posts/count-triangles-pentagon-star/images/figure-1.svg)
+
+
+## Setup
+
+The figure has ten points where lines meet:
+
+-   the five *outer vertices* of the pentagon;
+-   the five *inner points* where the diagonals cross, which form a smaller
+    pentagon in the middle.
+
+It has ten lines: five sides and five diagonals. Each side contains two outer
+vertices. Each diagonal contains four points: two outer vertices at its ends
+and two inner points between them. Each inner point lies on exactly two
+diagonals.
+
+Call two points *joined* if some line of the figure contains both. A triangle
+in the figure is then a set of three points that are pairwise joined and not
+all on one line. Sort the triangles by how many of their corners are outer
+vertices.
+
+
+## Counting
+
+**Three outer vertices.** Any two outer vertices are joined, by a side or a
+diagonal, and no three lie on one line. Every choice of three works:
+
+$$\binom{5}{3} = 10.$$
+
+**Two outer vertices, one inner point.** Fix an inner point $P$. It lies on
+two diagonals, whose four ends are distinct, so $P$ is joined to exactly
+four outer vertices. Any two of these four are joined to each other,
+giving $\binom{4}{2} = 6$ pairs. Two of the pairs are the ends of a diagonal
+through $P$, and those three points lie on one line. That
+leaves $6 - 2 = 4$ triangles for each inner point:
+
+$$5 \times 4 = 20.$$
+
+**One outer vertex, two inner points.** Two inner points are joined only if they
+lie on the same diagonal, and each diagonal holds exactly two inner points, so
+there are five joined pairs: the sides of the small pentagon. Take one such
+pair, on diagonal $d$. The ends of $d$ are joined to both points but lie
+on $d$ with them. The only other outer vertex joined to both is the tip of
+the star point standing on that side of the small pentagon. One triangle per
+pair:
+
+$$5 \times 1 = 5.$$
+
+**Three inner points.** Three inner points would have to be pairwise joined,
+that is, pairwise adjacent on the small pentagon. No three vertices of a
+pentagon are pairwise adjacent, so there are none.
+
+
+## Answer
+
+$$10 + 20 + 5 + 0 = 35.$$
+
+The figure contains 35 triangles. A brute-force check by computer, over
+all $\binom{10}{3} = 120$ triples of points, gives the same counts in each
+class.
+
+---
+
+# The joy of useless pursuits: why ancient wisdom will outlast AI
+
+Author: Souvik Sarkar  
+Date: 2024-07-12  
+URL: https://cuimri.com/posts/joy-of-useless-pursuits/
+
+> Why civilizations that value knowledge for its own sake are best placed to survive AI.
+
+![This image was generated by AI, from a prompt I wrote.](https://cuimri.com/posts/joy-of-useless-pursuits/images/ai_human.png)
+
+Ask a lawyer or a consultant about AI and you will often hear worry: about
+fees, about junior staff, about which parts of the job will survive. Ask a
+pure mathematician and you more often hear interest. A tool that reads papers,
+checks steps and never tires of questions is useful to someone whose work was
+never billed by the hour.
+
+That difference says something about who will cope once machines do much of
+today's paid cognitive work. My guess is that it will be the people, and the
+societies, that value knowledge for its own sake.
+
+
+## Work that was never mechanical
+
+At places like the École Normale Supérieure in Paris, students spend years on
+mathematics with no use in view. An age that measures everything by
+productivity finds this odd. These students are not competing with machines
+for the same work, though. If AI takes over practical problem solving, they
+will go on doing what they did before, with better tools.
+
+The harder problem is for everyone else. For a few centuries we have measured
+a person's worth largely by their economic output. If that output stops being
+scarce, the loss is one of identity as much as of income.
+
+
+## What AI exposes
+
+Lawyers point to judgment, consultants to insight, managers to leadership.
+Some of that is real. A good deal of what we have called skilled work, though,
+turns out to be pattern recognition that a model can now do. The anxiety in
+professional offices is partly about jobs and partly about finding out that
+the work was more mechanical than it felt.
+
+The number theorist, the poet and the philosopher are less exposed. They never
+based their sense of worth on being more productive than someone else.
+
+
+## Wealth that pays for leisure
+
+The Nordic countries are often held up as a model for life after work. They
+have serious traditions in philosophy, literature and mathematics. Their
+comfort also has a material base: Norway's welfare state draws on oil revenue,
+and Switzerland's prosperity owes much to finance. If automation erodes those
+sources of income, the arrangements they pay for may be less stable than they
+look. Well-being that depends on one kind of revenue is only as secure as that
+revenue.
+
+
+## Traditions that did without
+
+Other traditions kept going without such support. Jewish scholarship continued
+for centuries under legal restriction and poverty. Persian poetry survived
+repeated conquest. Ramanujan did much of his early work while employed as a
+clerk in Madras, with no university training. Mathematicians in the Soviet
+Union and Eastern Europe produced first-rate work through the collapse of
+their governments. The Chennai Mathematical Institute does strong research
+today on modest resources.
+
+In each case the work was its own reason. Nobody expected patents from it.
+
+
+## Why it was funded
+
+Athens did not support philosophy to grow its economy. The scholars of the
+House of Wisdom in Baghdad translated and extended Greek mathematics for more
+than the needs of trade. Indian philosophical schools built elaborate systems
+with no agricultural payoff in mind. These societies treated intellectual life
+as valuable in itself.
+
+Industrial societies learned to value it instrumentally: schooling to produce
+workers, research for competitive advantage, even happiness as an input to
+productivity. If AI removes the economic case for developing people, the
+instrumental justification goes with it. Societies that kept the older reason
+will have less to rebuild.
+
+
+## A tutor with no deadline
+
+Picture an AI tutor helping a child rediscover the quadratic formula. There is
+no exam and no ranking. The tutor gives just enough help to keep the child
+working between confusion and understanding, and the moment of seeing it
+belongs to the child.
+
+That is the hopeful case: learning as play, research done for the pleasure of
+it, and no need to justify either by what it earns. The Greeks called this
+*theoria*, the contemplation of truth for its own sake.
+
+
+## What to keep
+
+Health, curiosity and creative work are usually treated as by-products of a
+working economy. I think the dependence runs the other way, and that societies
+which invest in them directly may turn out more resilient as well as happier.
+
+If that is right, the best preparation for AI is to keep alive the habits of
+mind that never depended on being useful.
+
+---
+
+# An opinionated approach to software documentation
+
+Author: Souvik Sarkar  
+Date: 2023-02-10  
+URL: https://cuimri.com/posts/fixing-software-documentation/
+
+> Why documentation fails when stakeholders never align, and a framework to fix it.
+
+## The problem
+
+Product documentation is often written after development is complete, as a
+chore. When it does not work for users, companies buy better tools and run
+more surveys. In my experience the cause is usually elsewhere: the people who
+build the product understand it differently, and the documentation inherits
+the gaps between their understandings.
+
+
+## Three groups, three mental models
+
+Every software product involves three groups of stakeholders:
+
+-   **Visionaries:** product managers, CTOs, marketers who see the big picture and
+    market positioning
+-   **Builders:** designers, software engineers, product architects who understand
+    the technical implementation
+-   **Users:** testers/QA, solution architects, support engineers, technical
+    writers who experience the product from the end-user perspective
+
+When these groups work in silos, each holds part of the picture, and the
+documentation reflects only the part its writer could see.
+
+
+## A systematic solution framework
+
+For any feature that needs documentation, ask the product manager, an
+engineer, a tester and the technical writer to answer the following questions
+separately.
+
+
+### Context + problem
+
+-   What problem does this feature solve?
+-   Why did this problem occur?
+-   What happens if it remains unsolved?
+-   What benefits emerge when it's solved?
+
+
+### Solution + deployment
+
+-   How do use cases differ across target personas?
+-   How is the feature similar to or different from offerings by competitors?
+-   What are the feature's use cases?
+-   What workflows does the feature enable?
+-   What outcomes should users expect?
+-   What are the UI/UX implications?
+-   What dependencies exist?
+-   What are the performance and security implications?
+-   How does it integrate with other features and industry-standard products?
+
+
+### Pitfalls + troubleshooting
+
+-   When should this feature NOT be used?
+-   What happens with inappropriate usage?
+-   What precautions are necessary?
+-   How and when to disable/re-enable the feature?
+-   What does this feature break? What breaks this feature?
+-   What rollback options exist for production systems?
+
+
+## What the answers show
+
+The answers will disagree, and the disagreements are the point. The product
+manager may stress a business outcome the engineer has not considered. The
+tester may know edge cases the product manager did not expect. The writer may
+see a gap in a workflow that nobody else has walked through.
+
+Reconciling the answers gives the team one shared account of the feature. The
+documentation is then written from that account, and it is easier to write
+well because the writer is no longer guessing.
+
+
+## Putting it into practice
+
+Keep a file in each feature branch with these questions, answered by whoever
+can answer them. At a sprint review, or when the team revisits the design, the
+file gives a dated record of what the feature was meant to do and why, which
+is easier to read than a commit history.
+
+To try it, pick one feature in your next release and run the exercise on it.
+
+---
+
+# Debugging pods in a Kubernetes cluster
+
+Author: Souvik Sarkar  
+Date: 2023-02-06  
+URL: https://cuimri.com/posts/debugging-pods-kubernetes/
+
+> A field guide to diagnosing pod status, logs, and crashes in a Kubernetes cluster.
+
+
+
+## Overview
+
+Pods are the smallest deployable units in Kubernetes. When an application
+misbehaves, its pods are usually the first place to look. A cluster runs its
+pods on worker nodes, and each pod holds one or more containers.
+
+![Kubernetes cluster architecture](https://cuimri.com/posts/debugging-pods-kubernetes/images/cluster_architecture.png)
+
+This article helps Kubernetes cluster administrators and developers diagnose
+and troubleshoot pod issues. After reading, you will be able to:
+
+-   Inspect pod status in a cluster.
+-   Analyze logs for debugging.
+-   Execute shell commands within containers.
+-   Use ephemeral containers for interactive debugging.
+
+
+
+
+## Prerequisites
+
+Before starting, verify that you have:
+
+-   Access to a Kubernetes cluster with running pods.
+-   Sufficient permissions to execute `kubectl` commands.
+
+
+
+
+## Debugging pods in a Kubernetes cluster
+
+The following sections describe common debugging techniques. Use these
+techniques sequentially or combine them based on your specific scenario.
+
+
+
+
+### 1. What does pod status tell you?
+
+Begin debugging by checking the status of your pods.
+
+To list all pods:
+
+```sh
+kubectl get pods
+```
+
+To list pods in a specific namespace:
+
+```sh
+kubectl get pods --namespace=<namespace-name>
+```
+
+Example:
+
+```sh
+kubectl get pods --namespace=default
+```
+
+Expected output:
+
+```
+NAME                                READY   STATUS             RESTARTS   AGE
+hello-node-7b87cd5f68-2wp4m        1/1     Running            0          21m
+nginx-deployment-66b6c48dd5-8k4h2  0/1     Pending            0          5m
+redis-master-58db8984f-xp4c8       0/1     ImagePullBackOff   0          2m
+```
+
+**Tip.** If a pod is stuck in `Pending` status, check cluster resource
+availability by running the following command:
+
+```sh
+kubectl describe node <node-name>
+```
+
+For a graphical interface, use the Kubernetes dashboard:
+
+1.  Open the Kubernetes dashboard.
+2.  Navigate to the *Pods* section.
+3.  Select a pod to view its details.
+
+![Pods in a Kubernetes dashboard](https://cuimri.com/posts/debugging-pods-kubernetes/images/pods.png)
+
+
+
+
+### 2. What do the logs reveal?
+
+Logs help identify what a container is doing or why it failed.
+
+To view logs from all containers in a pod:
+
+```sh
+kubectl logs <pod-name> --all-containers=true
+```
+
+To view logs from a specific container:
+
+```sh
+kubectl logs <pod-name> -c <container-name>
+```
+
+**Note.** For pods with a single container, omit the container name.
+
+Example:
+
+```sh
+kubectl logs hello-node-7b87cd5f68-2wp4m
+```
+
+Expected output:
+
+```
+I0715 06:51:04.198447       1 log.go:195] Started HTTP server on port 8080
+I0715 06:51:04.198572       1 log.go:195] Started UDP server on port 8081
+```
+
+**Tip.** For pods in `CrashLoopBackOff` status, check logs with the `--previous`
+flag to see the last container's logs before it crashed:
+
+```sh
+kubectl logs <pod-name> --previous
+```
+
+
+
+
+### 3. How do you inspect inside a container?
+
+Inspect container state by running shell commands directly inside it.
+
+Syntax:
+
+```sh
+kubectl exec <pod-name> -c <container-name> -- <command>
+```
+
+**Note.** If not specified, commands run in the first container of the pod.
+
+Check container environment variables:
+
+```sh
+kubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- env
+```
+
+Expected output:
+
+```
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+HOSTNAME=nginx-deployment-66b6c48dd5-8k4h2
+NGINX_VERSION=1.21.1
+NJS_VERSION=0.6.1
+PKG_RELEASE=1~buster
+HOME=/root
+```
+
+Verify network connectivity:
+
+```sh
+kubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- curl -I localhost:80
+```
+
+Expected output:
+
+```
+HTTP/1.1 200 OK
+Server: nginx/1.21.1
+Date: Tue, 14 Jan 2025 10:15:23 GMT
+Content-Type: text/html
+Content-Length: 612
+Connection: keep-alive
+```
+
+Check running processes:
+
+```sh
+kubectl exec nginx-deployment-66b6c48dd5-8k4h2 -- ps aux
+```
+
+Expected output:
+
+```
+USER    PID  %CPU  %MEM   VSZ   RSS TTY STAT START TIME COMMAND
+root      1   0.0   0.1 10640  5548 ?   Ss   10:00 0:00 nginx: master process
+nginx    31   0.0   0.1 11088  5164 ?   S    10:00 0:00 nginx: worker process
+```
+
+**Tip.** For containers that crash immediately, create a copy of the pod with a
+sleep command:
+
+```sh
+kubectl debug <pod-name> --copy-to=<pod-name>-debug --container=<container-name> -- sleep 1d
+```
+
+
+
+
+### 4. When should you use ephemeral containers?
+
+Ephemeral containers let you attach debugging tools to running pods without
+modifying the original containers. They are especially useful when a
+container's image lacks a shell or debugging utilities.
+
+To create an ephemeral debug container:
+
+```sh
+kubectl debug <pod-name> -it --image=<debug-image>
+```
+
+Debug networking issues using `netshoot`:
+
+```sh
+kubectl debug nginx-deployment-66b6c48dd5-8k4h2 -it --image=nicolaka/netshoot
+```
+
+Expected output:
+
+```
+Defaulting debug container name to debugger-nx8j2.
+If you don't see a command prompt, try pressing enter.
+~ # dig kubernetes.default.svc.cluster.local
+~ # curl -v telnet://nginx-service:80
+~ # tcpdump -i any port 80
+```
+
+Analyze memory usage with tools:
+
+```sh
+kubectl debug redis-master-58db8984f-xp4c8 -it --image=ubuntu
+```
+
+Expected output:
+
+```
+Defaulting debug container name to debugger-7xj4d.
+If you don't see a command prompt, try pressing enter.
+root@redis-master-58db8984f-xp4c8:/# apt-get update
+root@redis-master-58db8984f-xp4c8:/# apt-get install -y procps
+root@redis-master-58db8984f-xp4c8:/# top
+...Memory usage details...
+```
+
+**Tip.** For pods with `ImagePullBackOff` status, verify the image name and
+registry credentials. Check image pull secrets using:
+
+```sh
+kubectl get pod <pod-name> -o=jsonpath='{.spec.imagePullSecrets[0].name}'
+```
+
+---
+
+# A brief analysis of BrowserStack's documentation
+
+Author: Souvik Sarkar  
+Date: 2022-10-27  
+URL: https://cuimri.com/posts/browserstack-doc-analysis/
+
+> A technical writer's nitpicks on BrowserStack's documentation, from admonitions to IA.
+
+Based on my 30-minute analysis of BrowserStack's documentation and comparing
+with a competitor's documentation, I don't find anything that I strongly
+dislike. However, as a technical writer trained to pay attention to details, I
+have the following nitpicks.
+
+
+## 1. Principles of minimalism are not followed
+
+For example, in *Getting started → Python → Prerequisites*, the first bullet
+point is verbose.
+
+Existing sentence:
+
+> You need to have BrowserStack Username and Access key, which you can find in
+> your account settings. If you have not created an account yet, you can sign up
+> for a Free Trial or purchase a plan.
+
+Suggested sentence:
+
+> Note your BrowserStack Username and Access key from the account settings.
+> Unregistered users can sign up for a trial account or purchase a plan.
+
+The suggestion also demonstrates restructuring of sentences to emphasize the
+user's actions, and brings more clarity.
+
+
+## 2. Section headings are not in gerund form
+
+For example, in *Getting started → Python → Run your first test*:
+
+-   Existing heading: "Run your first test"
+-   Suggested heading: "Running your first test"
+
+Gerund forms of phrases are appropriate for highlighting a process, which
+might contain several steps. For the steps, we can use action-oriented
+sentences in simple present tense, such as "Create a sample test code file".
+
+
+## 3. Admonitions are misused
+
+For example:
+
+-   This Warning should ideally be a Caution, because the user needs to be
+    mindful about adding the `driver.quit()` statement at the end of the code:
+    
+    ![A Warning in BrowserStack's documentation](https://cuimri.com/posts/browserstack-doc-analysis/images/warning.png)
+
+-   "Protip" is not a standard admonition. Use Tip instead:
+    
+    ![A Protip in BrowserStack's documentation](https://cuimri.com/posts/browserstack-doc-analysis/images/protip.png)
+
+
+## 4. Some unnecessary images
+
+Images could have been used more sparingly to avoid maintenance problems. This
+is even more important for images that represent products such as GitHub,
+which are beyond BrowserStack's control.
+
+In addition, images without appropriate alt text hamper accessibility and SEO.
+
+
+## 5. Doc site UI/UX can be improved
+
+Modern documentation websites adopt a three-column approach: documentation
+suite navigation on the left, content in the middle, and current page ToC on
+the right. BrowserStack's documentation website mostly leaves the right column
+blank. As a result, the left navigation panel looks more crowded and needs
+frequent scrolling.
+
+![BrowserStack documentation site](https://cuimri.com/posts/browserstack-doc-analysis/images/browserstack-doc.png)
+
+For comparison, here's LambdaTest's documentation site, which puts the
+right-hand column to good use with an on-page table of contents:
+
+![LambdaTest documentation site](https://cuimri.com/posts/browserstack-doc-analysis/images/lambdatest-doc.png)
+
+
+## 6. General comments
+
+-   Some navigation links within the text/content are broken, especially the
+    ones that navigate to different sections within the same article.
+-   On many occasions, the writing style deviates significantly from Google's
+    documentation style guide. In fact, a seasoned writer can easily identify
+    the documents contributed by developers, testers, product managers, or
+    customer support. While this is not a big problem, the documentation
+    experience can certainly be made more consistent.
+
+
+## 7. Bonus
+
+Modern test environments, especially in enterprise situations, are mostly
+containers running on clusters. If the onboarding docs describe procedures
+using containers, the onboarding experience and the documentation becomes more
+standardized and maintainable.
+
+---
+
+# Test automation using Selenium, BrowserStack, and GitHub
+
+Author: Souvik Sarkar  
+Date: 2022-10-24  
+URL: https://cuimri.com/posts/test-automation-selenium/
+
+> Automating browser tests with Selenium, BrowserStack, and GitHub Actions CI.
+
+
+
+## Context
+
+
+
+
+### Challenges in QA automation
+
+Automated testing of modern websites and mobile applications poses the
+following primary challenges:
+
+-   The tests must run on numerous combinations of devices and browsers in
+    parallel to speed up the process.
+-   The tests must be triggered for each new build of the application, or for
+    each new code submission by developers.
+-   Logging and observability of test runs must be transparent, and the test
+    results accessible from a single platform.
+
+
+
+
+### BrowserStack's offerings
+
+BrowserStack solves these problems by offering the following:
+
+-   A large collection of devices and browser versions on which you can run your
+    tests
+-   Support for almost all common programming languages and testing frameworks
+-   Integration of existing test suites with the BrowserStack platform
+-   Reports and logs for each test session in a single dashboard
+-   Support for automated testing pipelines for all common CI/CD technologies
+-   Management of users and permissions for teams
+
+
+
+
+## Objectives
+
+This tutorial helps you familiarize yourself with BrowserStack's capabilities,
+so that you can easily adopt BrowserStack for testing websites and mobile
+applications. In particular, you will learn about the following:
+
+-   Creating and running a test automation script using Python and Selenium on
+    your local machine. The script automatically tests signing in to Amazon's
+    website.
+-   Adapting the script to use BrowserStack's capabilities, and running tests
+    remotely on BrowserStack.
+-   Automating the running of tests using GitHub Actions for each modified
+    version of the script.
+
+
+
+
+## Audience
+
+The ideal audience for this tutorial is professionals with interest or
+experience in automated testing of websites and mobile applications.
+
+**Warning.** The code samples used in this tutorial are for demonstration only;
+DO NOT use them in production scenarios.
+
+
+
+
+## Prerequisites
+
+Before starting with test automation, ensure the following:
+
+-   Git is installed on your local machine. You can download it from the
+    [git-scm](https://git-scm.com) website.
+-   You are familiar with Python and Selenium for automated tests.
+-   You have an active GitHub account. If not, sign up for an account.
+-   You have a basic idea about Continuous Integration (CI) pipelines.
+
+
+
+
+## Testing on a local machine
+
+Before running a script on BrowserStack's grid, create and test the simpler
+version of the script on your local machine.
+
+**Note.** All command examples and code snippets included in this tutorial have
+been tested on a local machine running the Fedora 35 operating system.
+Whenever necessary, modify the commands and code snippets according to your
+machine's operating system and package manager.
+
+
+
+
+### Installing dependencies on the local machine
+
+Before creating a test script, ensure that your local machine has all
+necessary dependencies.
+
+1.  Write the following script in a file `set_up.sh` to create a virtual
+    environment and install dependencies:
+    
+    ```sh
+    # Set up and activate a Python virtual environment.
+    cd browserstack-assignment/
+    python -m venv browserstack
+    source browserstack/bin/activate
+    
+    # Install selenium v 4.1.0
+    python -m pip install selenium==4.1.0
+    
+    # Install python-dotenv package for handling environment variables from the test script
+    python -m pip install python-dotenv
+    ```
+
+2.  Run the `set_up.sh` script file with `source`, so that the virtual
+    environment stays active in your shell:
+    
+    ```sh
+    source set_up.sh
+    ```
+    
+    Running it as `bash set_up.sh` activates the environment only inside the
+    child process, which ends with the script. In a new terminal, activate the
+    environment again with `source browserstack/bin/activate`.
+
+3.  Check the version of Google Chrome on your machine by running
+    `chrome://version/` in the browser's address bar. Note the version, such as
+    `Google Chrome: 104.0.5112.79 (Official Build) (64-bit)`.
+
+4.  Check the version of any `chromedriver` package installed on your system:
+    
+    ```sh
+    chromedriver --version
+    # ChromeDriver 96.0.4664.45 (76e4c1bb2ab4671b8beba3444e61c0f17584b2fc-refs/branch-heads/4664@{#947})
+    ```
+
+5.  If the version of the `chromedriver` package is older than the Google
+    Chrome version, remove the `chromedriver` package:
+    
+    ```sh
+    which chromedriver
+    # ~/bin/chromedriver
+    rm ~/bin/chromedriver
+    ```
+
+6.  Install the `chromedriver` package that matches the Google Chrome version.
+    -   Download the correct version for your system from the Chromium website.
+    -   Unzip the downloaded file and navigate to the resulting directory.
+    -   Copy the `chromedriver` binary to any location supported by your `$PATH`
+        variable.
+
+
+
+
+### Locally running a test script
+
+1.  Create a `.env` file and save your Amazon sign-in credentials in the file:
+    
+    ```
+    AMAZON_EMAIL="<email_registered_with_amazon>"
+    AMAZON_PASSWORD="<password_for_amazon_account>"
+    ```
+    
+    **Note.** You can safely use the `.env` file for storing Amazon sign-in
+    credentials while experimenting and developing the scripts. The
+    `.gitignore` file has an entry for the `.env` file to prevent any
+    accidental check-ins.
+
+2.  Create a file `local_script.py`:
+    
+    ```python
+    import os, time
+    from selenium.webdriver import Chrome
+    from selenium.webdriver.common.by import By
+    from dotenv import load_dotenv
+    
+    # Helper function to mimic slow typing by a human
+    def slow_typing(element, text):
+        for character in text:
+            element.send_keys(character)
+            time.sleep(0.3)
+    
+    AMZ_URL = "https://amazon.in/"
+    load_dotenv()
+    
+    AMAZON_EMAIL = os.environ.get("AMAZON_EMAIL")
+    AMAZON_PASSWORD = os.environ.get("AMAZON_PASSWORD")
+    
+    browser = Chrome()
+    browser.get(AMZ_URL)
+    time.sleep(2)
+    sign_in_button = browser.find_element(By.ID, "nav-link-accountList")
+    sign_in_button.click()
+    time.sleep(2)
+    
+    username_textbox = browser.find_element(By.ID, "ap_email")
+    slow_typing(username_textbox, AMAZON_EMAIL)
+    time.sleep(2)
+    
+    continue_button = browser.find_element(By.ID, "continue")
+    continue_button.submit()
+    time.sleep(2)
+    
+    password_textbox = browser.find_element(By.ID, "ap_password")
+    slow_typing(password_textbox, AMAZON_PASSWORD)
+    time.sleep(2)
+    
+    sign_in_button = browser.find_element(By.ID, "auth-signin-button-announce")
+    sign_in_button.submit()
+    time.sleep(5)
+    
+    browser.close()
+    ```
+
+3.  Run the file `local_script.py`:
+    
+    ```sh
+    python local_script.py
+    ```
+
+
+
+
+## Integrating the script with BrowserStack
+
+After successfully testing the script on your local machine, modify and
+integrate the script with BrowserStack.
+
+
+
+
+### Getting BrowserStack secrets
+
+1.  Sign up for a trial account of BrowserStack.
+
+2.  Navigate to your BrowserStack dashboard.
+
+3.  From the *ACCESS KEY* dropdown menu, note the values of the *User Name* and
+    *Access Key* fields.
+
+4.  In the `.env` file, add the BrowserStack secrets below the Amazon account
+    credentials and save it:
+    
+    ```
+    BROWSERSTACK_USERNAME="<your_browserstack_username>"
+    BROWSERSTACK_ACCESS_KEY="<your_browserstack_access_key>"
+    ```
+    
+    The final content of the `.env` file is similar to the following:
+    
+    ```sh
+    $ cat .env
+    AMAZON_EMAIL="<email_registered_with_amazon>"
+    AMAZON_PASSWORD="<password_for_amazon_account>"
+    BROWSERSTACK_USERNAME="<your_browserstack_username>"
+    BROWSERSTACK_ACCESS_KEY="<your_browserstack_access_key>"
+    ```
+
+
+
+
+### Modifying the test script
+
+Modify the script to use BrowserStack's capabilities of running parallel tests
+on numerous device and browser combinations. The entire modified script, named
+`browserstack_script.py`, is given below:
+
+```python
+import os, time
+from dotenv import load_dotenv
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.firefox.options import Options as FirefoxOptions
+from selenium.webdriver.common.by import By
+from threading import Thread
+
+load_dotenv()
+
+BUILD_NAME = "browserstack-build-amazon-sign-in"
+
+capabilities = [
+    {
+        "browserName": "chrome",
+        "browserVersion": "103.0",
+        "os": "Windows",
+        "osVersion": "11",
+        "sessionName": "Parallel Test Chrome Windows",
+        "buildName": BUILD_NAME
+    },
+    {
+        "browserName": "firefox",
+        "browserVersion": "102.0",
+        "os": "Windows",
+        "osVersion": "10",
+        "sessionName": "Parallel Test Firefox Windows",
+        "buildName": BUILD_NAME
+    },
+]
+
+def get_browser_option(browser):
+    switcher = {
+        "chrome": ChromeOptions(),
+        "firefox": FirefoxOptions(),
+    }
+    return switcher.get(browser, ChromeOptions())
+
+def run_session(cap, AMZ_URL="https://amazon.in/"):
+    cap["userName"] = os.environ.get("BROWSERSTACK_USERNAME")
+    cap["accessKey"] = os.environ.get("BROWSERSTACK_ACCESS_KEY")
+    options = get_browser_option(cap["browserName"].lower())
+    options.set_capability("browserName", cap["browserName"].lower())
+    options.set_capability("bstack:options", cap)
+    driver = webdriver.Remote(
+        command_executor="https://hub.browserstack.com/wd/hub", options=options
+    )
+    driver.get(AMZ_URL)
+    sign_in_button = driver.find_element(By.ID, "nav-link-accountList")
+    sign_in_button.click()
+    time.sleep(2)
+
+    AMAZON_EMAIL = os.environ.get("AMAZON_EMAIL")
+    AMAZON_PASSWORD = os.environ.get("AMAZON_PASSWORD")
+
+    username_textbox = driver.find_element(By.ID, "ap_email")
+    username_textbox.send_keys(AMAZON_EMAIL)
+    time.sleep(2)
+
+    continue_button = driver.find_element(By.ID, "continue")
+    continue_button.submit()
+    time.sleep(2)
+
+    password_textbox = driver.find_element(By.ID, "ap_password")
+    password_textbox.send_keys(AMAZON_PASSWORD)
+    time.sleep(2)
+
+    sign_in_button = driver.find_element(By.ID, "auth-signin-button-announce")
+    sign_in_button.submit()
+    time.sleep(2)
+
+    print("Sign in test complete.")
+    driver.quit()
+
+for cap in capabilities:
+    Thread(target=run_session, args=(cap,)).start()
+```
+
+
+
+
+### Running the modified script on BrowserStack
+
+```sh
+python browserstack_script.py
+```
+
+
+
+
+### Observing test results in the BrowserStack dashboard
+
+You can monitor tests, inspect logs, and access other details of test sessions
+using the BrowserStack dashboard.
+
+1.  In your BrowserStack dashboard, select the build from the *All Builds*
+    drop-down list on the left navigation pane.
+2.  Check the status of the sessions for the selected build.
+
+![BrowserStack Dashboard](https://cuimri.com/posts/test-automation-selenium/images/browserstack_builds.png)
+
+
+
+
+## Automatically running the modified script using GitHub Actions
+
+Using GitHub Actions, set up a CI pipeline such that each push or pull request
+to the project's GitHub repository triggers the tests to run on BrowserStack.
+
+1.  Create a `.gitignore` file to keep the environment secrets and the
+    virtual environment out of the remote repository on GitHub:
+    
+    ```sh
+    echo ".env" >> .gitignore
+    echo "browserstack/" >> .gitignore
+    ```
+
+2.  Create a GitHub repository named `browserstack_automation` for the project
+    and push the local project to the remote repository:
+    
+    ```sh
+    git init
+    git add --all
+    git commit -m "first commit"
+    git branch -M main
+    git remote add origin git@github.com:<username>/browserstack_automation.git
+    git push -u origin main
+    ```
+
+3.  In your repository on GitHub, navigate to *Settings → Secrets (left
+    navigation pane) → Actions → New repository secret*.
+
+4.  Add your BrowserStack secrets that are available in the `.env` file of your
+    project directory:
+    -   Name: `BROWSERSTACK_USERNAME`, Value: `<your_browserstack_username>`
+    -   Name: `BROWSERSTACK_ACCESS_KEY`, Value: `<your_browserstack_access_key>`
+
+5.  In the repository root, create a
+    `.github/workflows/browserstack_actions.yml` file that defines the GitHub
+    Actions workflow:
+    
+    ```yaml
+    name: 'BrowserStack GH Actions Test'
+    on: [push, pull_request]
+    jobs:
+      ubuntu-job:
+        name: 'BrowserStack Test on Ubuntu'
+        runs-on: ubuntu-latest
+        steps:
+          - name: 'BrowserStack Env Setup'
+            uses: browserstack/github-actions/setup-env@master
+            with:
+              username: ${{ secrets.BROWSERSTACK_USERNAME }}
+              access-key: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+    
+          - name: 'BrowserStack Local Tunnel Setup'
+            uses: browserstack/github-actions/setup-local@master
+            with:
+              local-testing: start
+              local-identifier: random
+    
+          - name: 'Checkout the repository'
+            uses: actions/checkout@v4
+    
+          - name: 'Setting up Python'
+            uses: actions/setup-python@v5
+            with:
+              python-version: '3.10'
+    
+          - name: 'Installing dependencies'
+            run: python -m pip install selenium==4.1.0 python-dotenv
+    
+          - name: 'Running test on BrowserStack'
+            run: python browserstack_script.py
+    
+          - name: 'BrowserStackLocal Stop'
+            uses: browserstack/github-actions/setup-local@master
+            with:
+              local-testing: stop
+    ```
+
+6.  To test the GitHub Actions workflow, make a minor modification in the
+    project and push the changes to GitHub:
+    
+    ```sh
+    git add <modified_file>
+    git commit -m "Testing GitHub Actions"
+    git push
+    ```
+
+7.  In your GitHub repository, navigate to *Actions →
+    <your\_GitHub\_Actions\_job>* and observe the job logs.
+    
+    **Note.** If the job fails with `ModuleNotFoundError: No module named
+       'dotenv'`, the script ran under a Python that doesn't have the packages.
+    
+    ![Dotenv error in GitHub Actions](https://cuimri.com/posts/test-automation-selenium/images/dotenv_error.png)
+    
+    Each `run` step in a workflow starts a new shell. A virtual environment
+    activated in one step, for example by running `set_up.sh`, is no longer
+    active in the next, so the next step's `python3` is the runner's own
+    Python, without `python-dotenv` or Selenium. The workflow above avoids
+    this: it installs the packages with the `python` that
+    `actions/setup-python` provides and runs the script with the same
+    `python`.
+
+8.  In your BrowserStack dashboard, select the GitHub Actions build from the
+    *All Builds* drop-down list on the left navigation pane, and observe the
+    test status.
+
+**Note.** A modified and hopefully better version of this project is available
+on [GitHub](https://github.com/sounix000/browserstack-qa-automation).
+
+---
+
+# How to not lose in tic-tac-toe
+
+Author: Souvik Sarkar  
+Date: 2020-11-16  
+URL: https://cuimri.com/posts/tic-tac-toe/
+
+> Simple strategies to never lose a game of tic-tac-toe.
+
+## Overview
+
+Tic-tac-toe is a simple and fun game that you can play anywhere. To play, you
+need a 3x3 grid and an opponent. You can also practice against yourself or a
+computer and surprise your friends with your unbeatable skills.
+
+![An empty grid](https://cuimri.com/posts/tic-tac-toe/images/tic1.png)
+
+
+## Rules
+
+The rules of the game are as follows:
+
+-   You and your opponent choose either X or O as your symbol. If you choose O,
+    your opponent will get X.
+
+-   On your turn, place your symbol in any vacant cell in the 3x3 grid. The
+    first player can place their symbol in any of the nine cells.
+    
+    ![X opens in the center, and O replies in a corner.](https://cuimri.com/posts/tic-tac-toe/images/tic2.png)
+
+-   The goal is to mark three consecutive cells in a straight line. This can be
+    horizontal, vertical, or diagonal. *The first player to mark three
+    consecutive cells wins the game.*
+    
+    ![X wins on a diagonal.](https://cuimri.com/posts/tic-tac-toe/images/tic3.png)
+
+-   *If neither player marks three consecutive cells before the grid is full,
+    the game ends in a draw.*
+    
+    ![The grid is full and nobody has a line, so the game is a draw.](https://cuimri.com/posts/tic-tac-toe/images/tic4.png)
+
+
+## How do you avoid losing?
+
+Tic-tac-toe is a solved game: *if both players make the best possible moves,
+the game always ends in a draw*. Computer opponents are usually programmed to
+play perfectly, so playing against one is good practice for not losing.
+
+The real fun is playing against human opponents because they are prone to
+making mistakes. *You can win or force a draw if you follow these strategies*:
+
+-   On your first move, always place your symbol in the center (the middlemost
+    cell). This gives you the most opportunities to create a straight-line
+    arrangement in all four directions (horizontal, vertical, and two
+    diagonals).
+    
+    ![From the center, a line can run in four directions.](https://cuimri.com/posts/tic-tac-toe/images/tic5.png)
+
+-   If your opponent starts by placing their symbol in the center, place your
+    symbol in one of the four corners. This gives you the chance to extend your
+    line in both horizontal and vertical directions.
+    
+    ![X holds the center, so O takes a corner.](https://cuimri.com/posts/tic-tac-toe/images/tic6.png)
+    
+    **Tip.** You can use this tactic at any move, provided your opponent is two or
+    more steps away from winning.
+
+-   If your opponent has already marked two consecutive cells, block the third
+    cell in that line. Remember, once your opponent marks three consecutive
+    cells, the game is over.
+    
+    ![O blocks the row that X was about to complete.](https://cuimri.com/posts/tic-tac-toe/images/tic7.png)
+
+-   If your opponent has multiple ways to complete a line, blocking one path may
+    not be enough. In this case, you will lose regardless of which path you
+    block.
+    
+    ![X threatens the left column and the diagonal. O can block only one.](https://cuimri.com/posts/tic-tac-toe/images/tic8.png)
+
+-   If you are blocked, explore other open directions to maximize your chances.
+    It is also important to use the cells you have already marked strategically.
+    
+    ![The row is blocked, but X can still build lines through the corners.](https://cuimri.com/posts/tic-tac-toe/images/tic9.png)
+
+
+## Example
+
+The figure shows a sample game. Your opponent's $i$-th move is
+marked $X_i$, and yours is marked $O_i$. The opponent opens in the
+center, you answer in a corner, and after that you block each line as it
+appears. The grid fills up with no line for either player, so the game is a
+draw.
+
+![A sample game that ends in a draw](https://cuimri.com/posts/tic-tac-toe/images/tic10.png)
+
+If a 3x3 grid is too simple for you, try a 4x4 or 5x5 grid. But always stay
+alert and *anticipate your opponent's next two moves*. Most importantly, have
+fun playing tic-tac-toe!
+
+---
+
+# Landmark detection using Google Cloud and Vision API
+
+Author: Souvik Sarkar  
+Date: 2020-11-14  
+URL: https://cuimri.com/posts/google-cloud-vision-api/
+
+> A hands-on tutorial for landmark detection using Google Cloud Storage and Vision API.
+
+
+
+## Overview
+
+This tutorial illustrates how to programmatically interact with Google Cloud
+Platform's (GCP) Storage and Vision APIs, using Python 3.x and other relevant
+tools on your local machine. Python developers can use the tutorial as a guide
+for the following purposes:
+
+-   Exploring and testing GCP's features and capabilities
+-   Integrating GCP products with their applications
+
+The tutorial involves *automated detection of landmarks* in images of various
+locations, using the Google Cloud Storage and Vision APIs. You will learn how
+to:
+
+-   Configure various GCP products and services for your project
+-   Set up the project with appropriate structure
+-   Create a Python script for interacting with the APIs
+-   Extend the project using various GCP offerings
+-   Delete the project from GCP
+
+**Note.**
+
+-   The commands and sample code are *unsuitable for production use*.
+-   All user-replaceable values are written in `UPPERCASE_CODE_FONT`.
+
+
+
+
+## Prerequisites
+
+To maximize the learning experience, familiarity with the following is
+recommended:
+
+-   Development using Python 3.x
+-   Common Linux commands
+-   SDKs and libraries
+
+Prior experience with cloud platforms is not necessary, but definitely
+helpful.
+
+
+
+
+## Using GCP products
+
+This tutorial uses the following GCP products within the free tier limits:
+
+-   **Google Cloud Storage:** store assets and objects for your applications
+-   **Google Vision API:** use Google's pre-trained computer vision models for
+    common image-based applications
+-   **Google Cloud Client Libraries:** develop applications using client libraries
+    for your chosen programming language
+-   **Google Cloud SDK:** deploy and manage applications using command-line tools
+
+
+
+
+## Configuring Google Cloud
+
+To set up your project, resources, and APIs in Google Cloud Platform:
+
+1.  Sign in to Google Cloud Platform using your Google Account credentials.
+
+2.  Create a new project and note the *Project ID*.
+
+3.  Create a storage bucket for the project and set the following permissions:
+    
+    -   Public access to `allUsers`
+    -   Access control to `Uniform`
+    
+    In addition, note the name of the bucket.
+    
+    **Warning.** Setting public permissions exposes your bucket to unrestricted
+    access. Avoid this in production environments.
+
+4.  Try the Vision API, then enable it for your project.
+    
+    **Tip.** Do not generate authorization credentials when enabling the Vision
+    API using the Google Cloud Console. We create the authentication
+    credentials in the next section using the `gcloud` utility.
+
+
+
+
+## Setting up the project
+
+Create a development environment on your local machine with all necessary
+packages, Cloud SDK, and client libraries.
+
+
+
+
+### Creating a development environment
+
+1.  Ensure Python 3.x and pip3 are installed on your system, and upgrade pip if
+    necessary:
+    
+    ```sh
+    python3 --version
+    pip3 --version
+    pip3 install --upgrade pip
+    ```
+
+2.  Create a project directory and navigate to it:
+    
+    ```sh
+    mkdir PROJECT_DIRECTORY
+    cd PROJECT_DIRECTORY
+    ```
+
+3.  Set up a virtual environment:
+    
+    ```sh
+    pip3 install --upgrade virtualenv
+    virtualenv VIRTUALENV_NAME
+    source VIRTUALENV_NAME/bin/activate
+    ```
+    
+    Your terminal prompt will change to indicate you are within the virtual
+    environment.
+
+
+
+
+### Installing Google Cloud SDK
+
+1.  Install the Cloud SDK for your operating system. Accept default options
+    during installation.
+
+2.  Initialize the project:
+    
+    ```sh
+    gcloud init
+    ```
+    
+    When the program prompts, provide inputs that are relevant to the project.
+
+
+
+
+### Installing and configuring client libraries
+
+1.  Install the Storage and Vision client libraries for Python:
+    
+    ```sh
+    pip3 install --upgrade google-cloud-storage google-cloud-vision
+    ```
+
+2.  Create a service account:
+    
+    ```sh
+    gcloud iam service-accounts create SERVICE_ACCOUNT_NAME
+    ```
+
+3.  Grant permissions to the service account:
+    
+    ```sh
+    gcloud projects add-iam-policy-binding PROJECT_ID \
+      --member="serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com" \
+      --role="roles/owner"
+    ```
+
+4.  Generate a key file:
+    
+    ```sh
+    gcloud iam service-accounts keys create KEY_FILE.json \
+      --iam-account=SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com
+    ```
+    
+    **Warning.** Ensure that the private key in the `KEY_FILE.json` file is
+    unavailable to the public. If you use GitHub or similar services to host
+    the code for this project, add the name of the key file to `.gitignore`.
+
+5.  Configure the authentication credentials by setting the
+    `GOOGLE_APPLICATION_CREDENTIALS` environment variable to the name of the
+    key file:
+    
+    ```sh
+    export GOOGLE_APPLICATION_CREDENTIALS="PATH/TO/PROJECT_DIRECTORY/KEY_FILE.json"
+    source ~/.bashrc
+    ```
+
+
+
+
+## Creating a Python script
+
+Write a Python script that performs the following tasks:
+
+1.  Accepts a directory containing images of famous landmarks.
+2.  Uploads images to the Cloud Storage bucket.
+3.  For each uploaded image:
+    -   Uses the Vision API to extract information about the landmarks present in
+        the image.
+    -   Prints information of common interest (for example, description and
+        location of the landmark).
+
+
+
+
+### Project structure
+
+```
+PROJECT_DIRECTORY
+├── VIRTUALENV_NAME
+│   ├── bin
+│   ├── include
+│   ├── lib
+│   ├── lib64
+│   └── pyenv.cfg
+├── IMAGE_DIRECTORY
+│   ├── image1.png
+│   ├── image2.jpg
+│   └── image3.jpeg
+├── KEY_FILE.json
+└── main.py
+```
+
+
+
+
+### Sample code in `main.py`
+
+```python
+# Import dependencies
+from __future__ import print_function
+from google.cloud import storage, vision
+import io, os
+
+# Define functions
+def get_image_names(image_dir):
+    """Returns a list containing absolute paths of images."""
+    image_abspath_list = []
+    for file in os.listdir('./' + image_dir):
+        image_abspath_list.append(os.path.abspath(image_dir + '/' + file))
+    return image_abspath_list
+
+def upload_landmark_images(bucket_name, image_abspath_list):
+    """Returns a list containing relative URIs of uploaded images."""
+    relative_storage_uris = []
+    storage_client = storage.Client()
+    bucket = storage_client.bucket(bucket_name)
+    for image_abspath in image_abspath_list:
+        image_name = image_abspath.split('/')[-1]
+        blob = bucket.blob(image_name)
+        blob.upload_from_filename(image_abspath)
+        relative_storage_uris.append('gs://' + bucket_name + '/' + image_name)
+    return relative_storage_uris
+
+def get_landmark_information(relative_storage_uris):
+    """Returns information on uploaded images."""
+    vision_client = vision.ImageAnnotatorClient()
+    image_object = vision.Image()
+    for image_uri in relative_storage_uris:
+        image_object.source.image_uri = image_uri
+        vision_response = vision_client.landmark_detection(image=image_object)
+        print('\n', '+' * 100, '\n')
+        print('IMAGE:', image_uri, '\n')
+        for landmark in vision_response.landmark_annotations:
+            print('=' * 50)
+            print('Landmark name:', landmark.description)
+            print('Landmark location:', landmark.locations)
+            print('Detection confidence score:', landmark.score)
+
+# Accept user inputs
+image_dir = input('Enter the image directory: ')
+bucket_name = input('Enter the bucket name: ')
+
+# Call functions
+print('\n', 'Getting image names...')
+image_abspath_list = get_image_names(image_dir)
+print(' DONE', '\n')
+
+print('\n', 'Uploading images to cloud storage...')
+relative_storage_uris = upload_landmark_images(bucket_name, image_abspath_list)
+print(' DONE', '\n')
+
+print('\n', 'Extracting landmark information...')
+get_landmark_information(relative_storage_uris)
+print('\n', '+' * 100, '\n')
+print(' DONE... All information displayed!')
+```
+
+
+
+
+### Running the script
+
+```sh
+$ python3 main.py
+
+Enter the image directory: IMAGE_DIRECTORY
+Enter the bucket name: BUCKET_NAME
+
+Getting image names...
+DONE
+
+Uploading images to cloud storage...
+DONE
+
+Extracting landmark information...
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+IMAGE: gs://BUCKET_NAME/IMAGE_1.jpg
+
+==================================================
+Landmark name: Taj Mahal
+Landmark location: [lat_lng {
+  latitude: 27.174698469698683
+  longitude: 78.042073
+}
+]
+Detection confidence score: 0.8424403667449951
+==================================================
+Landmark name: Taj Mahal Garden
+Landmark location: [lat_lng {
+  latitude: 27.1732425
+  longitude: 78.0421396
+}
+]
+Detection confidence score: 0.7699416875839233
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+DONE... All information displayed!
+```
+
+
+
+
+## Extending the project
+
+You can extend the project by using the following offerings from GCP:
+
+-   Use the Google Maps API to get the names of the landmark locations.
+-   Use Cloud SQL to store and retrieve image URLs.
+-   Use Google App Engine to deploy the application.
+
+
+
+
+## Deleting the project
+
+If you discontinue development, delete the project from GCP to avoid incurring
+charges:
+
+```sh
+gcloud projects delete PROJECT_ID
+```
+
+**Note.** A modified and hopefully better version of this project is available
+on [GitHub](https://github.com/sounix000/landmark-detection-gcp).
+
+---
+
+# Choosing between REST and SOAP
+
+Author: Souvik Sarkar  
+Date: 2020-11-12  
+URL: https://cuimri.com/posts/rest-vs-soap/
+
+> A practical decision guide for choosing between SOAP and REST web services.
+
+When designing a web service, you must carefully evaluate the choice between
+SOAP and REST. This guide covers their strengths, limitations, and use cases
+to help you make an informed decision.
+
+
+## SOAP
+
+SOAP (Simple Object Access Protocol) is a protocol for exchanging XML-based
+messages over a network. It uses Web Services Description Language (WSDL) to
+define:
+
+-   Resources, operations, and procedure calls
+-   Message structure, encoding, and encapsulation
+-   Bindings with network transport protocols
+
+SOAP APIs are often auto-generated using tools that create server-side and
+client-side code templates, but the resulting implementations can be
+challenging to develop and maintain.
+
+
+### When to choose SOAP
+
+SOAP is suitable for:
+
+-   **Enterprise-level security:** supports WS-Security for encryption,
+    authentication, and message integrity
+-   **Complex transactions:** ensures reliability in distributed environments
+    through features like ACID-compliant transactions
+-   **Strict contracts:** enforces formal service definitions using WSDL, ensuring
+    consistency and reliability
+-   **Stateful interactions:** useful for cases requiring session management or
+    multi-step workflows
+-   **Legacy systems:** facilitates integration with older enterprise systems
+
+
+### SOAP limitations
+
+-   **Tight coupling:** changes to the server often require updates to the client,
+    reducing flexibility
+-   **XML-only payloads:** mandatory use of XML increases message size and
+    complexity
+-   **High overhead:** SOAP messages are verbose, requiring more bandwidth and
+    processing power
+-   **Slower development:** complex implementation results in longer development
+    cycles
+
+
+## REST
+
+REST (Representational State Transfer) is an architectural style that
+leverages standard HTTP methods for stateless web service interactions. REST
+APIs:
+
+-   Use URLs to represent resources
+-   Support multiple data formats, including JSON, XML, and HTML
+-   Implement HTTP methods such as `GET`, `POST`, `PUT`, `DELETE`, and `PATCH`
+-   Can mark responses as cacheable, reducing client-server interactions
+
+Tools and frameworks can generate REST APIs and documentation from application
+code, enabling rapid development.
+
+
+### When to choose REST
+
+REST is ideal for:
+
+-   **Public APIs:** designed for widespread adoption and third-party integrations
+-   **Rapid development:** simple and flexible, with fewer constraints than SOAP
+-   **Data format flexibility:** supports lightweight formats like JSON, ideal for
+    modern web and mobile applications
+-   **Scalability and caching:** statelessness and response caching improve
+    performance and scalability
+-   **Broad adoption:** widely supported by tools, frameworks, and a large
+    developer community
+
+
+### REST limitations
+
+-   **Security challenges:** requires additional measures (HTTPS, token-based
+    authentication) to ensure security
+-   **Limited operations:** restricted to standard HTTP methods, which may not
+    cover all use cases
+-   **No built-in contract:** unless the API publishes a description such as
+    OpenAPI, clients rely on prose documentation and can drift out of step with
+    the server
+-   **Versioning difficulties:** major schema changes can break clients if not
+    managed properly
+
+
+## Decision guide
+
+|  | SOAP | REST |
+|---|---|---|
+| Best for | Secure, reliable, stateful operations &#x2014; enterprise or legacy systems | Simple, scalable, fast APIs for modern web/mobile apps |
+| Payload | XML only | JSON, XML, HTML |
+| Coupling | Tight | Loose |
+| State | Stateful support | Stateless |
+
+**Tip.** Choose REST for most modern web services unless your requirements
+specifically align with SOAP's strengths, such as strict contracts or
+enterprise-grade security.
+
+
+## Other considerations
+
+-   Assess your team's expertise with SOAP or REST.
+-   Plan for future maintenance, including versioning strategies for the APIs.
+
+---
+
+# Reviewing a Java code snippet
+
+Author: Souvik Sarkar  
+Date: 2020-11-09  
+URL: https://cuimri.com/posts/java-code-review/
+
+> Reviewing and refactoring a Java string-frequency counter for clarity and efficiency.
+
+## API reference
+
+For this section, I assumed that the method in the code sample is part of a
+class `NeedlesInHaystack`.
+
+
+### Class: `NeedlesInHaystack`
+
+This class provides functionality to search for multiple needle strings within
+a single haystack string and outputs the frequency of each needle's
+occurrence.
+
+
+#### Method: `findNeedles`
+
+-   **Type:** `public static`
+-   **Parameters:**
+    -   `String haystack` &#x2014; the text within which to search for the needles
+    -   `String[] needles` &#x2014; an array of strings representing the words
+        (needles) to be counted in the haystack
+-   **Returns:** `void` (prints results to the console)
+-   **Usage:** prints the number of times each string in the `needles` array
+    appears in the `haystack` string
+
+
+#### Example
+
+```java
+String haystack = "Google Cloud provides APIs to use Google's ML/AI capabilities.";
+String[] needles = {"Google", "API", "documentation", "AWS", "ML/AI"};
+NeedlesInHaystack.findNeedles(haystack, needles);
+```
+
+Output:
+
+```
+Google: 2
+API: 0
+documentation: 0
+AWS: 0
+ML/AI: 1
+```
+
+
+## Suggestions for code improvement
+
+After reviewing the code sample, I have the following suggestions for
+improvement:
+
+-   **Limit the number of needles.** The current code restricts the length of the
+    `needles` array to five. If this is a strict requirement, modify the message
+    in the print statement within the `if` block to "Use a maximum of five
+    words!". This provides clearer guidance than "Too many&#x2026;".
+-   **Assign `needles.length` to a variable.** Store `needles.length` in a
+    variable and use it throughout. Reading an array's length is cheap, so the
+    gain is in readability rather than speed.
+-   **Optimize `haystack.split()`.** Move the split statement outside of the loop
+    &#x2014; the `words` array does not change with each iteration, so splitting the
+    haystack only once is more efficient.
+-   **Improve readability.** In the third `for` loop, use `k` as the iterator
+    variable, as `i` and `j` are already in use in nearby loops.
+-   **Consider a `HashMap` later.** If the method is changed to return the counts
+    instead of printing them, a `HashMap<String, Integer>` from needle to count
+    is the natural return type. The suggested code below keeps the array, to
+    stay close to the original.
+
+
+### Suggested code
+
+Here is the revised code, incorporating the suggested improvements for
+efficiency and clarity:
+
+```java
+public class NeedlesInHaystack {
+    public static void findNeedles(String haystack, String[] needles) {
+        // Store the length of the needles array in a variable
+        int needlesLength = needles.length;
+
+        // Keep the original limit of five needles, with a clearer message
+        if (needlesLength > 5) {
+            System.out.println("Use a maximum of five words!");
+            return;
+        }
+
+
+        // Split the haystack string once
+        String[] words = haystack.split("[ \"'\t\n\b\f\r]", 0);
+
+        // Create an array to store the frequency counts
+        int[] countArray = new int[needlesLength];
+
+        // Iterate through the needles and count their occurrences
+        for (int i = 0; i < needlesLength; i++) {
+            for (int j = 0; j < words.length; j++) {
+                if (words[j].compareTo(needles[i]) == 0) {
+                    countArray[i]++;
+                }
+            }
+        }
+
+        // Print the results
+        for (int k = 0; k < needlesLength; k++) {
+            System.out.println(needles[k] + ": " + countArray[k]);
+        }
+    }
+
+    public static void main(String[] args) {
+        // Hard-coded values for demonstration
+        // Ideally, values should be received from standard input
+        String haystack = "Google Cloud provides APIs to use Google's ML/AI capabilities.";
+        String[] needles = {"Google", "API", "documentation", "AWS", "ML/AI"};
+        findNeedles(haystack, needles);
+    }
+}
+```
+
+
+### Sample output
+
+```
+Google: 2
+API: 0
+documentation: 0
+AWS: 0
+ML/AI: 1
+```
+
+---
+
+# Principles of my life
+
+Author: Souvik Sarkar  
+Date: 2020-07-10  
+URL: https://cuimri.com/posts/life-principles/
+
+> A short list of personal rules across body, mind, work, money, and relationships.
+
+A short list of rules I try to actually live by, grouped by the areas of life
+they govern.
+
+
+## Body
+
+-   Eat on time, simple and nutritious.
+-   Sleep enough, at fixed times.
+-   Move the body: run, stretch, lift.
+-   Maintain cleanliness and silence.
+
+
+## Mind
+
+-   Study mathematics, solve problems.
+-   Read literature, especially philosophy.
+-   Protect study time; it's sacred.
+-   Seek coherence and elegance.
+
+
+## Profession
+
+-   Do small, precise work every day.
+-   Avoid multitasking and drama.
+-   Keep tools simple and durable.
+-   Build minimal, permanent systems.
+
+
+## Money
+
+-   Save automatically; spend consciously.
+-   Eliminate waste wherever possible.
+-   Plan monthly and review weekly.
+-   Treat time as currency.
+
+
+## Relationships
+
+-   Give respect, not indulgence.
+-   Avoid arguments that prove nothing.
+-   Keep promises; apologize when wrong.
+-   Prefer kindness to cleverness.

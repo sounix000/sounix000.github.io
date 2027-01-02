@@ -1,9 +1,0 @@
-typography:
-  fonts:
-    - family: STIX Two Text
-      source: google
-    - family: IBM Plex Mono
-      source: google
-  base: STIX Two Text
-  headings: STIX Two Text
-  monospace: IBM Plex Mono

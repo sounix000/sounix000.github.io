@@ -1,0 +1,5 @@
+#+title: Souvik Sarkar
+
+- [[file:technical-documentation.org][Technical documentation]]
+- [[https://www.linkedin.com/in/sounix000][LinkedIn]]
+- [[mailto:sounix000@gmail.com][Email]]

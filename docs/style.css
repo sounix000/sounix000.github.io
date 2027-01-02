@@ -1,0 +1,139 @@
+/* One monospace column, 80 characters wide, like an Emacs buffer.
+   Light or dark follows the reader's system setting. */
+
+:root {
+  color-scheme: light dark;
+  /* A faint tint of the text colour: code, blocks, rules. */
+  --tint: color-mix(in srgb, CanvasText 7%, Canvas);
+  --rule: color-mix(in srgb, CanvasText 35%, Canvas);
+  --muted: color-mix(in srgb, CanvasText 65%, Canvas);
+}
+
+html {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono",
+    monospace;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  max-width: 80ch;
+  margin: 2em auto;
+  padding: 0 1ch;
+}
+
+/* ── Headings ─────────────────────────────────────────────────────────────
+   Text-sized; stars mark the level, as in Org. More air above a section
+   than a subsection. Each heading links to itself. */
+
+h1, h2, h3, h4, h5 { font-size: 1em; margin: 1.5em 0 1em; }
+h1 { margin-top: 1em; }
+h2 { margin-top: 2.5em; }
+h2::before { content: "* "; }
+h3::before { content: "** "; }
+h4::before { content: "*** "; }
+h5::before { content: "**** "; }
+h2 a, h3 a, h4 a, h5 a { color: inherit; text-decoration: none; }
+h2 a:hover, h3 a:hover, h4 a:hover, h5 a:hover { text-decoration: underline; }
+
+nav a { margin-right: 2ch; }
+.date { margin-top: -1em; color: var(--muted); }
+
+/* ── Code ────────────────────────────────────────────────────────────────
+   Everything is monospace, so code is told apart by a background. */
+
+code { background: var(--tint); padding: 0 0.3ch; border-radius: 2px; }
+
+pre {
+  background: var(--tint);
+  margin: 1em 0;
+  padding: 0.75em 2ch;
+  overflow-x: auto;
+}
+
+/* ── Blocks: callouts, theorems, proofs, quotes ─────────────────────────
+   A rule down the left; the bold label inside names the block. */
+
+.note, .tip, .important, .warning, .caution,
+.theorem, .lemma, .claim, .corollary, .definition, .proof,
+blockquote {
+  margin: 1em 0;
+  padding-left: 2ch;
+  border-left: 1px solid var(--rule);
+}
+.warning, .caution, .important { border-left: 3px solid; }
+.proof { border-left-style: dotted; }
+.note > :first-child, .tip > :first-child, .important > :first-child,
+.warning > :first-child, .caution > :first-child, .theorem > :first-child,
+.lemma > :first-child, .claim > :first-child, .corollary > :first-child,
+.definition > :first-child, .proof > :first-child,
+blockquote > :first-child { margin-top: 0; }
+.note > :last-child, .tip > :last-child, .important > :last-child,
+.warning > :last-child, .caution > :last-child, .theorem > :last-child,
+.lemma > :last-child, .claim > :last-child, .corollary > :last-child,
+.definition > :last-child, .proof > :last-child,
+blockquote > :last-child { margin-bottom: 0; }
+
+/* ── Lists, tables, figures ─────────────────────────────────────────────*/
+
+ul, ol { padding-left: 2ch; }
+
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--rule); padding: 0 1ch; text-align: left; }
+th { background: var(--tint); }
+
+figure { margin: 1em 0; }
+figcaption { color: var(--muted); }
+img { max-width: 100%; height: auto; }
+a img { cursor: zoom-in; }   /* screenshots link to their full-size file */
+/* Line art drawn black-on-transparent stays visible in dark mode. */
+@media (prefers-color-scheme: dark) { img { background: #fff; } }
+
+hr { border: 0; border-top: 1px solid var(--rule); }
+
+/* Wide display math scrolls instead of overflowing the column. */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+/* ── Index: date column, title, description below ───────────────────────*/
+
+dl.posts {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  row-gap: 1.25em;
+}
+dl.posts dt { color: var(--muted); }
+dl.posts dd { margin: 0; }
+/* On a phone the date column would squeeze the text: put the date on its
+   own line above the title instead. */
+@media (max-width: 36em) {
+  dl.posts { display: block; }
+  dl.posts dt { margin-top: 1.25em; }
+}
+
+/* ── Table of contents ──────────────────────────────────────────────────*/
+
+#table-of-contents ul { list-style: none; padding-left: 2ch; }
+#text-table-of-contents > ul { padding-left: 0; }
+
+/* ── Footnotes ──────────────────────────────────────────────────────────*/
+
+#footnotes { margin-top: 3em; font-size: 0.9em; }
+
+/* ── End of page: back to the post list ────────────────────────────────*/
+
+#postamble { margin-top: 3em; }
+.footdef { margin-bottom: 0.5em; }
+.footpara { display: inline; }
+
+/* ── Print (and Save as PDF) ────────────────────────────────────────────*/
+
+@media print {
+  :root { color-scheme: light; }
+  html { font-size: 10pt; }
+  body { max-width: none; margin: 0; }
+  nav, #postamble { display: none; }
+  a { color: inherit; text-decoration: none; }
+  pre, figure, table, .theorem, .proof { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  img { background: none; }
+}

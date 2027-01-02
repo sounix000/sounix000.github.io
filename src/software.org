@@ -1,0 +1,15 @@
+#+title: Software
+
+Executable ideas and experiments:
+
+- [[https://github.com/sounix000/browserstack-qa-automation][Test automation using Selenium, BrowserStack, and GitHub]]: A collection of
+  scripts that creates a test automation workflow using Selenium,
+  BrowserStack, and GitHub.
+- [[https://github.com/sounix000/landmark-detection-gcp][Landmark detection using Google Cloud and Vision API]]: An extendable Python
+  project that combines multiple products from Google Cloud's offerings.
+- [[https://github.com/sounix000/weather-dashboard-vue][Weather Dashboard using Vue.js]]: A client-side application using
+  FusionChart's charting libraries, UI elements, and third-party weather data
+  APIs for real-time data.
+- [[https://github.com/sounix000/cryptocharts][Cryptocurrency Converter and Real-time Price Dashboard]]: A client-side
+  application to create and maintain cryptocurrency price converters and
+  real-time price dashboards.

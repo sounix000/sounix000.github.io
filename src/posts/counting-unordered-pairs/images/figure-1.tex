@@ -1,0 +1,37 @@
+\usetikzlibrary{positioning}
+\begin{tikzpicture}[x=1.15cm, y=-1.15cm, every node/.style={font=\small}]
+  \foreach \c in {1,...,5} {
+    \node at (\c,0) {$T_{\c}$};
+  }
+  \foreach \r in {1,...,5} {
+    \node at (0,\r) {$T_{\r}$};
+  }
+  \foreach \r in {1,...,5} {
+    \foreach \c in {1,...,5} {
+      \pgfmathtruncatemacro{\cmp}{\c - \r}
+      \ifnum\cmp=0
+        \fill[red!20] (\c-0.5,\r-0.5) rectangle (\c+0.5,\r+0.5);
+      \else
+        \ifnum\cmp<0
+          \fill[gray!15] (\c-0.5,\r-0.5) rectangle (\c+0.5,\r+0.5);
+        \else
+          \fill[green!15] (\c-0.5,\r-0.5) rectangle (\c+0.5,\r+0.5);
+        \fi
+      \fi
+      \draw[gray!60] (\c-0.5,\r-0.5) rectangle (\c+0.5,\r+0.5);
+      \ifnum\cmp>0
+        \draw[green!40!black, line width=1pt]
+          (\c-0.18,\r+0.02) -- (\c-0.04,\r+0.18) -- (\c+0.22,\r-0.15);
+      \else
+        \draw[gray!50!black, line width=1pt]
+          (\c-0.18,\r-0.18) -- (\c+0.18,\r+0.18);
+        \draw[gray!50!black, line width=1pt]
+          (\c-0.18,\r+0.18) -- (\c+0.18,\r-0.18);
+      \fi
+    }
+  }
+  \foreach \r/\n in {1/4,2/3,3/2,4/1,5/0} {
+    \node at (6.1,\r) {\n};
+  }
+  \node[font=\small\itshape] at (6.1,0) {count};
+\end{tikzpicture}
