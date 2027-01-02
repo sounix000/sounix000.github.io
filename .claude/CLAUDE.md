@@ -53,10 +53,12 @@ read: reads like an Emacs buffer — monospace, a fixed column of 80 chars.
   Linux: Emacs 30 compiled from source (Leap's own package is Emacs 27, too
   old). Keep instructions distro-neutral, with openSUSE (zypper) spelled
   out. `publish.el` errors out on Org < 9.6 (only 9.7.11 actually tested).
-- 2027-01-02: README rewritten at the owner's request to lose the "AI
-  smell": first person in the owner's voice, prose instead of tables except
-  the Emacs key reference, commands as a commented shell block, no
-  bold-label bullets. Keep that style when editing it.
+- 2027-01-02: README rewritten twice to lose the "AI/Claude smell". The
+  first pass (polished first-person prose) still smelled: explaining every
+  reason, softened hedges, balanced sentences. Current style: terse
+  engineer's notes, commands first, fragments are fine, no rationale
+  nobody asked for, no bold-label bullets; tables only for the Emacs keys.
+  Keep it that way.
 - README.md is the human manual (dependencies per OS, commands, writing
   conventions, Emacs keys, publishing, GitHub Pages settings), complete
   enough to set up a new machine. 2027-01-02: the owner asked for it to be
