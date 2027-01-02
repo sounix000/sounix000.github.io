@@ -5,7 +5,8 @@ Source for https://cuimri.com. Org files in `src/`, built by Emacs into
 
 ## Setup
 
-Needs Emacs 29+ (for Org 9.6+), make and git. Python 3 for `make serve`.
+Needs Emacs 29+ (for Org 9.6+), make, git and Python 3 (for `make check`
+and `make serve`).
 LaTeX and poppler only for the resume PDF and TikZ figures.
 
 macOS:
@@ -56,7 +57,7 @@ src/
   posts/<slug>/references.bib
   style.css
 docs/                            built site, don't edit
-Makefile, publish.el             the build
+Makefile, publish.el, check.py   the build and its checks
 ```
 
 The home page, topic pages, RSS feed, `llms.txt` and the `.md` copies are
@@ -69,8 +70,9 @@ make                 # build into docs/
 make serve           # build and serve at localhost:8000
 make resume          # resume PDF from LaTeX
 make src/posts/<slug>/images/<name>.svg    # redraw a TikZ figure
+make check           # build, check links and output, rebuild, compare
 make clean
-./git_routine.sh     # make, commit everything as "Updates", push
+./git_routine.sh     # make check, commit everything as "Updates", push
 ```
 
 ## Posts
@@ -151,9 +153,9 @@ Build with `make`, not `C-c C-e`. The export menu doesn't load
 
 ## Publishing
 
-`make`, check with `make serve`, then commit everything including `docs/`
-and push to `main`. Or run `./git_routine.sh`, which stops if the build
-fails. Pages picks it up in a minute or two (Actions tab).
+`make check`, look with `make serve`, then commit everything including
+`docs/` and push to `main`. Or run `./git_routine.sh`, which stops if the
+check fails. Pages picks it up in a minute or two (Actions tab).
 
 Same sources build the same `docs/`, byte for byte, so `docs/` diffs are
 real changes.

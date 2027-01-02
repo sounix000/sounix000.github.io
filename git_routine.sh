@@ -1,6 +1,7 @@
-# Build the site, then commit everything and push. Stops if the build fails.
+# Build and check the site, then commit everything and push.
+# Stops if the build or any check fails.
 set -e
-make
+make check
 git add .
 git commit -m "Updates"
 git push origin main

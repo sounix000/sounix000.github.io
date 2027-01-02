@@ -76,8 +76,16 @@ read: reads like an Emacs buffer — monospace, a fixed column of 80 chars.
   social-card images, full-text RSS (descriptions only), About-page photo.
 - 2027-01-02: Open Graph tags (title, description, url, type, site_name;
   no image) on every HTML page, filter `cuimri-open-graph`, so LinkedIn
-  (the owner's main channel) shows a card. `git_routine.sh` now runs
-  `make` first under `set -e`.
+  (the owner's main channel) shows a card.
+- 2027-01-03: `make check` (owner asked for it): build, `check.py docs`,
+  copy to `.check/`, build again, `diff -r`. check.py fails on leftover Org
+  markup (`#+begin_`, `[[file:`/`[[http`, `[cite:`, `@@html:`; plain `[[`
+  is allowed, shell code uses it), internal href/src and llms.txt targets
+  missing with exact case, and og:title differing from <title> (404 and
+  redirect stubs exempt). Tested by corrupting a copy of docs/: all four
+  kinds caught, exit 1. `git_routine.sh` runs `make check` under `set -e`.
+  About 15 s. The Makefile uses the fixed path `.check/` (gitignored as a
+  dotfile) because Claude Code's safety check blocks `rm -rf $$d`.
 - 2027-01-02: Categories, at the owner's request: exactly four,
   Mathematics, Software, Documentation, Philosophy (owner named them; not
   the 13 Quarto categories, which were mostly one post each, nor free
@@ -270,21 +278,21 @@ highlighting, MathJax only on pages with math.
 - `src/images/` — kept as source, not published. `src/resume/` — only the
   PDF is published.
 - TikZ figures: SVG + `.tex` source side by side in the post's `images/`.
-- `git_routine.sh`, `Makefile`, `.claude/` at the root.
+- `git_routine.sh`, `Makefile`, `check.py`, `.claude/` at the root.
 
 ## How to verify a change
 
-1. `make` — no errors in output.
-2. Reproducibility: copy `docs/`, `make` again, `diff -r` must be empty.
-3. Look at it: serve `docs/` (`python3 -m http.server -d docs 8000`) and
+1. `make check`: no errors, 0 problems, "build is reproducible". It covers
+   the old manual steps (leaked markup, exact-case internal links, llms.txt
+   targets, preview titles, reproducibility). Extend check.py when a new
+   kind of mistake turns up.
+2. Look at it: serve `docs/` (`python3 -m http.server -d docs 8000`) and
    screenshot with headless Chrome/Chromium — macOS:
    `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`, Linux:
    `google-chrome` or `chromium` — with `--headless=new --hide-scrollbars
    --window-size=900,1600 --virtual-time-budget=8000 --screenshot=OUT.png
    URL`; add `--blink-settings=preferredColorScheme=0` for dark mode.
-4. Scan built HTML for leaked markup (`#+begin`, `[[`, `[cite`).
-5. Before a publish: check internal `href`/`src` targets exist with exact
-   case (Pages is case-sensitive); simulate the commit in a throwaway index
+3. Before a publish, if in doubt: simulate the commit in a throwaway index
    (`GIT_INDEX_FILE=... git add -A; git write-tree; git commit-tree`) and
    `git push --dry-run origin "${C}:refs/heads/main"` (braces: zsh treats
    `$C:r` as a modifier).
