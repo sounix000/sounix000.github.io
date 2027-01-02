@@ -1,7 +1,7 @@
 ---
 title: "Souvik Sarkar"
 image: images/logo.png
-subtitle: Linux documentation
+# subtitle: 
 about:
   template: jolla
   links:
@@ -14,11 +14,12 @@ about:
     - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/sounix000
-    - icon: file-pdf
-      text: Resume
-      href: resume/souvik_sarkar_resume.pdf
+    # - icon: file-pdf
+    #   text: Resume
+    #   href: resume/souvik_sarkar_resume.pdf
     - icon: envelope
       text: Email
       href: mailto:sounix000@gmail.com
+
 ---
 
