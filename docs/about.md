@@ -3,7 +3,8 @@
 Author: Souvik Sarkar  
 URL: https://cuimri.com/about.html
 
-A real human with questionable decisions and shitty opinions.
+A math-minded, code-literate technical writer documenting system software
+with clarity and precision.
 
 -   [Documentation](https://cuimri.com/documentation.md)
 -   [Software](https://cuimri.com/software.md)

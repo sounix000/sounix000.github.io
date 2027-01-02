@@ -1,6 +1,7 @@
 #+title: Souvik Sarkar
 
-A real human with questionable decisions and shitty opinions.
+A math-minded, code-literate technical writer documenting system software
+with clarity and precision.
 
 - [[file:documentation.org][Documentation]]
 - [[file:software.org][Software]]

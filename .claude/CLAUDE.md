@@ -168,10 +168,12 @@ read: reads like an Emacs buffer — monospace, a fixed column of 80 chars.
   width and crops narrow `--window-size` screenshots.
 - 2027-01-02: About page has no bio, by the owner's choice: readers who want
   to know more follow the links. One line above the links, written by the
-  owner: "A real human with questionable decisions and shitty opinions."
-  (2027-01-02: "regrettable" -> "questionable" and the comma dropped, at
-  the owner's request.) Keep it verbatim; don't soften it or add to it. The owner does not want
-  to be introduced by job title. Links, in order: Documentation (renamed
+  owner. 2027-01-02, latest: the resume's Overview sentence, verbatim ("A
+  math-minded, code-literate technical writer documenting system software
+  with clarity and precision."), replacing "A real human with questionable
+  decisions and shitty opinions." Keep the two in step if either changes.
+  The resume keeps its Skills section on purpose: the owner treats it as a
+  reason to keep those skills sharp. Don't suggest dropping it. Links, in order: Documentation (renamed
   from "Technical documentation" 2027-01-02: link, title, source
   `src/documentation.org`, URL `/documentation.html`; the old URL is a
   static redirect stub, `src/technical-documentation.html`, copied by
