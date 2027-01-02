@@ -1,7 +1,7 @@
-# Technical Documentation
+# Documentation
 
 Author: Souvik Sarkar  
-URL: https://cuimri.com/technical-documentation.html
+URL: https://cuimri.com/documentation.html
 
 Merged pull requests to open source technical documentation, grouped by
 repositories (written as part of my employment):

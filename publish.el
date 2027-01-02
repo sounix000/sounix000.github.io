@@ -657,7 +657,9 @@ the POSTS of each, newest first."
         ("root-files"
          :base-directory ,cuimri-src
          :base-extension "css\\|ico"
-         :include ("CNAME" ".nojekyll" "404.html")
+         :include ("CNAME" ".nojekyll" "404.html"
+                    ;; Redirect from the page's old address.
+                    "technical-documentation.html")
          :publishing-directory ,cuimri-out
          :publishing-function org-publish-attachment)
         ("resume"

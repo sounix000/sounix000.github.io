@@ -68,7 +68,7 @@ Emacs version as above.
 ## Where things are
 
     src/                  everything you edit
-      about.org, software.org, technical-documentation.org    pages
+      about.org, software.org, documentation.org    pages
       resume.org          the resume as a web page
       posts/<slug>/index.org         one post
       posts/<slug>/images/           its images

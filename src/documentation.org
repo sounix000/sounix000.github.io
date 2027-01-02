@@ -1,4 +1,4 @@
-#+title: Technical Documentation
+#+title: Documentation
 
 Merged pull requests to open source technical documentation, grouped by
 repositories (written as part of my employment):

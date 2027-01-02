@@ -26,9 +26,9 @@ Every page has a Markdown copy: the page's URL with `index.md` in place of the t
 ## Pages
 
 - [About](https://cuimri.com/about.md)
+- [Documentation](https://cuimri.com/documentation.md)
 - [Resume](https://cuimri.com/resume.md)
 - [Software](https://cuimri.com/software.md)
-- [Technical Documentation](https://cuimri.com/technical-documentation.md)
 - [Topics (posts by category)](https://cuimri.com/topics.md)
 - [Topic: Mathematics](https://cuimri.com/topics/mathematics.md)
 - [Topic: Software](https://cuimri.com/topics/software.md)

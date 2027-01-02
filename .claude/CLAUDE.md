@@ -171,7 +171,11 @@ read: reads like an Emacs buffer — monospace, a fixed column of 80 chars.
   owner: "A real human with questionable decisions and shitty opinions."
   (2027-01-02: "regrettable" -> "questionable" and the comma dropped, at
   the owner's request.) Keep it verbatim; don't soften it or add to it. The owner does not want
-  to be introduced by job title. Links, in order: Technical documentation,
+  to be introduced by job title. Links, in order: Documentation (renamed
+  from "Technical documentation" 2027-01-02: link, title, source
+  `src/documentation.org`, URL `/documentation.html`; the old URL is a
+  static redirect stub, `src/technical-documentation.html`, copied by
+  root-files),
   Software, Resume (the word links the HTML page, "(PDF)" the LaTeX PDF),
   LinkedIn, Email.
   Software and the resume were published but unlinked until then.
@@ -235,7 +239,7 @@ to themselves, and writes the "← all posts" postamble. `make` deletes
 also removes `src/index.org`, `src/topics.org` and `src/topics/`. The cache must go every build: Org stores its
 own absolute path inside it, so after the repo folder was renamed (from
 `cuimri/`, 2027-01-02) the build failed writing to the old path. Nothing is
-lost, since `org-publish-use-timestamps-flag` is nil. `src/404.html` uses
+lost, since `org-publish-use-timestamps-flag` is nil. `src/404.html` and the redirect stub use
 absolute URLs. Org's `#+caption:` renders as "Figure N:"; multiple
 `#+caption` lines would be concatenated, so keep each caption on one line.
 

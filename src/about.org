@@ -2,7 +2,7 @@
 
 A real human with questionable decisions and shitty opinions.
 
-- [[file:technical-documentation.org][Technical documentation]]
+- [[file:documentation.org][Documentation]]
 - [[file:software.org][Software]]
 - [[file:resume.org][Resume]] ([[file:resume/souvik_sarkar_resume.pdf][PDF]])
 - [[https://www.linkedin.com/in/sounix000][LinkedIn]]
