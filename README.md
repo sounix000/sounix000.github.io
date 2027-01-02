@@ -1,250 +1,234 @@
-# [cuimri.com](https://cuimri.com)
+# cuimri.com
 
-Website of Souvik Sarkar. Posts are written in Org, exported to static HTML
-by Emacs, and served by GitHub Pages from the `docs/` folder of `main`.
+This is the source of my website, [cuimri.com](https://cuimri.com). I write
+posts in Org, Emacs turns them into plain HTML, and GitHub Pages serves the
+result from the `docs/` folder on `main`.
 
-## Quick start on a new machine
+## Setting up a new machine
 
-    git clone git@github.com:sounix000/sounix000.github.io.git cuimri
-    cd cuimri
-    # install the dependencies below, then:
-    emacs --batch --eval '(progn (require (quote org)) (princ org-version))'
-                    # must print 9.6 or later
-    make            # build docs/
-    make serve      # preview at http://localhost:8000 (Ctrl-C to stop)
+The build needs Emacs 29 or newer (its bundled Org is recent enough), Make,
+and Git with an SSH key on GitHub. Python 3 is handy for previewing the site
+locally. LaTeX and Poppler are only for the resume PDF and for redrawing
+TikZ figures. There are no Emacs packages to install, and no Node, Quarto or
+Pandoc. MathJax draws the math in the reader's browser.
 
-To publish: edit sources in `src/`, run `make`, commit, push `main` (details
-in [Publishing](#publishing)).
+On macOS I use the Emacs.app cask, because Homebrew's `emacs` formula was
+broken on my Mac. The Makefile picks up the app by itself.
 
-## Dependencies
+```sh
+brew install --cask emacs
+xcode-select --install              # make and git, if missing
+brew install python poppler         # optional
+brew install --cask mactex-no-gui   # optional, for LaTeX
+```
 
-The build needs only Emacs (with its bundled Org), Make and Git. Everything
-else is optional and named by the task that needs it.
+On openSUSE Leap:
 
-| Tool | Needed for | Tested with |
-|---|---|---|
-| GNU Emacs ≥ 29 (bundles Org ≥ 9.6) | the build | Emacs 30.2, Org 9.7.11 |
-| GNU Make | running the build | 3.81 |
-| Git, with an SSH key on GitHub | publishing | 2.39 |
-| Python 3 | optional: `make serve` (local preview) | 3.11 |
-| LaTeX: pdfTeX, TikZ (`pgf`), `standalone`, `amsfonts`, `latexmk` | optional: `make resume`, re-rendering TikZ figures | TeX Live 2025 |
-| Poppler (`pdftocairo`) | optional: re-rendering TikZ figures | — |
+```sh
+sudo zypper install make git python3
+# optional, for LaTeX and figures:
+sudo zypper install texlive-latex-bin texlive-pgf texlive-standalone \
+    texlive-amsfonts texlive-latexmk poppler-tools
+```
 
-No Emacs packages from MELPA, no Node, no Quarto, no Pandoc. Math is drawn
-by MathJax in the reader's browser; nothing is downloaded at build time.
+Leap ships Emacs 27, which is too old, so I build Emacs 30 from source. If
+it isn't the first `emacs` on the PATH, tell make where it is with
+`make EMACS=/usr/local/bin/emacs`. The Flathub Emacs should work too, though
+I haven't tried it: `make EMACS="flatpak run org.gnu.emacs"`.
 
-### Installing
+Other distributions have the same tools under slightly different names:
 
-macOS (Homebrew):
+```sh
+sudo apt install emacs-nox make git python3 texlive-latex-extra \
+    texlive-pictures latexmk poppler-utils                 # Debian, Ubuntu
+sudo dnf install emacs-nox make git python3 texlive-scheme-medium \
+    latexmk poppler-utils                                  # Fedora
+```
 
-    brew install --cask emacs               # Emacs.app
-    xcode-select --install                  # make, git (if not present)
-    brew install python poppler             # optional
-    brew install --cask mactex-no-gui       # optional: LaTeX
+Then clone, check the Org version, and build:
 
-The Makefile uses `/Applications/Emacs.app/Contents/MacOS/Emacs` if it
-exists, else `emacs` on the PATH. (Homebrew's `emacs` formula was broken on
-this Mac, hence the app.)
+```sh
+git clone git@github.com:sounix000/sounix000.github.io.git cuimri
+cd cuimri
+emacs --batch --eval '(progn (require (quote org)) (princ org-version))'
+make
+make serve    # preview at http://localhost:8000, Ctrl-C to stop
+```
 
-openSUSE Leap:
+The version check has to print 9.6 or later. I last tested everything with
+Emacs 30.2, Org 9.7.11 and TeX Live 2025.
 
-    sudo zypper install make git python3
-    sudo zypper install texlive-latex-bin texlive-pgf texlive-standalone \
-        texlive-amsfonts texlive-latexmk poppler-tools    # optional
+## What's where
 
-Leap 15.x ships Emacs 27, which is too old. Use Emacs 30 compiled from
-source and make sure it is the `emacs` found first on the PATH
-(`command -v emacs; emacs --version`), or run `make
-EMACS=/usr/local/bin/emacs`. Flathub's Emacs should also work, untested
-(`flatpak install flathub org.gnu.emacs`, then `make EMACS="flatpak run
-org.gnu.emacs"`).
+Everything I edit lives in `src/`. `docs/` is the built site, and I never
+touch it by hand.
 
-Other Linux distributions: the same tools under their names, e.g.
-Debian/Ubuntu `sudo apt install emacs-nox make git python3 texlive-latex-extra
-texlive-pictures latexmk poppler-utils`; Fedora `sudo dnf install emacs-nox
-make git python3 texlive-scheme-medium latexmk poppler-utils`. Then check the
-Emacs version as above.
+```
+src/
+  about.org, software.org, documentation.org   pages
+  resume.org                                   the resume as a web page
+  resume/                                      the resume as LaTeX, for the PDF
+  posts/<slug>/index.org                       a post
+  posts/<slug>/images/                         its images
+  posts/<slug>/references.bib                  its bibliography, if it has one
+  style.css                                    the stylesheet
+docs/                                          the built site
+Makefile, publish.el                           the build
+```
 
-## Where things are
-
-    src/                  everything you edit
-      about.org, software.org, documentation.org    pages
-      resume.org          the resume as a web page
-      posts/<slug>/index.org         one post
-      posts/<slug>/images/           its images
-      posts/<slug>/references.bib    its bibliography, if it cites anything
-      style.css           the stylesheet
-      resume/             the resume as LaTeX, for the PDF
-    docs/                 the built site; never edit by hand
-    Makefile, publish.el  the build
-
-`src/posts/<slug>/index.org` is served at `https://cuimri.com/posts/<slug>/`,
-`src/about.org` at `/about.html`, the RSS feed at `/index.xml`. The post
-list on the home page, the topics page (`/topics.html`) and one page per
-category (`/topics/<category>.html`) are generated from the posts; don't
-write them by hand.
-
-For AI tools and other programs, the build also writes a Markdown copy of
-every page (`/posts/<slug>/index.md`, `/about.md`), an index of them at
-`/llms.txt`, and all posts in one file at `/llms-full.txt`. Nothing to do by
-hand; they follow the Org sources.
-
-## Commands
-
-| Command | Does |
-|---|---|
-| `make` | rebuild the whole site into `docs/` |
-| `make serve` | `make`, then serve the site at http://localhost:8000 |
-| `make resume` | typeset `src/resume/souvik_sarkar_resume.tex` to its PDF |
-| `make src/posts/<slug>/images/<name>.svg` | re-render a TikZ figure from the `.tex` beside it |
-| `make clean` | remove the built site |
-| `./git_routine.sh` | `make`, then `git add .`, commit as "Updates", push `main`; stops if the build fails |
+A post at `src/posts/<slug>/index.org` ends up at
+`https://cuimri.com/posts/<slug>/`. The list on the home page, the topics
+page and each topic's own page are generated from the posts, along with the
+RSS feed and the Markdown copies for AI tools (`llms.txt` and friends). None
+of those are written by hand.
 
 ## Writing a post
 
-Create `src/posts/<slug>/index.org`. The slug is the URL; use lowercase and
-hyphens. Minimal post:
+Make a folder under `src/posts/` named the way the URL should read,
+lowercase with hyphens, and put an `index.org` in it:
 
-    #+title: Title of the post
-    #+date: 2027-01-31
-    #+filetags: :mathematics:
-    #+description: One line for the home page and the RSS feed.
+```org
+#+title: Title of the post
+#+date: 2027-01-31
+#+filetags: :mathematics:
+#+description: One line for the home page and the feed.
 
-    * First section
-    Prose, filled at 78 columns (M-q). Inline math \(a^2 + b^2 = c^2\),
-    display math:
+* First section
 
-    \[ \sum_{k=1}^{n} k = \frac{n(n+1)}{2} \]
+Prose, filled at 78 columns with M-q. Inline math \(a^2 + b^2 = c^2\),
+and display math:
 
-    #+begin_src python
-    print("code")
-    #+end_src
+\[ \sum_{k=1}^{n} k = \frac{n(n+1)}{2} \]
 
-The header lines, in full:
+#+begin_src python
+print("code")
+#+end_src
+```
 
-| Keyword | Required | Effect |
-|---|---|---|
-| `#+title:` | yes | page title, home-page entry, feed item |
-| `#+date:` | yes | `YYYY-MM-DD`; orders the home page, dates the feed item |
-| `#+filetags:` | yes | the post's category: exactly one of `:mathematics:`, `:software:`, `:documentation:`, `:philosophy:`; the build stops otherwise |
-| `#+description:` | yes | the line under the title on the home page and in the feed |
-| `#+options: toc:2` | no | table of contents, two levels; use on long posts |
-| `#+bibliography: references.bib` | no | enables citations (see below) |
+All four header lines are required. The date orders the home page. The tag
+is the post's topic and has to be one of `:mathematics:`, `:software:`,
+`:documentation:` or `:philosophy:`; the build stops on anything else. For a
+table of contents on a long post, add `#+options: toc:2`. If the post cites
+anything, add `#+bibliography: references.bib`.
 
-Conventions:
+A few conventions:
 
-- **Headings.** `*` is a section, `**` a subsection. Each heading gets a
-  link anchor from its text (`* The file` → `#the-file`), so renaming a
-  heading breaks links to it.
-- **Math.** `\( \)` inline, `\[ \]` display. A multi-line environment stands
-  on its own, not inside `\[ \]`:
+- Headings get their anchors from their text, so `* The file` becomes
+  `#the-file`. Renaming a heading breaks links to it.
+- Math goes in `\( \)` inline and `\[ \]` on its own line. An environment
+  like `align*` stands alone, outside `\[ \]`.
+- Inline code is `=this=` or `~this~`. Code blocks use `#+begin_src LANG`,
+  and program output `#+begin_example`. There's no syntax highlighting.
+- Callouts and theorems are Org blocks that open with a bold label. The
+  block names I use are note, tip, important, warning, caution, theorem,
+  lemma, claim, corollary, definition and proof.
 
-      \begin{align*}
-      a &= b \\
-        &= c
-      \end{align*}
+  ```org
+  #+begin_theorem
+  *Theorem.* Let \(n > 1\). ...
+  #+end_theorem
+  ```
 
-- **Code.** `=inline code=` or `~inline code~`; blocks with
-  `#+begin_src LANG` or `#+begin_example` for output. There is no syntax
-  highlighting.
-- **Callouts and theorem-like statements** are Org blocks that start with a
-  bold label:
-
-      #+begin_theorem
-      *Theorem.* Let \(n > 1\). ...
-      #+end_theorem
-
-  Names in use: `note`, `tip`, `important`, `warning`, `caution`, `theorem`,
-  `lemma`, `claim`, `corollary`, `definition`, `proof`.
-- **Footnotes.** `[fn:1]` in the text, `[fn:1] Text.` at the end of the post.
-- **Citations.** With `#+bibliography: references.bib` in the header, cite as
-  `[cite:@key]` or `[cite:@a;@b]`; they show as `[1]`, `[1, 2]`. End the
-  post with:
-
-      * References
-
-      #+print_bibliography:
-
-  Write `.bib` files in UTF-8 (`Gödel`, not `G{\"o}del`).
-- **Images.** Put the file in the post's `images/` and link it as
-  `[[file:images/name.png]]`. A `#+caption: Text` line just above adds a
-  caption; `#+attr_html: :width 300` above it limits the width. PNGs wider
-  than the column (screenshots) link to their full-size file by themselves.
-- **Links.** `[[https://example.com][text]]`; to another post,
-  `[[file:../other-slug/index.org][text]]`. Links to other sites open in a
-  new tab by themselves.
+- Footnotes are `[fn:1]` in the text and `[fn:1] Text.` at the end.
+- Citations look like `[cite:@key]` or `[cite:@a;@b]` and show up as [1] and
+  [1, 2]. End the post with a `* References` heading and
+  `#+print_bibliography:` under it. Keep `.bib` files in UTF-8: `Gödel`, not
+  `G{\"o}del`.
+- Images go in the post's `images/` folder and are linked as
+  `[[file:images/name.png]]`. A `#+caption:` line above the link adds a
+  caption, and `#+attr_html: :width 300` limits the width. Screenshots wider
+  than the column link to their full-size file on their own.
+- Links are `[[https://example.com][text]]`, or
+  `[[file:../other-slug/index.org][text]]` for another post. Links to other
+  sites open in a new tab.
 
 ### TikZ figures
 
-Keep the TikZ source as `images/<name>.tex` (just the `tikzpicture`, plus any
-`\usetikzlibrary` lines) and link the SVG from the post:
-`[[file:images/<name>.svg]]`. After editing the `.tex`:
+I keep a figure's TikZ source next to it as `images/<name>.tex`, holding just
+the `tikzpicture` and any `\usetikzlibrary` lines, and link the SVG from the
+post. After changing the `.tex`, I redraw the SVG and commit it:
 
-    make src/posts/<slug>/images/<name>.svg
+```sh
+make src/posts/<slug>/images/<name>.svg
+```
 
-Commit the SVG too; building the site never needs LaTeX.
+Building the site itself never needs LaTeX.
 
 ### Pages and the resume
 
-Pages (`src/*.org`) work like posts without a date. Nothing lists them
-automatically: the About page links to each one, so add a link there for a
-new page. The resume has two sources with the same text: `src/resume.org`
-is the web page (`/resume.html`), and `src/resume/souvik_sarkar_resume.tex`
-is the PDF (`/resume/souvik_sarkar_resume.pdf`). About links to both. To
-change the resume, edit both files, run `make resume` for the PDF, then
-`make`.
+Pages in `src/` work like posts without a date. Nothing lists them
+automatically, so a new page needs a link from the About page.
 
-## Emacs keys for writing
+The resume exists twice with the same text: `src/resume.org` is the web
+page and `src/resume/souvik_sarkar_resume.tex` is the PDF. When it changes,
+I edit both, run `make resume` for the PDF, then `make`.
 
-Standard Org bindings (Org 9.7), nothing custom. `C-` is Control, `M-` is
-Meta (Option on macOS, Alt on Linux).
+## Commands
+
+```sh
+make                 # build the site into docs/
+make serve           # build, then preview at http://localhost:8000
+make resume          # rebuild the resume PDF from its LaTeX
+make src/posts/<slug>/images/<name>.svg    # redraw one TikZ figure
+make clean           # delete the build
+./git_routine.sh     # build, commit everything as "Updates", push
+```
+
+`git_routine.sh` stops before committing if the build fails.
+
+## Emacs keys
+
+These are plain Org bindings, nothing custom. `C-` is Control and `M-` is
+Meta, which is Option on a Mac and Alt on Linux.
 
 | Keys | Does |
 |---|---|
-| `TAB` / `S-TAB` | fold or unfold the heading at point / the whole file |
+| `TAB`, `S-TAB` | fold the heading at point, or the whole file |
 | `M-RET` | new heading or list item at the same level |
-| `M-←` / `M-→` | promote / demote a heading or list item |
-| `M-q` | refill the paragraph (set `fill-column` to 78: `C-u 78 C-x f`) |
-| `C-c C-,` | insert a block (`src`, `quote`, `example`, or type `theorem`, `tip`, …) |
-| `C-c '` | edit the source block at point in its own mode; `C-c '` again to return |
+| `M-←`, `M-→` | promote or demote a heading or list item |
+| `M-q` | refill the paragraph (set the width once with `C-u 78 C-x f`) |
+| `C-c C-,` | insert a block: `src`, `quote`, `example`, or type `theorem`, `tip` |
+| `C-c '` | edit the code block at point in its own mode, and again to return |
 | `C-c C-l` | insert or edit a link |
 | `C-c C-o` | follow the link at point |
-| `C-c C-x f` | insert a footnote, or jump between reference and definition |
-| `C-c C-x @` | insert a citation (`[cite:@key]`) from the post's bibliography |
-| `C-c C-x C-l` | preview LaTeX fragments as images in the buffer (needs LaTeX) |
+| `C-c C-x f` | insert a footnote, or jump between it and its text |
+| `C-c C-x @` | insert a citation from the post's bibliography |
+| `C-c C-x C-l` | preview LaTeX in the buffer (needs LaTeX) |
 | `C-c C-x C-v` | show or hide images inline |
-| `C-c \|` | create a table |
-| `C-c C-c` | in a table: realign it |
+| `C-c \|` | make a table |
+| `C-c C-c` | realign the table at point |
 
-Build with `make`, not with Org's export menu (`C-c C-e`): the site's
-settings live in `publish.el`, which the menu doesn't load.
+Build with `make`, not with Org's export menu (`C-c C-e`). The site's
+settings live in `publish.el`, and the menu doesn't load it.
 
 ## Publishing
 
-GitHub Pages serves `docs/` on branch `main` as https://cuimri.com.
+GitHub Pages serves `docs/` from `main` as https://cuimri.com. My routine is
+to edit in `src/`, run `make` and check it prints no errors, look at the
+changed pages with `make serve`, then commit everything, `docs/` included,
+and push:
 
-1. Edit sources under `src/`.
-2. Run `make` and check that it prints no errors.
-3. Run `make serve` and look at the changed pages at http://localhost:8000.
-4. Commit everything, including `docs/`, and push:
+```sh
+git add -A
+git commit -m "Describe the change"
+git push origin main
+```
 
-       git add -A
-       git commit -m "Describe the change"
-       git push origin main
+`./git_routine.sh` does the build and all three steps in one go, with the
+message "Updates". The site updates a minute or two after the push, and the
+repository's Actions tab shows the progress under "pages build and
+deployment".
 
-   `./git_routine.sh` builds and then does the same with the message
-   "Updates"; if `make` fails, nothing is committed.
-5. The site updates within a minute or two. Progress shows under the
-   repository's **Actions** tab ("pages build and deployment").
+A build with no source changes leaves `docs/` exactly as it was, so the
+`docs/` part of a commit only ever shows real changes.
 
-Rebuilding without source changes leaves `docs/` unchanged, so the diff of
-`docs/` in a commit shows only real changes.
+### If the repository ever has to be set up again
 
-One-time GitHub settings (already done; needed again only for a new
-repository): **Settings → Pages → Build and deployment**: Source "Deploy from
-a branch", branch `main`, folder `/docs`; custom domain `cuimri.com`; tick
-"Enforce HTTPS". The files `src/CNAME` (containing `cuimri.com`) and
-`src/.nojekyll` must stay; the build copies them into `docs/`. The domain's
-DNS, at the registrar, points at GitHub Pages: apex `A` records
-185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (see
-GitHub's "Managing a custom domain" page).
+GitHub's settings for this are already done. For a new repository, go to
+Settings, then Pages, then "Build and deployment": deploy from a branch,
+branch `main`, folder `/docs`, custom domain `cuimri.com`, and tick "Enforce
+HTTPS". The files `src/CNAME` (which holds `cuimri.com`) and `src/.nojekyll`
+must stay, since the build copies them into `docs/`. At the registrar, the
+domain's apex `A` records point at GitHub Pages: 185.199.108.153,
+185.199.109.153, 185.199.110.153 and 185.199.111.153. GitHub's "Managing a
+custom domain" page has the details.
